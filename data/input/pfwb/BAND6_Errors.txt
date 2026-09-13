@@ -1,0 +1,57 @@
+   732	Setzer_3|m\Schriftsetzer#5595
+  1501	Sonnen-paraplü_-|m\Sonnenschirm#5923
+  2094	Speck-fressen_x|n\(RA) das Essen von Speck#5919
+  2348	Speranzel, Sperenzel_3|m(f)\nicht ernst gemeintes, schöntuerisches Gerede, Angeberei#6290
+  2523	Spiel-hosen_-|Pl\Kleinkinderhosen (mit Latz und Trägern) zum Spielen#5835
+  3049	spranzen_-|schw\sich spreizen, breitmachen, angeben, sich aufblasen#6290
+  3136	spreizen_4b|schw\prahlen, mit Worten angeben, sich brüsten mit eigenen Vorzügen#6290
+  3137	Spreizer_-|m\Angeber, Prahlhans#6290
+  3352	Spruch-beutel, Sprüche-_1a|m\ein Mensch, der im Gespräch gerne angibt, Großsprecher...#6290
+  3355	Spruch-beutelsin, Sprüche-_-|f\Frau, die im Gespräch gerne angibt, Großsprecherin, Aufschneiderin#6290
+  3358	Spruch-buppes, Sprüche-_-|m\Angeber, Prahler, Großsprecher#6290
+  3360	Spruch-kläpper, Sprüche-_-|f\/wer im Gespräch angibt, Großsprecher, Aufschneider, Schwätzer/#6290
+  3585	stäbeln_4c|schw\hängengebliebene Früchte am Baum, auf dem Feld einsammeln#5020
+  5418	Stimm-gabel_-|f\Gerät zum Erzeugen eines genormten Stimmtones#8370
+  5515	Stink-sack_2|m\Angeber, Prahler#6290
+  6261	strahlen_2b|schw\prahlen#6290
+  6262	strahlen_3a|schw\schlagen, verhauen#6290
+  6417	stratteln_-|schw\prahlen, großtun#6290
+  6422	Stratz_x3|f, (m, n)\das Brüsten, Prahlen, Herumstolzieren#6290
+  6433	stratzen_3b|schw\prahlen, großtun#6290
+  6982	strotzen_1|schw\sich großtun, prahlen, protzen#6290
+  7073	Strunz_-|m\prahlerisches Gerede, Prahlerei#6290
+  7074	Strunz-arsch_x|m\Angeber, Prahler#6290
+  7075	Strunz-base_-|f\angeberische weibliche Person#6290
+  7076	Strunz-beutel_-|m\Angeber, Prahler#6290
+  7077	Strunz-blech_-|n\Angeber, Prahler#6290
+  7078	Strunz-büchse_-|f\Angeber, Prahler#6290
+  7079	Strunze_-|f\angeberische, weibliche Person#6290
+  7080	strunzeln_-|schw\sich rühmen, großtun, renommieren, angeben, aufschneiden, prahlen#6290
+  7081	strunzen_-|schw\sich rühmen, großtun, renommieren, angeben, aufschneiden, prahlen#6290
+  7082	Strunzer_1|Pm\Angeber, Prahler#6290
+  7084	Strunzerei_-|f\angeberisches Gerede, Prahlerei#6290
+  7085	strunzerig_-|Adj\angeberisch, prahlerisch#6290
+  7086	Strunzerin, Strunzersin_-|f\angeberische weibliche Person#6290
+  7087	Strunz-kachel_-|f\Angeber, Prahler#6290
+  7089	Strunz-liese_-|f\angeberische weibliche Person#6290
+  7090	Strunz-michel_-|m\Angeber, Prahler#6290
+  7134	Strüpfsel_1|m\stumpfer Ampfer (Rumex obtusifolius)#7543
+  7186	strutzen_x3|schw\herumstolzieren, prahlen#6290
+  9782	Uwrasch-mächer_-|m\Aufschneider, Wichtigtuer#6290
+ 10666	Wanze_2c|f\Reißbrettstift#7585
+ 11609	Weiber-seite_-|f\Seite der Frauen in der Kirche#8833
+ 11876	Wein-butelle_-|f\Weinflasche#5929
+ 12325	Welts-schikaner_-|m\Aufschneider, Betrüger#6290
+ 12701	Wichtig-tuer_-|m\Angeber, Prahler#6290
+ 13207	Wind-beutel_2b|m\(auffällig gekleideter) Angeber ... Wichtigtuer#6290
+ 13266	Wind-flügel_4b|m\leichtsinniger, prahlerischer Mensch, Luftikus#6290
+ 13289	Wind-hund_2d|m\leichtlebiger, windiger, prahlerischer Mensch, Geck, Luftikus#6290
+ 13314	Wind-macher_2|m\wer angibt, prahlt, mehr vorgibt, als er ist#6290
+ 13316	Wind-macherin_-|f\Schimpfw. für eine angeberische Frau#6290
+ 14025	Wolken-krischer_-|m\Großmaul#6290
+ 14028	Wolken-ritter_-|m\Angeber, Phantast#6290
+ 14101	Wonne-brunzer_-|m\Schöntuer, Schmeichler#6290
+ 15774	Zipfel-haube_1|f\Haube mit spitzem Ende#4936
+ 16557	zurück-bleiben_1|st\nicht mitgehen, übrig bleiben#8311
+ 16924	zu-schießen_-|st\hinzugeben#9325
+ 17524	{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{
