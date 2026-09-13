@@ -18,7 +18,6 @@ def load_data(data_path: str, filter: Callable[[int], bool] = lambda x: True) ->
         List of tuples of int category label and text sample.
     """
     data = []
-    print(data_path)
     with open(data_path, encoding="utf-8", mode="rt") as file:
         for line in file:
             line = line.strip()
