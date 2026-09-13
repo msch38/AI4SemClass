@@ -30,7 +30,7 @@ samples_in_group = {}
 
 for label, df_group in grouped:
     samples_in_group[label] = len(df_group)
-    if args.exlude_main_groups and label % 1000 == 0:
+    if args.exclude_main_groups and label % 1000 == 0:
         continue  # Exclude main groups
     if len(df_group) <= 2:
         train_rows.append(df_group)  # keep all rare samples in training
