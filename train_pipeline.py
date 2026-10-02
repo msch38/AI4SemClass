@@ -1,7 +1,8 @@
 """Pipeline for finetuning a Sentence Transformer model.
 
-Model is loaded from Hugging Face and cached in the default directory.
-On Linux systems under ~/.cache/huggingface/hub/<model_name>
+For configuration options see _arparse_train_.py
+
+If the base model is not found in the specified local path it is loaded from Hugging Face.
 
 Any BERT /RoBERTa model from Hugging Face can be used, a mean pooling layer
 is added automatically if not already present.
@@ -13,11 +14,6 @@ Followed by a normalization layer.
 The model is trained with a custom Dataset provided by a DataSetSampler.
 
 Train loss must be MultipleNegativesRankingLoss or one of its variants.
-
-For configuration options see _arparse_train_.py
-
-Authors:
-    Wolfgang Funk <wofunk@web.de>
 
 """
 
@@ -38,7 +34,7 @@ from sentence_transformers.sentence_transformer.training_args import BatchSample
 from dataset_sampler import DatasetSampler
 import data_loader as loader
 from _argparse_train_ import args, cwd
-from shutil import rmtree
+# from shutil import rmtree
 
 if torch.cuda.is_available():
     print("Current device:", torch.cuda.current_device())
@@ -76,8 +72,7 @@ dataset = sampler.create_positive_cat_text_pairs_dataset(
 print(f"Loading {args.base_model}")
 model = SentenceTransformer(
     args.base_model,
-    cache_folder=args.download_path,
-    truncate_dim=args.matryoshka_dim if args.matryoshka_dim > 0 else None
+    config_kwargs={"cache_dir": args.download_path}
 )
 
 print("Original Model:", model)
@@ -102,13 +97,13 @@ print("Model:", model)
 train_loss = loss_type(model)
 
 st_args= SentenceTransformerTrainingArguments(
-    output_dir=args.trainer_output_path,
     batch_sampler=BatchSamplers.NO_DUPLICATES,
     num_train_epochs=args.num_epochs,
     warmup_steps=warmup_steps,
     lr_scheduler_type=args.lr_scheduler,
     learning_rate=learning_rate,
-    dataloader_drop_last=False
+    dataloader_drop_last=False, 
+    save_strategy="no"  # Don't save checkpoints
 )
 
 st_args.set_dataloader(train_batch_size=batch_size)
@@ -127,6 +122,8 @@ trainer.train()
 
 model.save(args.trained_model_path)
 print(f"Trained model saved to {args.trained_model_path}")
+
+# TODO: section needs review (confidence prediction was introduced, see inference pipeline)
 # print("Building prototypes")
 # subprocess.run(
 #     f"""cd "{cwd}" && \
@@ -142,9 +139,3 @@ print(f"Trained model saved to {args.trained_model_path}")
 #         cwd, args.trained_model_path, args.model_tag
 #         )
 #     )
-
-try:
-    rmtree(args.trainer_output_path)
-except Exception as e:
-    print(e)
-    pass

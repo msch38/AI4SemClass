@@ -2,9 +2,6 @@
 
 To be used with SentenceTransformer lib (https://www.sbert.net)
 
-Authors:
-    Wolfgang Funk <wofunk@web.de>
-
 """
 
 import numpy as np
@@ -85,7 +82,7 @@ class DatasetSampler():
             texts = np.array(texts)
             n = len(texts)
             n_combi = (n * (n-1)) // 2
-            i, j = np.triu_indices(n, k=1)
+            i, j = np.triu_indices(n, k=1)  # off-diagonal unique index pairs (i[k], j[k])
             all_pairs = np.column_stack((texts[i], texts[j]))
             selected_idx = self._rng.choice(len(all_pairs), size=min(n_combi, max_pairs_per_cat), replace=False)
             selected_pairs = all_pairs[selected_idx]
@@ -118,7 +115,7 @@ class DatasetSampler():
         pairs = []
         for cat, texts in self._texts_by_cat.items():
             if cat not in catdesc_by_label:
-                continue
+                continue  # play save for non existing categories
             if not max_pairs_per_cat or len(texts) <= max_pairs_per_cat:
                 # Append all existing pairs
                 for text in texts:

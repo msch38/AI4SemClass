@@ -4,7 +4,7 @@ import argparse
 parser = argparse.ArgumentParser()
 
 parser.add_argument("--base-model", type=str, default="aari1995/German_Semantic_STS_V2", help="Base model path from HuggingFace")
-parser.add_argument("--model-tag", type=str, default="aari", help="Short name for the chosen model")
+parser.add_argument("--model-tag", type=str, default="aari-v2", help="Short name for the chosen model")
 
 # Train
 parser.add_argument("--num-epochs", type=int, default=3, help="Number of epochs")
@@ -14,15 +14,13 @@ parser.add_argument("--warmup-steps", type=int, default=1000, help="Number of wa
 parser.add_argument("--batch-size", type=int, default=64, help="Batch size")
 parser.add_argument("--max-num-pairs-per-cat", type=int, default=0, help="Maximum number of pairs to train per category")
 parser.add_argument("--embed-dim", type=int, default=256, help="Embedding dimension")
-parser.add_argument("--matryoshka-dim", type=int, default=0, help="")
 parser.add_argument("--loss", type=str, default="MultipleNegativesRankingLoss", help="Loss function")
 parser.add_argument("--loss-label", type=str, default="mnr", help="Short name for the chosen loss function")
 
 # Data
-parser.add_argument("--train-dictionary", type=str, default="dibswbf", help="Dictionary to train with; must fit the file names in data/input/{}/data_{}_test.txt")
+parser.add_argument("--train-dictionary", type=str, default="pfwb", help="Dictionary to train with; must fit the file names in data/input/{}/data_{}_test.txt")
 parser.add_argument("--categories-path", type=str, default=os.path.join(cwd, "data", "input", "taxonomie", "post", "sachgruppen_bearbeitet.txt"), help="Path to categories file")
-parser.add_argument("--trainer-output-path", type=str, default=os.path.join(cwd, "data", "output", "trainer_output"), help="Path to output directory")
-parser.add_argument("--download-path", type=str, default=os.path.join(cwd, "data", "downloads"), help="Path to download directory")
+parser.add_argument("--download-path", type=str, default=os.path.join(cwd, "data", "downloads"), help="Path to model cache directory")
 
 # Evaluate
 parser.add_argument("--evaluate", action="store_true", default=False, help="Evaluate against goldstandard after training?")

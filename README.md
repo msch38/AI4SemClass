@@ -38,17 +38,22 @@ PyTorch setzt für die CUDA-Unterstützung je nach Version eine bestimmte Mindes
 
 ## Training
 
-Es können alle Modelle nachtrainiert werden, die zusammen mit der [Sentence Transformers Bibliothek](https://sbert.net/index.html) einsetzbar sind. Die Konfiguration erfolgt in `train_config.ini`:
+Es können alle Modelle nachtrainiert werden, die zusammen mit der [Sentence Transformers Bibliothek](https://sbert.net/index.html) einsetzbar sind. Die Konfiguration erfolgt über die Kommandozeile. Die Argumente mit ihren Default-Werten sind in `_argparse_train.py` definiert. Häufig verwendete Argumente sind:
 
-- In der Sektion `[Model]` wird für das nachtrainierte Model eine Kurzbezeichnung `model_tag` vergeben. Der `base_model` gibt an, wo <code>Sentence Transformers</code> das Basismodel findet (Hugging Face Model Name oder Pfad im lokalen Dateisystem). 
-- Die Sektion `[Train]` definiert die Trainingsparameter. `loss` muss `MultipleNegativesRankingLoss` oder eine der damit kompatiblen Verlustfunktionen für positive Paare sein (vgl. [Loss Overview](https://sbert.net/docs/sentence_transformer/loss_overview.html)). Das `loss_label` dient der Kennzeichnung der verwendeten Verlustfunktion im Namen des trainierten Modells (s. u.).
-- In der Sektion `[Data]` wird definiert, welche Daten geladen werden und in welchen Verzeichnissen sie liegen. Der Name des Unterverzeichnisses, in dem das trainierte Modell gespeichert wird, ist in `trained_model` definiert, bspw. `aari_dibswbf_mnr_3e_64b_256d`: 
-  - Kurzbezeichnung `aari`, Training auf Daten des "Dialektologischen Informationssystems von Bayerisch-Schwaben" (DIBS) sowie des "Fränkischen Wörterbuchs" (WBF) mit `MultipleNegativesRankingLoss` (`mnr`) in 3 Epochen (`3e`) mit Batchgröße 64 (`64b`) und einer Projektion der Embeddings auf die Dimension 256 (`256d`). 
-  - Das trainierte Modell wird in `trained_model_path` gespeichert (wird automatisch angelegt). 
-  
+- `--model-tag` vergibt für das nachtrainierte Modell die Kurzbezeichnung `model_tag`.
+- `--base_model` gibt an, welches Basismodel trainiert wird (Hugging Face Model Name). 
+- `--test-dictionary` definiert die Datenbasis und damit implizit auch die Pfade für das Lesen der Testdaten. Vgl. dazu die Default-Definitionen in `_argparse_train.py`.
+- `--download-path` gibt an, wo das Basismodell abgelegt wird bzw. abgelegt ist. Das Basismodell wird automatisch von Hugging Face geladen, falls es noch nicht vorhanden ist.
 
-Als Input für Training und Test werden Textdateien erwartet, in denen pro Zeile jeweils Text und die Nummer der Sachgruppe durch einen Tabulator getrennt vorliegen. 
-Die Zuordnung von Sachgruppennummer zu Beschreibung der Sachgruppe ist in einer separaten Daten abgelegt.
+Beispiel für einen Aufruf (Verwendung der Datenbasis `pfwb`, d. h. des Pfälzischen Wörterbuchs):
+
+```
+python train_pipeline.py --base-model aari1995/German_Semantic_STS_V2 \ 
+--model-tag aari-v2 --download-path "/home/user/.cache/huggingface/hub" \
+--test-dictionary "pfwb"
+```
+
+Als Input für Training und Test werden Textdateien erwartet, in denen pro Zeile jeweils Text und die Nummer der Sachgruppe durch einen Tabulator getrennt vorliegen. Die Zuordnung von Sachgruppennummer zu Beschreibung der Sachgruppe ist in einer separaten Daten abgelegt.
 
 Ausschließlich mit deutschen Daten vortrainierte Modelle haben sich in den Tests als besser geeignet erwiesen als multisprachliche Modelle. Beispiele für deutsch vortrainierte Modell aus Hugging Face:
 
@@ -59,11 +64,18 @@ Ausschließlich mit deutschen Daten vortrainierte Modelle haben sich in den Test
 
 ## Inferenz
 
-Es können alle Modelle für die Inferenz genutzt werden, die zusammen mit der [Sentence Transformers Bibliothek](https://sbert.net/index.html) einsetzbar sind. Die Konfiguration erfolgt in `inference_config.ini`:
+Es können alle Modelle für die Inferenz genutzt werden, die zusammen mit der [Sentence Transformers Bibliothek](https://sbert.net/index.html) einsetzbar sind. Die Konfiguration erfolgt über die Kommandozeile. Die Argumente mit ihren Default-Werten sind in `_argparse_inference.py` definiert. Häufig verwendete Argumente sind:
 
-- In der Sektion `[Model]` wird der Name des Models angegeben (vgl. [Training](#Trainin)).
-- Die Sektion `[Data]` definiert die Pfade für das Lesen der Testdaten für die Prototypenbildung und die Pfade für das Sichern bzw. Lesen der berechneten Prototypen und das Schreiben der Resultate der Inferenz. **Vorsicht**: Unterverzeichnisse werden **nicht** automatisch angelegt.
-- `enforce_proto_rebuild`: Wenn nicht auf `0` gesetzt, werden die Prototypen auch dann neu berechnet, wenn Sie entsprechend `proto_data_path` bereits existieren (andernfalls würden sie geladen und nicht neu berechnet).
+- Der Pfad zum Models **muss** als erstes Argument angegeben werden (vgl. [Training](#Trainin)).
+- `--test-dictionary` definiert die Datenbasis und damit implizit auch die Pfade für das Lesen der Testdaten für die Prototypenbildung und die Pfade für das Sichern bzw. Lesen der berechneten Prototypen und das Schreiben der Resultate der Inferenz.  Vgl. dazu die Default-Definitionen in `_argparse_inference.py`. **Vorsicht**: Unterverzeichnisse werden **nicht** automatisch angelegt.
+- `enforce_proto_rebuild`: Wenn gesetzt, werden die Prototypen und die Kalibrierungsdaten für die Berechnung der Wahrscheinlichkeiten (s. u.) auch dann neu berechnet, wenn sie entsprechend bereits existieren (andernfalls werden sie geladen und nicht neu berechnet).
+
+Beispiel für einen Aufruf:
+
+```
+python inference_pipeline.py data/output/models/aari-v2_pfwb_mnr_3e_64b_256d \
+--test-dictionary "pfwb"
+```
 
 Die Inferenz mit vorberechneten Prototypen kann auf der CPU ausgeführt werden: Im Test ca. 8 Klassifikationen pro Sekunde (mit Persistenz in Textdatei). Getestete Konfiguration: Lenovo P14 mit AMD Ryzen 7 Pro 7840U, Python 3.13.14, Sentence-Transformers 5.6.0, Model: aari1995/German_Semantic_STS_V2 mit Projektion auf 256 Komponenten.
 
@@ -75,21 +87,23 @@ Die Ergebnisse der Inferenz werden in einer CSV-Datei (Spaltentrenner: Tab) zeil
 | ------- | ------------------------------------------------------------ |
 | 1       | Bedeutung (Sample)                                           |
 | 2       | Sachgruppennummer (Sample)                                   |
-| 3       | Beschreibung der Sample-Sachgruppe                           |
+| 3       | Beschreibung Sachgruppe (Sample)                             |
 | 4       | Sachgruppennummer (Inferenz)                                 |
 | 5       | Score der Inferenz                                           |
-| 6       | Beschreibung der Inferenz-Sachgruppe                         |
-| 7       | Referenz-Sachgruppe in den Top 3 der Inferenz (**T**rue / **F**alse) |
-| 8       | Referenz-Sachgruppe in den Top 5                             |
-| 9       | Referenz-Sachgruppe in den Top 10                            |
-| 10      | Referenz-Sachgruppe in den Top 20                            |
-| 11      | Referenz-Sachgruppe in den Top 50                            |
-| 12 - 21 | Top 10 der Inferenz-Sachgruppen (absteigender Score)         |
-| 22 - 31 | Beschreibung der Top 10                                      |
+| 6       | Aus dem Score errechnete Konfidenz für korrekte Klassifikation (0 <= p <= 1) |
+| 7       | Beschreibung der Sachgruppe (Inferenz)                       |
+| 8       | Inferenz entspricht der Referenz (**T**rue / **F**alse)      |
+| 9       | Referenz-Sachgruppe in den Top 3 der Inferenz (**T**rue / **F**alse) |
+| 10      | Referenz-Sachgruppe in den Top 5                             |
+| 11      | Referenz-Sachgruppe in den Top 10                            |
+| 12      | Referenz-Sachgruppe in den Top 20                            |
+| 13      | Referenz-Sachgruppe in den Top 50                            |
+| 14 - 23 | Top 10 der Sachgruppen (Inferenz, absteigender Score)        |
+| 24 - 33 | Beschreibung der Top 10                                      |
 
 ## Daten
 
 Im Repository sind unter ./data Trainingsdatensätze sowie Testdatensätze abgelegt (Goldstandard und 80/20-Splits). 
-Trainings- und Testdatensatz enthalten den Goldstandard nicht.
+Trainings- und Testdatensatz `"pfwb"` enthalten den Goldstandard nicht.
 
 Die Beschreibung der Sachgruppen ist unter ./taxonomie/post abgelegt.

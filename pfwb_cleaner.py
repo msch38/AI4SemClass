@@ -3,9 +3,6 @@
 Unique records are written to tab separated CSV file.
 Format: text\tcategory_label
 
-Authors:
-    Wolfgang Funk <wofunk@web.de>
-
 """
 
 import re
@@ -13,20 +10,36 @@ import data_loader as loader
 
 
 def clean_text(text):
-    # Replace all substrings enclosed by parentheses with space
+    text = text.replace("z.B.", " ")
+    text = text.replace("bes.", "")
+    text = text.replace("»", " ")
+    text = text.replace("wie schd", " ")
+    text = text.replace("Schallw.", "Schallwort")
+    text = text.replace("Bez.", "Bezeichnung")
+    text = text.replace("u.", "und")
+    text = text.replace("od.", "oder")
+
+    # Remove all substrings enclosed by parentheses
     text = re.sub(r"\([^()]*\)", " ", text)  
-    # Replace all punctuation chars but period
-    text = re.sub(r"[^\w\s.]", " ", text)
-    # Replace all periods that are *not* at end of word
-    text = re.sub(r"\.(?=\w)|(?<!\w)\.", " ", text)
+    # Remove all punctuation chars but comma and period
+    text = re.sub(r"[^\w\s.,]", " ", text)
+
+    # Count abbrevations
+    pattern = r'\b\w+\.'
+    match_cnt = len(re.findall(pattern, text))
+    # Remove samples with more than one or with one abbreviation *and* less than 3 words
+    if match_cnt > 1 or (match_cnt == 1 and len(text.split()) < 3):
+        return ""
+
+    # Replace all periods
+    text = text.replace(".", " ")
     # Replace all combinations of 2 uppercase letters that stand alone
     text = re.sub(r"\b[A-Z]{2}\b", " ", text)
-
-    text = text.replace("»", " ")
-    text = text.replace("wie schd", " ") 
-      
+    # Replace 
+    
     text = re.sub(r" {2,}", " ", text)  # compress spaces
     text = text.strip()
+    
     return text
 
 

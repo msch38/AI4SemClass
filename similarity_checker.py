@@ -2,9 +2,6 @@
 
 Based on cosine distance similarity embedding and prototypes.
 
-Authors:
-    Wolfgang Funk <wofunk@web.de>
-
 """
 
 from sentence_transformers import SentenceTransformer

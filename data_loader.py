@@ -1,8 +1,5 @@
 """Load train / test / val data or categories from file.
 
-Authors:
-    Wolfgang Funk <wofunk@web.de>
-
 """
 from typing import Callable
 

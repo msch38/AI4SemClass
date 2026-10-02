@@ -1,5 +1,5 @@
 __pycache__/
 venv/
-models/
-data/output/protos
-data/downloads
+data/output/models/
+data/output/protos/*.pkl
+data/downloads/

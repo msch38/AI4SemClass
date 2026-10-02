@@ -4,9 +4,6 @@ To be used with preprocessed data (invalid char removed, duplicates removed etc.
 
 Split data are saved in CSV files (tab-separated).
 
-Authors:
-    Wolfgang Funk <wofunk@web.de>
-
 """
 
 import pandas as pd
