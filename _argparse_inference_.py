@@ -1,5 +1,6 @@
 from __init__ import *
 import argparse
+import os
 
 parser = argparse.ArgumentParser()
 
@@ -14,7 +15,12 @@ parser.add_argument("--categories-path", type=str, default=os.path.join(cwd, "da
 
 args = parser.parse_args()
 
-model_name = os.path.split(args.inference_model_path)[-1]
+model_path = args.inference_model_path
+# Strip off trailing path separator, if any (os.path.split returns empty tail otherwise).
+if model_path[-1] == os.sep:
+    model_path = model_path[:-1]
+model_name = os.path.split(model_path)[-1]
+
 args.test_data_path = os.path.join(cwd, "data", "input", args.test_dictionary, f"data_{args.test_dictionary}_test.txt")
 args.result_data_path = os.path.join(cwd, "data", "output", "results", f"{model_name}_{args.test_dictionary}.txt")
 args.proto_path = os.path.join(cwd, "data", "output", "protos", f"{model_name}_protos.pkl")
