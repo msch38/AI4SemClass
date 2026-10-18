@@ -90,7 +90,7 @@ Die Ergebnisse der Inferenz werden in einer CSV-Datei (Spaltentrenner: Tab) zeil
 | 3       | Beschreibung Sachgruppe (Sample)                             |
 | 4       | Sachgruppennummer (Inferenz)                                 |
 | 5       | Score der Inferenz                                           |
-| 6       | Aus dem Score errechnete Konfidenz für korrekte Klassifikation (0 <= p <= 1) |
+| 6       | Aus dem Score errechnete Treffergenauigkeit (Accuracy) (0 <= p <= 1) |
 | 7       | Beschreibung der Sachgruppe (Inferenz)                       |
 | 8       | Inferenz entspricht der Referenz (**T**rue / **F**alse)      |
 | 9       | Referenz-Sachgruppe in den Top 3 der Inferenz (**T**rue / **F**alse) |
