@@ -11,7 +11,7 @@ import os
 from _argparse_datasplitter_ import args
 
 df = pd.read_csv(
-    os.path.join(args.data_dir, f"{args.target}_unique_pairs.txt"),
+    os.path.join(args.data_dir, args.target, f"{args.target}_unique_pairs.txt"),
     names=["Bedeutung", "Label"],
     dtype={"Bedeutung": str, "Label": int},
     sep=args.sep,
@@ -48,14 +48,14 @@ for label, df_group in grouped:
 
 train_df = pd.concat(train_rows).reset_index(drop=True)
 test_df = pd.concat(test_rows).reset_index(drop=True)
-train_df.to_csv(os.path.join(args.data_dir, f"data_{args.target}_train.txt"), index=False, header=False, sep="\t", encoding="utf-8")
-test_df.to_csv(os.path.join(args.data_dir, f"data_{args.target}_test.txt"), index=False, header=False, sep="\t", encoding="utf-8")
+train_df.to_csv(os.path.join(args.data_dir, args.target, f"data_{args.target}_train.txt"), index=False, header=False, sep="\t", encoding="utf-8")
+test_df.to_csv(os.path.join(args.data_dir, args.target, f"data_{args.target}_test.txt"), index=False, header=False, sep="\t", encoding="utf-8")
 
 if args.meta_data:
-    with open(os.path.join(args.data_dir, f"data_{args.target}_info.txt"), encoding="utf-8", mode="wt") as file:
+    with open(os.path.join(args.data_dir, args.target, f"data_{args.target}_info.txt"), encoding="utf-8", mode="wt") as file:
         for group, size in samples_in_group.items():
             file.write(f"{group}\t{size}\n")
 
 if args.val_data:
     val_df = pd.concat(val_rows).reset_index(drop=True)
-    val_df.to_csv(os.path.join(args.data_dir, f"data_{args.target}_val.txt"), index=False, header=False, sep="\t", encoding="utf-8")
+    val_df.to_csv(os.path.join(args.data_dir, args.target, f"data_{args.target}_val.txt"), index=False, header=False, sep="\t", encoding="utf-8")
