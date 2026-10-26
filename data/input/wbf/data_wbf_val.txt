@@ -1,0 +1,3521 @@
+fix in Phrase	1100
+welcher der	1100
+als	1110
+Aktionsart-Umschreibung	1120
+Aktionsart-Umschreibung imperfektivisch	1120
+diesbezüglich	1120
+Zeter	1120
+Tempusbildung	1120
+nehmen anwenden	1120
+werden	1120
+sondern	1120
+her damit	1120
+jede Frau	1130
+ihnen	1130
+hui	1130
+mit dem	1130
+denen	1130
+eine unbestimmte Sache	1130
+wir	1130
+sich	1130
+zwei Personen	1130
+die Gesamtheit	1130
+mir	1130
+dieses	1130
+einer den anderen gegenseitig	1130
+von bei	1130
+welches	1130
+diesen	1130
+irgend etwas	1130
+mich	1130
+Besitzanzeiger	1130
+welcher der	1130
+allzu	1140
+als Gegenleistung	1140
+mehr	1140
+dazu	1140
+daran am Gebäude	1140
+um etwas herum an etwas vorbei	1140
+zu	1140
+warum	1140
+nur um alles in der Welt	1140
+aber	1230
+hopp	1230
+also	1230
+potztausend	1230
+Achtung	1230
+derbe Ablehnung einer Bitte	1230
+meine Güte	1230
+nicht wahr	1230
+gut gemacht	1230
+was du nicht sagst	1230
+Aualein in Fügung	1230
+Ausruf wenn jemand etwas schnell weglaufen soll	1230
+Beifallsruf im Theater Konzert	1230
+Name	1300
+fiktive Burg	1300
+Abnehmende Mondphase	2100
+Neumond	2100
+düster halbdunkel	2100
+Ausdruck für die Sonne brennt herunter	2100
+bedeckt sein	2100
+unangenehm hässlich	2100
+Morgendämmerung	2100
+in der zunehmenden Phase befindlich	2100
+stockdunkel	2100
+Dunst	2200
+Himmel Firmament der nach Schneefall aussieht	2200
+drückend schwül vor Gewitter	2200
+Tag an dem die Sonne lang scheint	2200
+große Schneeflocke	2200
+äußerst heftig regnen	2200
+das Treiben von leichtem Schnee durch den Wind	2200
+etwas erkennen erwarten lassen auf etwas hinweisen hindeuten	2200
+sehr große Hitze	2200
+Schneewolke	2200
+sich zum Schlechten ändern des Wetters	2200
+Hagelkorn	2200
+plötzlicher Schauer	2200
+bereift	2200
+Schnee von gestern veraltete Neuigkeit	2200
+Wetter Witterung	2200
+Platzregen	2200
+Hagelschlag Hagel-Unwetter	2200
+klumpiger wässriger Schnee	2200
+Wetter bei dem man die Wäsche zum Trocknen aufhängt	2200
+heute Morgen	2200
+stark mit Reif überzogen	2200
+in Form von Graupeln niedergehen von Niederschlag	2200
+von Nebel erfüllt	2200
+Unwetter Sturm	2200
+Schneefall am Andreastag 30. November	2200
+Wasserlache Pfütze	2200
+als Grießel zur Erde fallen von Niederschlag	2200
+Wind	2300
+nicht warm gemacht	2400
+sehr kalt	2400
+Eis gefrorenes Wasser	2400
+sehr kaltes Wasser	2400
+ein wenig kalt mehr kalt als warm	2400
+kaltes Wetter	2400
+Wärme der Luft	2400
+sich auf den Winter einstellen	2500
+Januar	2500
+den Winter verbringen	2500
+Jahreszeit	2500
+kleiner natürlicher Wasserlauf von geringer Tiefe und Breite	2600
+Gewässer	2600
+Wasser	2600
+Fluss	2600
+Ton	2700
+weicher Boden wie Sand	2700
+wie eine weiche Erdschicht im Boden	2700
+weich und rutschig nicht fest	2700
+ein wenig nass	2700
+nass und weich wie im Sumpf	2700
+mit wenig Kalk durchsetzt	2700
+klebriger Boden	2700
+rot gefärbt von Ackererde	2700
+fest	2700
+Stück harter Untergrund im Acker	2700
+Gesteinsart	2700
+schlecht	2700
+Mergel spezielle Ackererde	2700
+Boden schlechter Qualität	2700
+Malm spezielle Ackererde	2700
+sumpfige Wiese	2700
+ton- oder lehmreich und daher schwer zu bearbeiten vom Boden	2700
+wenig fruchtbare Ackererde	2700
+aufgetaut von Boden	2700
+Moor	2700
+auftauen gefrorenen Bodens	2700
+kieshaltiger Boden	2700
+schlammiger aufgetauter Boden	2700
+nordseitig gelegenes Flurstück das nur selten von der Sonne beschienen wird	2800
+Ebene ebene Fläche	2800
+abschüssig	2800
+Boden	2800
+Kupfer	2900
+Steinbrocken	2910
+sehr großer vom Acker abgelesener Stein	2910
+im Gewebe von Pflanzen enthaltene Flüssigkeit	3010
+Blütenständer der Haselnuss	3010
+Prügel schwacher Stamm	3010
+Blüte Blume	3010
+auf den Boden gefallen Laub	3020
+aufgehen keimen	3020
+noch nicht vollständig getrocknet	3020
+Blatt eines Laubbaums	3100
+Eberesche	3100
+unteres Ende des Baumstamms	3100
+Baum der zu Pfingsten zur Demütigung aufgestellt wird	3110
+Baumbestand pejor	3110
+Eschenbaum	3110
+oberster Teil des Nadelbaumes	3110
+nichts etwas wertloses	3110
+junger Wald aus dünnen gerade stehenden Bäumen	3110
+Weidenrute zum Korbflechten	3110
+Zweig einer Birke	3110
+im Backofen trocknen um es haltbar zu machen Obst	3120
+Obst minderwertig	3120
+Apfel Fallobst	3120
+Obst Gabe an die Hütejungen oder Hirten an Pfingsten	3120
+minderwertiges Obst	3120
+Zwetschgenkern	3120
+Apfel Gabe an die Hütejungen oder Hirten an Pfingsten	3120
+entkernen Nüsse	3120
+Birnensorte minderwertig	3120
+Apfelsorte klein wildwachsend	3120
+Zwetschge die einzelne Frucht	3120
+Holz	3130
+Langholz Bauholz	3130
+groß hochgewachsen Stamm	3130
+Fliederstaude	3200
+Weißdornpflanze	3200
+Heckenrose	3210
+Schlehe Frucht und Strauch	3210
+Frucht des Weißdorns	3210
+aufweisen	3210
+Getreiderest auf dem Feld	3300
+auf dem Feld stehendes Getreide	3300
+Hafer der im Frühjahr gesät wird	3330
+Kleie	3340
+grob gemahlene Gerste	3340
+Bohne	3400
+große dicke Kartoffel	3400
+entfernen von Kartoffelkeimen	3400
+Bohnen	3400
+Kürbis	3400
+Gurke	3400
+Saatkartoffel	3400
+Gemüse das überwiegend im Winter verzehrt wird	3400
+kleine minderwertige Kartoffeln	3400
+große Kartoffel	3400
+Akelei	3500
+Berganemone Anemone blanda	3500
+Grassamen	3500
+in Hecken Gebüschen an Waldrändern wachsende wilde Rose mit behaarten Blättern und blassrosa Blüten	3500
+häufig vorkommender Blumenstock	3500
+Wiesenkerbel Anthriscus silvestris	3500
+Schachtelhalm	3500
+Stockrose	3500
+Steinpilz	3510
+Pilzart Schwefelkopf	3510
+Birkenpilz	3510
+Pilzart Schirmpilz	3510
+Ziegenbart Pilzart	3510
+Rotkappe Pilz	3510
+Birkenreizker Pilz	3510
+Schwindling Pilz-Familie	3510
+Knoblauchswindling Pilzart	3510
+Erdschieber Pilzart	3510
+Pilzarten verschiedene Röhrlinge	3510
+Mohnkörner als Heilmittel	3700
+Wiesenkümmel Carum Carvi	3700
+Chrysantheme	3800
+Strauß aus Birkengrün	3800
+Giersch Aegopodium podagraria Oder Schierlingsart	3900
+Klappertopf Ackerunkraut Alectrolophus	3900
+sich vermehren von Unkraut oder Ungeziefer	3900
+Horn	4010
+Schwanz des Schweins	4010
+Haut	4010
+vorderster Teil des Schweinerüssels	4010
+Laute von sich geben Kuckuck	4020
+Laute von sich geben Schwein leise zufrieden	4020
+Laute von sich geben Amsel	4020
+Stimme des Huhns vor dem Eierlegen	4020
+Laute von sich geben Lerche	4020
+Laute von sich geben Kuh	4020
+Laute von sich geben Rind	4020
+Laute von sich geben Biene	4020
+Lautäußerungen der Katze	4020
+Laute von sich geben Huhn jung	4020
+Laute von sich geben Gans Ente	4020
+Laute von sich geben Rabe	4020
+Laute von sich geben Schwein leise	4020
+Pelz	4100
+ein Junges tragend	4100
+Arbeitstier	4110
+Bein des Schafs	4110
+brünstig sein oder kopulieren von Haustieren	4110
+Kollektivbezeichnung für Tiere in Wortgruppenlexem	4110
+Junghase	4110
+kleiner Hase	4110
+weiblicher Hase	4110
+mit Hörnern stoßen	4110
+decken lassen von Haustieren	4110
+brünstig Kuh	4111
+männliches Kalb	4111
+braune Kuh	4111
+sich mit Milch füllen als Anzeichen dafür dass die Kuh bald kalbt	4111
+Stier der einem Juden gehört	4111
+kopulieren von Rindern	4111
+Kuhschwanz in Fügung	4111
+Ochse	4111
+Kalb Jungrind	4111
+Stier der im Besitz eines Juden ist	4111
+Kuh die nicht trächtig wird	4111
+Büffel zur Rinderrasse der Büffel die sich durch massigen Körperbau auszeichnen gehörendes Tier	4111
+Kuh decken lassen	4111
+mit Blumen und Zweigen geschmückter Ochse	4111
+junges Rind	4111
+Kühe decken lassen	4111
+Milchkuh	4111
+zu heftig koitieren vom Stier	4111
+Laute von sich geben Kuh laut	4111
+Kuh die zum zweiten Mal trächtig ist	4111
+Laute von sich geben Rindvieh	4111
+brünstig von Kühen	4111
+geschlechtsreifes männliches Rind	4111
+zweijähriges Kalb	4111
+Deckvorgang bei Pferden	4112
+Flecken im Fell eines Pferdes	4112
+Pferdekot	4112
+männliches Pferd ab dem Alter von zwei Jahren	4112
+leidvolles Sterben von Pferden	4112
+junges weibliches Pferd	4112
+brünstig von Stute	4112
+dürres Reitpferd	4112
+das Hüten von Schweinen	4113
+Ohrmuschel Ohr des Schweins	4113
+Laute von sich geben Ferkel	4113
+das Treiben von Schweinen in den Auslauf wo sie sich frei bewegen und fressen können	4113
+Fütterungsmethode für Schweine bei der überwiegend Molke verfüttert wird	4113
+älteres Ferkel Muttersau	4113
+Schweinefutter das nicht mit Wasser versetzt ist	4113
+zum Decken bringen von Schwein	4113
+kleines Ferkel	4113
+Knie des Schweins	4113
+dickbreiiges mit Schrot versetztes Schweinefutter	4113
+Ohr Ohr des Schweins	4113
+Schweine decken lassen	4113
+Laute von sich geben Schwein brünstig	4113
+Schwein das das erste Mal geworfen hat	4113
+spezielles Futter für junge Schweine	4113
+Schwein das zum zweiten Mal trächtig ist auch Gans die zum zweiten Mal brütet	4113
+vorderster Teil des Schweinerüssels	4113
+spezielles mit viel Flüssigkeit versehenes Schweinefutter	4113
+Altersstufe des Schweins	4113
+Band mit dem man den Schafen bei der Schur die Füße zusammenbindet	4114
+nicht trächtig werden vom Schaf	4114
+männliches Schaf das bei der Kirchweih von den Kirchweihburschen abgeholt wird	4114
+Bauernhof der Schafwirtschaft betreibt	4114
+Zusammentreiben der Schafe im Herbst um diese ausscheiden zu können	4114
+Kollektivbezeichnung für junge Ziegen und Schafe	4114
+einjähriges Schaf das schon fortpflanzungsfähig ist aber noch nicht gelammt hat	4114
+Kollektivbezeichnung für Schafe	4114
+um Schafe mit einem Eigentumskennzeichen zu versehen verwendet man Ölfarbe	4114
+neu geborenes weibliches Schaf	4114
+Band mit dem Ziegen im Stall angebunden werden	4115
+schlachtreife Ziege	4115
+männliches Tier	4115
+Bart der Ziege	4115
+angriffslustige Ziege	4115
+Kollektivbezeichnung für Ziegen	4115
+junge Ziege	4115
+Kette mit der Tiere im Stall angebunden werden	4115
+weibliche Ziege die das erste Mal gezickelt hat	4115
+ohne Hörner	4115
+Frau pejor	4116
+Fressnapf der Katze	4116
+Katzenurin	4116
+sich vermehren Junge bekommen von Katzen	4116
+fauchen Katze	4116
+sich paaren von Katzen	4116
+auf Partnersuche herumlaufen von Kater	4116
+nach Katzenurin riechen	4116
+Brunst von Hunden	4117
+Dackel	4117
+Hundepfote	4117
+kleiner grau-weißer Hund Spitz	4117
+kleiner grau-weißer Hund	4117
+entblößen Zähne	4117
+beim Deckakt sein von Hunden	4117
+bellen	4117
+Kaninchenzüchterin	4120
+Kleintierzucht als Liebhaberei	4120
+Schlaftier	4120
+entwöhntes Wildschweinferkel	4130
+sehr großer Maulwurfshaufen	4130
+Bär Tier	4130
+wie ein Bär	4130
+Laute von sich geben Hase	4130
+Wildschwein	4130
+Hasenkot	4130
+Giraffe	4150
+Nilpferd	4150
+Ausbrüten von Eiern	4200
+Bein einer Krähe	4200
+Laute von sich geben Bekassine	4200
+unter etwas ein Nest bauen	4200
+legen Ei	4200
+eine Vogelart in einer neuen Gegend heimisch machen	4200
+aufgeplustert sein von Vögeln	4200
+aufgeplusterter Vogel	4200
+gilt im Belegort als Totenvogel	4210
+sich paaren von Vögeln	4210
+Amsel Vogel	4210
+Weißdrossel Vogel der in der näheren Umgebung des Erhebungsortes vorkommt	4210
+Erlenzeisig Vogel der in der näheren Umgebung des Erhebungsortes vorkommt	4210
+unten goldgelber sonst grüngrauer Fink Emberiza citrinella	4210
+Kohlmeise Parus maior	4210
+Gartenrotschwanz	4210
+zur Familie der Sperlinge gehörender menschlicher Besiedlung nahezu weltweit folgender grau-braun gefiederter kleiner Singvogel Passer domesticus	4210
+Schnepfenart	4210
+Singvogel mit rotem Gefieder aus der Familie der Fliegenschnäpper Phoenicurus ochruros allgemeine Bezeichnung	4210
+Fichtenkreuzschnabel Vogel der in der näheren Umgebung des Erhebungsortes vorkommt	4210
+Taube	4210
+Grünspecht Picus viridis	4210
+Spatz	4210
+Rabe	4210
+Buchfink Fringilla coelebs Finkenvogel allgemein	4210
+Kolkrabe Corvus corax Krähenvogel allgemein	4210
+Tannenmeise Parus ater	4210
+Feldsperling Passer montanus	4210
+Feldlerche Alauda avernsis	4210
+zur Familie der Segler gehörender Vogel mit braunschwarzem Gefieder und gegabeltem Schwanz der besonders an Spitzen von Türmen anzutreffen ist	4210
+Eichelhäher	4210
+Zeisig Vogel der in der näheren Umgebung des Erhebungsortes vorkommt	4210
+Specht dessen Färbung im Allgemeinen grün am Kopf rot ist	4210
+Laute von sich geben Amsel	4210
+große Schwalbe mit charakteristischem weißen Gefieder an Bauch Bürzel und Beinen	4210
+kleiner graubrauner Specht der bei Erregung die Federn am Kopf zu einer Haube aufrichtet	4210
+häufig genutzter Name für Vogel hier Dohle Coloeus monedula kleiner schwarzer Rabenvogel mit grauem Nacken der gern in Türmen Ruinen Baumhöhlen brütet und in Deutschland unter Naturschutz steht	4210
+den Ruf nachahmend Blaumeise Parus caeruleus	4210
+Schwalbe mit stahlblau gefärbtem Rücken die in Gebäuden und Ställen nistet	4210
+Wasserhuhn Vogel der in der näheren Umgebung des Erhebungsortes vorkommt	4210
+Geier von Aas lebender Geier	4220
+Ruf des Uhus	4220
+Falke mit auf dem Rücken rotbraunem beim Männchen dunkel geflecktem beim Weibchen dunkel gestreiftem Gefieder der besonders in Mauernischen von Gebäuden Türmen nistet	4220
+in vielen Arten vorkommender größerer Greifvogel mit braunem Gefieder langen kräftigen Krallen starkem gebogenem Schnabel und meist kurzen runden Flügeln	4220
+gackern Ruf der Gänse	4240
+das Scharren der Henne beim Futtersuchen	4240
+männliche Gans	4240
+Hausgang in dem bisweilen auch Hühner untergebracht waren	4240
+Laute von sich geben Gans jung	4240
+Taubennarr leidenschaftlicher Taubenhalter Taubenzüchter	4240
+Hühner kollektiv	4240
+Verschlag in dem die Hühner untergebracht waren	4240
+Entenküken Haustier	4240
+Taube Schlachttier	4240
+Haustier Vogel der in der näheren Umgebung des Erhebungsortes vorkommt	4240
+Gänsehals	4240
+unbefruchtetes Ei	4240
+Gruppe der aus einem Gelege geschlüpften Jungtiere die Aufzucht aus einem Nest	4240
+nach Richtung Ziel	4240
+Gans von der zweiten Brut	4240
+annehmen	4240
+Zwergtaucher Entenvogel	4240
+Hühnerhalter Geflügelzüchter	4240
+schlechte Bruthenne	4240
+Huhn	4240
+Gänsekot	4240
+Huhn Küken	4240
+Raum in dem die Hühner untergebracht waren	4240
+gezackte Hautfalte am Kopf von Hühnern	4240
+von Aas lebender Raubvogel	4250
+in vielen Arten vorkommender meist kleiner schlanker Fisch mit bunt gezeichnetem Körper der gewöhnlich am Grund eines Gewässers lebt	4300
+Teichwirt	4310
+Kaulquappe	4400
+Schlangenart Kreuzotter	4400
+Schneckenhaus	4500
+Laute von sich geben Biene	4700
+stechen von Insekt	4700
+Kohlweißling Schädling der Kohlpflanzen	4700
+fleißige Frau	4700
+Ameise	4700
+Raupen von Kohlpflanzen ablesen	4700
+an feuchten dunklen Orten lebender Gliederfüßler dessen meist langgestreckter Körper in zahlreiche fast gleichartige Segmente gegliedert ist die fast alle ein bis zwei Paar Beine tragen	4700
+kleiner artenreicher zu den Spinnen gehörender Gliederfüßler	4700
+Mensch pejor	4700
+Schabe Motte	4700
+Tiere	4700
+Ameisen	4700
+Fliegenkot	4700
+Gelege der Kohlweißlingsraupe Schädling der Kohlpflanzen	4700
+Mann Mensch	5110
+Mensch mit herabhängende Unterlippe	5120
+Mann der einen Bart mit nach oben gedrehten Spitzen trägt	5120
+ungeschickter Mensch	5120
+widerstandsfähiger Mensch	5120
+Mensch der seinen Kopf durchsetzt	5120
+dich fett Mensch und Vieh	5123
+junger Mensch der sich schlecht benimmt	5126
+Person Mädchen	5127
+Mann pejor	5130
+großer starker Mann	5130
+Kerl Mann	5140
+Mann als erwachsene Person männlichen Geschlechts	5140
+kräftiger Mann	5140
+Riese	5141
+ein dicker und sehr kleiner Mann	5142
+sehr beleibter Mensch	5143
+alter gebrechlicher Mann	5145
+liederlicher Junge	5146
+Gruppe der jungen Männer im Dorf	5146
+Junge der sich nur schwer von der Mutter lösen kann	5146
+Gemeinschaft von jungen Männern aus einem Dorf die die Kirchweihfeier organisieren und danach als Stammtischgruppe zusammenbleiben	5146
+junger Mann der Kirchweih feiert	5146
+Frau Mädchen pejor	5150
+Frau die oft urinieren muss	5160
+Frau die schielt	5160
+gutaussehendes herausgeputztes Mädchen	5160
+kleines Rad	5162
+eine beleibte und dabei sehr kleine Frau	5163
+kleines mageres Mädchen pejor	5164
+Mädchen das sich nur schwer von der Mutter lösen kann	5166
+Kosewort für Mädchen	5167
+Person Mädchen	5167
+imponierend beeindruckend	5167
+Kind Schüler	5170
+Kind das bzw. Person die direkt aus der Flasche trinkt	5170
+nacktes Kind Kosewort	5170
+ein beleibter Bub	5171
+dünn schwächlich	5172
+etwas unappetitliches tun	5174
+ungezogener Bube	5174
+Hals Körperteil	5200
+hintere Seite des Rumpfes beim Menschen zwischen Nacken und Lenden obere Seite des Rumpfes bei Wirbeltieren	5200
+Unterschenkel	5200
+rima ani	5200
+Knie	5200
+weibliche Brust	5200
+Rumpf	5200
+Nacken	5200
+Zehe Fußglied	5200
+Kopf	5200
+Haarwuchs an den Armen	5200
+Erscheinung Wuchs	5200
+große Zehe	5200
+Fußsohle	5200
+Bein	5200
+Fuß Fuß des Schweins	5200
+im Kopf im Hirn	5200
+stark ausgebildete Muskelmasse an der Innenseite der Fußfläche	5200
+von sehr dunkler Hautfarbe	5200
+Haut am unteren Nagelrand	5200
+Genick des Menschen	5200
+Höhlung auf der Rückseite des Knies	5200
+Nabel	5200
+der kleinste Finger der Hand fünfter Finger	5200
+Wange Backe	5200
+eine Zahnlücke haben eine Zahnlücke aufweisen	5210
+Anblick bieten	5210
+beleibt dick	5210
+einen stark hervortretenden Bauch besitzend	5210
+Zehennagel	5210
+dünn schlank	5210
+Körperfülle	5210
+sehr große Brüste	5210
+Gesicht eines Menschen den man für einen Verbrecher hält	5210
+Mensch der eine auffallende Zahnlücke hat	5210
+korpulent einen dicken Bauch besitzend	5210
+fettes Genick	5210
+sehr dick	5210
+gekräuselte Brustbehaarung	5210
+sehr dick beleibt	5210
+klein von geringer Körpergröße	5210
+trächtig	5210
+niedlich artig graziös	5210
+lockige Brustbehaarung	5210
+grüne Augen	5210
+Körperbau Skelett	5210
+rund dick	5210
+Hornhaut auf Zehenoberseite	5210
+kleiner Kopf	5210
+gedunsen einen hervorstehenden Bauch aufweisen	5210
+oberes Glied einer Zehe eines Fingers	5210
+jemand der ein Verbrechen begangen hat	5210
+kräftiger Körperbau	5210
+Stelle am unteren Nagelrand	5210
+großgewachsen	5210
+mager klein	5210
+überschlank	5210
+Kopf pejor	5210
+korpulent mit hervortretendem Bauch behaftet von kleinen Kindern	5210
+kräftig von Gestalt	5210
+alle Zähne eines Menschen Tieres	5210
+schwächlich	5210
+dicker Kopf	5210
+klein	5210
+Nagel an einer der mittleren Zehen	5210
+Augen wie eine Biene	5220
+Augen von brauner Farbe	5220
+sich schuppen der Haut	5220
+zunehmen von älteren Frauen	5220
+Augen wie ein Fuchs	5220
+umständlicher Mensch	5230
+ungeschickter Mensch schnell undeutlich sprechender Mensch	5230
+Frau die ihr Kind lange stillen kann	5230
+zu Boden gerichtet stillstehend	5230
+junger Hase in Fügung	5230
+tollpatschiger Mensch	5230
+beweglich körperlich tüchtig fit	5230
+Gebein Knochen	5240
+Knocheninneres	5240
+Ellenbogengrube	5240
+vorspringender Knochen am Fußgelenk	5240
+Fett Organ	5300
+Nerven	5310
+Schwindel	5310
+schwindlig im Kopf	5310
+blutig	5320
+stark heftig	5320
+lautes Atmen	5330
+kräftiger Atem	5330
+Ersticken wegen Verschluckens	5330
+im Pfeifton atmen	5330
+atmen	5330
+Luft bekommen atmen	5330
+übermäßige Ansammlung von Gas in Magen und Darm	5340
+Wasser Tränenflüssigkeit	5340
+schwitzen	5340
+verdorbener Magen	5340
+durch Blasen schwellend machen	5340
+voll Speichel	5340
+gebläht sein Magenschmerzen haben	5340
+Urin der im Freien gelassen wird	5340
+Schifferscheiße	5340
+empfindlicher Magen	5340
+Schweißgeruch verströmen	5340
+zur Toilette gehen	5340
+Arschbrühe pejor	5340
+Magen	5340
+verdorben von Magen	5340
+den Darm in etwas entleeren	5340
+flüssiger Nasenschleim	5340
+Nasenschleim der aus der Nase hängt	5340
+sexuell begehren benötigen	5350
+außerehelich verkehren	5350
+Betreiberin eines Bordells pejor	5350
+außerehelich schwängern	5350
+triebhaft	5350
+mit Gewalt zum Geschlechtsverkehr zwingen pejor	5350
+Bordell pejor	5350
+nach draußen gehen hinausgehen	5350
+Lokal in dem Prostituierte ihrem Gewerbe nachgehen	5350
+Geschlechtsverkehr haben penetrieren	5350
+leidenschaftlich erregt sein	5350
+wiehern	5360
+meckern	5360
+hemmungslos und unerträglich brüllen dass die Kehle aus dem Hals fällt	5360
+quackern	5360
+durch Lecken vom Boden o. ä. wegnehmen	5360
+ein Bonbon lutschen	5360
+plötzlich laut und wütend losschimpfen	5360
+Bonbon lutschen	5360
+vollgestopft Mund mit Essen	5360
+hemmungsloses und unerträgliches Brüllen	5360
+lutschen	5360
+gierig essen von Menschen	5360
+mit Luft gefüllt	5360
+Mund Nahrung	5360
+auffallend erkennbar	5400
+sanglos	5400
+ein Warenangebot betrachten	5410
+schauen spähen	5410
+Aufmerksamkeit Wirkung die man ausübt	5410
+wahrnehmen	5410
+hinsehen zusehen	5410
+erscheinen sich darstellen	5410
+längere Zeit starr vor sich hinblicken	5410
+Aufmerksamkeit dummes einfältiges neugieriges Anstarren	5410
+unbeteiligt danebenstehen	5410
+ansehen	5410
+Person die vom Schnee geblendet ist	5410
+jemandem hinterherschauen	5410
+nicht sehen	5410
+ein helles kurzes leise raschelndes Geräusch von sich geben	5420
+lautstark hell	5420
+Gehör schenken	5420
+taub	5420
+hören vernehmen	5420
+ein klapperndes rasselndes Geräusch von sich geben	5420
+lauschen lauern	5420
+Gehörgang	5420
+still	5420
+Radau in Fügung	5420
+Krawall in Fügung	5420
+in Erfahrung bringen erlauschen	5420
+schnuppern	5430
+übel schimmlig riechen	5430
+Geruch Gestank	5430
+überlagert nicht frisch	5430
+muffig abgestanden riechen	5430
+schimmeln	5430
+besonders von Gerüchen in unangenehmer Weise durchdringend hartnäckig	5430
+die Farbe orange zur Bezeichnung einer Limonade	5440
+Limonade mit dem Geschmack von Orange	5440
+wässrig dünn ohne Geschmack	5440
+überlagert von Speise	5440
+abgestanden nicht mehr frisch	5440
+jucken	5450
+stehen	5500
+darniederliegen im Bett liegen	5500
+liegen sich liegend befinden	5500
+auf einem Sitzmöbel einer Sitzfläche einer Unterlage sitzen	5500
+unangenehm lachen	5510
+Miene Ausdruck auf dem Gesicht	5510
+beleidigtes Gesicht ziehen	5510
+Gesichtsausdruck pejor	5510
+starren gaffen	5510
+wühlen spielen	5520
+zwicken kneifen	5520
+ausreißen	5520
+etwas in eine bestimmte Lage an eine bestimmte Stelle bringen	5520
+sich am Kircheneingang bekreuzigen	5520
+mit beiden Händen heftig wedelnd abwehren	5520
+das Kreuz über Stirn und Brust schlagen	5520
+rühren durch kreisförmige Bewegung mischen	5520
+mit Fingernägeln kratzen	5520
+greifen tasten	5520
+herumkramen	5520
+das kramende Suchen oder Ordnung machen in etwas	5520
+hauen mit der Axt formen	5520
+etwas ein wenig hochheben von der Stelle an der es sich befindet kurz wegnehmen	5520
+hinauswerfen	5520
+durch Drehen öffnen	5520
+werfen etwas durch eine Armbewegung von sich schleudern	5520
+Fertigkeit	5520
+mit Kraft ausgeführter Wurf	5520
+einen Schlag versetzen	5521
+leichte Prügelstrafe	5521
+hauen	5521
+sich handgreiflich mit jemandem auseinandersetzen mit körperlichem Einsatz gegen jemanden kämpfen um ihn zu bezwingen	5521
+Baum der Ohrfeigen	5521
+jemanden schlagen	5521
+raufen	5521
+schlagen Schlag versetzen	5521
+kräftig zuschlagen	5521
+verhauen verprügeln	5521
+Hiebe Schläge	5521
+Schlag mit der flachen Hand auf die Backe	5521
+Schläge	5521
+verfolgen	5530
+mit den Füßen aufstampfen	5530
+mit festen Schritten gehen	5530
+unentschlossen sein	5530
+torkelnde Person	5530
+zerstören	5530
+die Wiese zusammentreten	5530
+graziös gehen	5530
+folgen hinter jemand hergehen	5530
+auf etwas treten	5530
+eingestampft hinuntergetreten	5530
+schlecht gehen krumm gehen	5530
+sich mit an den Boden gedrücktem Körper fortbewegen	5530
+in etwas eintreten in einen Raum Ort hineingehen	5530
+hüpfend	5530
+großer langer Schritt	5530
+ziellos umherstreifen	5530
+hineinschlüpfen	5530
+ganz kleiner Schritt	5530
+hingehen sich begeben	5530
+schwankend gehen	5530
+das Auftauchen Auftreten Sichtbarwerden von etwas	5531
+eilig sich nähernd	5531
+plötzlich ohne Ankündigung etwas tun z.B. auf Besuch kommen	5531
+Kurve	5532
+Reißaus	5532
+fort	5532
+wegkommen	5532
+weg an einen anderen Ort	5532
+weggehen sich entfernen pejor	5532
+sich heimlich ohne Abschied entfernen	5532
+weggehen nach Hause gehen	5532
+eilig herbeilaufen	5533
+eilig laufen	5533
+sich behände bewegen	5533
+Anstrengung Mühe	5540
+Arbeit	5540
+bis zur Erschöpfung	5540
+tun	5540
+sich sehr anstrengen	5540
+sich durch unermüdliches Arbeiten erschöpfen	5540
+schal nicht mehr frisch	5540
+schnell und viel arbeiten	5540
+Haltung annehmen Fügung	5550
+stehen	5550
+sich vom Schlaf erheben	5550
+Herumsitzen	5550
+nach draußen beugen	5550
+das sich auf etwas Setzen	5550
+sich auf etwas setzen niederlassen	5550
+das Sitzen	5550
+stürzen	5550
+sitzen	5550
+das Singen	5560
+lautes Schreien ohne Verständigungsabsicht	5560
+einen Schrei ausstoßen sehr laut oft unartikuliert rufen	5560
+sehr lautes oft unartikuliertes Rufen	5560
+Aufschrei wegen Schreck oder Schmerz in Fügung	5560
+in Erregung oder Wut sehr laut sprechen schreien	5560
+plötzlich anfangen zu schreien	5560
+sagen	5560
+laut schreien	5560
+unangenehm lachen	5560
+Ausruf	5560
+Schrei aus Schrecken oder Schmerz	5560
+Schrei in Fügung	5560
+unverbesserlich notorisch	5570
+sich von etwas fern halten	5570
+auf geht's los	5570
+schneller voran	5570
+jemand der andere zur Eile antreibt	5570
+eilig von einem Geschäft zum anderen laufen	5570
+erledigt abgekämpft	5600
+schlummern leicht oberflächlich schlafen	5600
+Aufstöhnen bei großer Anstrengung	5600
+tot kaputt	5600
+keinerlei Ermüdung zeigend	5600
+erledigt geschockt	5600
+müde	5600
+Essenspause	5600
+stillhalten	5600
+abgearbeitet erschöpft	5600
+Schlaf	5600
+kraftlos	5600
+an Blähungen leidend von Kindern	5700
+krank von Mensch	5700
+heftig schmerzhaft	5700
+eine Flüssigkeit abziehen entnehmen	5700
+bucklig	5700
+austrocknen z. B. ein Geschwür	5700
+verschorfte Platzwunde	5700
+durch zu starke Einwirkung der Sonne hervorgerufene starke Rötung oder Entzündung der Haut	5700
+Geschwür das so groß wie ein Hühnerei ist	5700
+Absterben von Gewebezellen	5700
+Mensch der schlecht krank aussieht	5700
+an Durchfall erkrankt	5700
+zusammenbrechen kollabieren auf Krankheit oder Erschöpfung	5700
+undurchlässig sein	5700
+rau tonlos	5700
+Entzündungskrankheit des Rachenraums Diphtherie oder Angina	5700
+schwach	5700
+an Räude erkrankt	5700
+Gänseschmalz als Heilmittel zum Einreiben	5700
+Zahnbrecher	5700
+überaus blass	5700
+erbärmlich krank	5700
+Riechfläschchen	5700
+krank von Schmerz geplagt	5700
+durch Hämatomen verfärbt	5700
+zäh widerstandsfähig	5700
+Körperteile z. B. Hautstücke oder Stücke von Fingernägeln die durch Verletzungen beim Kochen in das Essen gelangen	5700
+leer unwohl	5700
+ausdauernd widerstandsfähig	5700
+Geschwür am Mund	5700
+starker Husten	5700
+Geschwüre	5700
+überaus gesund	5700
+gelbe Verfärbung der Haut	5700
+alten alleinstehenden Menschen pflegen	5700
+irr	5700
+Fraktur	5700
+rote Gesichtsfarbe	5700
+jemanden krankmachen	5700
+an Seitenschwellungen leidend	5700
+Leben	5700
+vollführen	5700
+an Schmerzen des Zwerchfells leidend	5700
+Gerstenkorn am Augenlied	5700
+dienen zu etwas	5700
+körperlicher Zustand	5700
+alt gebrechlich	5700
+Mensch der unverwüstlich ist dem keine Krankheit etwas anhaben kann	5700
+spröde geworden	5700
+Wunde Verletzung	5700
+robuste Konstitution unverwüstliche Gesundheit	5700
+Tiere die nach der Geburt/nach dem Schlüpfen sich sehr schnell auf eigenen Beinen fortbewegen	5800
+aufziehen	5800
+jung ein geringes Alter aufweisend	5800
+ungewollt schwanger werden	5810
+ein Kind bekommen	5820
+kommen	5820
+erster Zahn Zahn aus dem ersten Gebiss des Kindes das nach einer bestimmten Zeit nach und nach ausfällt	5830
+neugeborenes Kind	5830
+Binde die Neugeborenen angelegt wird um die Wunde der durchtrennten Nabelschnur vor Verschmutzung und Infektion zu schützen	5830
+umsorgtes Kind	5830
+Milchflasche für Säuglinge	5830
+Tuch zum Schutz der Kleider von Kindern beim Essen	5830
+Kleinkind das noch nicht fest auf den Beinen steht	5830
+schulfreie unverheiratete Dorfjugend	5840
+Kind das gern im Wasser pantscht	5840
+Ziel erreichen Wirkung zeigen	5840
+Kind das andere verpetzt	5840
+klein jung	5840
+alt erfahren	5860
+alt gebrechlich	5860
+gebrechlich ungeschickt	5860
+das Sich-selbst-Töten vorsätzliche Auslöschung des eigenen Lebens	5870
+mit einem Handkanten-Schlag ins Genick töten	5870
+Aufhören Ende des Lebens Augenblick des Aufhörens aller Lebensfunktionen eines Lebewesens	5870
+so lange schimpfen bis jemand oder etwas tot ist	5870
+durch stechen töten	5870
+das Spenden der Sterbesakramente durch den Pfarrer	5870
+jemanden mit einer Stichwaffe töten	5870
+Beerdigung	5870
+tot verendet	5870
+Salbung mit geweihtem Öl bei einem in Todesgefahr schwebenden Kranken oder Verletzten	5870
+Glocke die zur Bekanntgabe eines Todesfalls geläutet wird	5870
+erhängen	5870
+einnehmen verzehren konsumieren	5900
+hungrig von großem Appetit	5910
+Brot pejor	5910
+Speisen Getränke o. Ä. dem Körper zuführen	5910
+etwas essen können ohne Appetit	5910
+Essenspause	5910
+Würzmischung für Fleisch und Fisch ohne Piment	5910
+fertig vorbereiten zum Braten	5910
+essen zu sich nehmen	5910
+Zwischenmahlzeit am Vormittag	5910
+Essenspause am Vormittag	5910
+sich vollständig sattessen	5910
+Salzfass	5910
+langsam essen	5910
+übermäßig voll durch Essen	5910
+Gewürzmischung mit Piment	5910
+Abendspeise	5910
+gemischtes Kleingemüse das an die Suppe kommt	5910
+Mahlzeit am Abend	5910
+jemand der übergroßen Hunger hat	5910
+aus etwas herausblicken	5910
+von Mücken reinigen z. B. die Suppe	5910
+satt	5910
+Essig	5910
+Nelken als Gewürz	5910
+etwas das dafür sorgt dass aufgegessen wird	5910
+übermäßig essen	5910
+zur Rolle geformter Klumpen einer Masse z. B. Butter	5910
+Hunger Appetit	5910
+Wunsch etwas Gutes zu naschen	5910
+zuwider sein	5910
+großes Stück Butter	5910
+Fleisch das zu Grieben geschnitten wird	5910
+Nelke Gewürz	5910
+vollfressen	5910
+Essen Speise	5910
+Sache Lebensmittel	5910
+einem anderen das Essen neiden	5910
+essen verschlingen	5910
+Nachtessen	5910
+Stück Butter von 250 oder 125 g	5910
+Brot pejor auch Kommissbrot	5910
+das Brotinnere	5910
+essbar von Speisen	5910
+Speise Essen	5910
+Salz	5910
+Gefühl von Hunger	5910
+versalzen	5910
+Sago als Suppeneinlage	5910
+den Hunger vorbeigehen lassen	5910
+Butter als Brotaufstrich	5910
+Stück Butter von 500 g	5910
+etwas essen können	5910
+letztes Stück von abgeschnittenem Brot oder Kuchen	5910
+Mahlzeit zur Nachtzeit	5910
+Heißhunger	5910
+runder später eckiger Laib Brot	5910
+dünnflüssiger Brei Suppe	5911
+Brathähnchen	5911
+Kirchweihkuchen flach	5911
+Suppeneinlage aus Mehl Eiern Milch	5911
+Brummelsuppe	5911
+Kraut Speise	5911
+Suppensorte	5911
+Suppe	5911
+Küchlein aus geriebenen in der Pfanne gebackenen rohen Kartoffeln	5911
+Brötchen geflochten	5911
+kleines Weihnachtsgebäck Sorte	5911
+Kirchweihgebäck aus Hefeteig mit Streuselbelag	5911
+flachgedrückte in der Pfanne gebackene Klöße	5911
+zerschnittener Kartoffelkloß	5911
+Fleisch vom Schweinenacken Kammstück	5911
+Apfelkuchen	5911
+angebranntes Brot	5911
+Graupen	5911
+fiktives unappetitliches Gericht	5911
+Pfannengebäck aus gekochten Kartoffeln	5911
+ohne Fleisch von Bratensoße	5911
+in der Pfanne aufgebackene Brötchen	5911
+Brötchensorte abgeteilt	5911
+Kaninchengericht scherzhaft	5911
+Suppe Speise	5911
+zerschnittene in der Pfanne gebackene Klöße	5911
+trocken attributiver Bestandteil einer Gebäckbezeichnung	5911
+Gebäcksorte rund und ausgezogen mit Salz	5911
+Klöße	5911
+traditioneller Kirchweihkuchen kranzförmig	5911
+die Beine aus einem gebratenen Huhn herauslösen	5911
+Brötchensorte oval mit Schnitt	5911
+Kaninchenbraten mit Klößen	5911
+rau ausgetrocknet von Brot	5911
+Brot mit Fruchtaufstrich aus dick eingekochten Pflaumen Brotaufstrich aus dick eingekochten Pflaumen	5911
+Kartoffelsalat	5911
+Soße zu Klößen	5911
+Spiegelei	5911
+Hefeteighörnchen	5911
+Kleingebäck	5911
+Bratkartoffel	5911
+Plundergebäck	5911
+Speise von Innereien	5911
+Kirchweihgericht	5911
+Kartoffelsuppe	5911
+Butterbrot mit Quark	5911
+mürb attributiver Bestandteil einer Gebäckbezeichnung	5911
+Kartoffelscheibe Kartoffelstückchen	5911
+Röstkartoffeln	5911
+Brei aus Grieß	5911
+Kloß	5911
+Suppeneinlage Einbrenne	5911
+gegrillte Bratwurst	5911
+Griebenwurst	5911
+Gebäck aus Brot- und Kartoffelteig	5911
+in Scheiben geschnittene und in Fett angebratene gekochte Kartoffelscheiben Bratkartoffeln	5911
+kleine Portion einer Speise	5911
+Limonade allgemein	5920
+Apfelsaft	5920
+ein Getränk bei dem zwei Getränke zu jeweils gleichen Teilen zu einem Getränk gemischt werden	5920
+Coca-Cola Scherz pejor	5920
+großer Schluck	5920
+Holztafel auf der die Zechschulden stehen	5920
+Flüssigkeit Getränk pejor	5920
+Verschluss an der Bierflasche	5920
+den Druckverschluss einer Bierflasche mit knallendem Geräusch öffnen	5920
+Gasthaus Kneipe	5920
+Schuldenbuch im Wirtshaus	5920
+Flaschenöffner	5920
+schlecht schmeckendes Getränk	5920
+Etikett auf der Bierflasche	5920
+geschmackloses Tafelwasser	5920
+Schnaps	5920
+schales Bier	5920
+Vorgang des Bierfass-Anstechens	5920
+probieren Speise Getränk	5920
+Zusichnehmen von Flüssigkeit	5920
+Holunderbeerenlikör	5920
+Viertel Liter eines Getränks	5920
+ausgetrunken	5920
+Schimmel auf Flüssigkeiten	5920
+Flasche mit Getränk	5920
+gierig trinken	5920
+eine Geldsumme für eine spätere Bezahlung notieren	5920
+das Knallen beim Öffnen einer Bierflasche	5920
+durch übermäßiges Trinken leeren	5920
+Kaffee Heißgetränk	5920
+lange vor einem Getränk sitzen und es sehr langsam trinken	5920
+Zapfhahn	5920
+Produktname Getränk aus Orangenlimonade und Cola	5920
+Wermuttee	5920
+Getränk aus Fass ausschenken	5920
+Dose für Schnupftabak	5921
+Dunst Tabakrauch	5921
+Schnupftabak zu sich nehmen	5921
+scherzhafter Ausdruck für die Zigarettenmarke Salem	5921
+kleiner Rauchring kleine Rauchwolke	5921
+scherzhafter Ausdruck für die Zigarettenmarke Roth-Händle	5921
+den Tabakrauch so ausatmen dass man jemanden damit anhaucht	5921
+scherzhafter Ausdruck für die Zigarettenmarke HB	5921
+Alkohol trinken	5925
+Alkohol-Kater	5925
+für eine bestimmte Gruppe in einem Lokal o. Ä. bestellte Anzahl von Bier	5925
+Zustand der Betrunkenseins	5925
+Weizenbier	5925
+sich betrinken zu viel Alkohol trinken	5925
+vertrinken	5925
+starker Rausch	5925
+leicht betrunken	5925
+auftrennen Gestricktes	5930
+einen Stoff mit Webkante versehen	5930
+verblassen von Stoff	5930
+sich warm anziehen auch sich vollfressen	5930
+Stofffetzen Putzlumpen	5930
+nach vorn gebunden Kopftuch	5930
+fest warm von Kleidung	5930
+Weste ärmellose Jacke	5930
+wollenes Kleidungsstück	5930
+Stück Schnur auftrennen	5930
+Band	5930
+Kleidungsstücke durch längeres Tragen in unförmiger Weise weiten und abnutzen	5930
+ausgebeultes Gesäß der Hose pejor	5930
+durch Stricken erstellt	5930
+Quaste Troddel an einer Mütze	5930
+Wintermantel	5930
+Tuch in das ein Leichnam eingehüllt wird	5930
+Webkante Stoff	5931
+gepunktet Kleiderstoff	5931
+Militärmantel	5932
+einen Pulswärmer anlegen	5932
+Arbeitskleidung	5932
+tragen Kleidung	5932
+Spazierstock mit gebogenem Griff und Stachel am unteren Ende	5932
+Oberbekleidung	5932
+Taschentuch aus Papier das man auch zum Aufsaugen verschütteter Tinte verwenden kann	5932
+Beinteil der Hose	5932
+sorgfältig gepflegt	5932
+Hosenbeine	5932
+Halstuch	5932
+Tasche	5932
+dicke Jacke Winterrock	5932
+Anzug der Männer	5933
+Anzug der Männer für bessere Gelegenheiten	5933
+Hemd Hemdbrust	5933
+innere Tasche in der Herrenjacke oder im Herrenmantel	5933
+Tasche in der Hose	5933
+häufig getragener Anzug	5933
+Männerkleidung Spencer für den Kirchgang	5933
+hochgekrempelt Hosenbein	5933
+einfaches häßliches Kleid	5934
+Frauenkleidung	5934
+Rock ausstopfen	5934
+Festtagsjacke der Frauen	5934
+durchsichtiger Damenstrumpf	5934
+durch bügeln geglättet	5935
+Ecke des Kopftuchs	5936
+Kopfbedeckung meist aus weichem Material mit und ohne Schirm	5936
+auffallend hässlicher kitschiger Damenhut	5936
+Feiertagshut der Menschen jüdischen Glaubens	5936
+Stoffstreifen der die Stelle zwischen Kopfteil und Krempe eines Huts überdeckt	5936
+ohne Hut Spott	5936
+Kopfbedeckung die mit einem Schirm bzw. Schild und Ohrenklappen ausgestattet ist funktionale Kopfbedeckung des Militärs zum Schutz vor Witterungseinflüssen	5936
+festlicher Hut	5936
+kleine abgetragene flache Schild- Mütze	5936
+mit neuen Schuhsohlen versehen	5937
+Perlen am Rosenkranz	5937
+Schuhcreme	5937
+Militärstiefel Schaftstiefel	5937
+erhöhter Teil der Schuhsohle unter der Ferse	5937
+Ohrring mit kleinen Perlen dran	5938
+kleine Perlen	5938
+auffällig schminken	5940
+Absatz in frisch geschnittenem Haar	5940
+Schmerz beim Kämmen verursachen	5940
+baden	5940
+Mensch pejor	5940
+abgenagt	5940
+Haare mit der Bürste frisieren	5940
+künstlich imitiert	5940
+Haar glätten mit Gel	5940
+Haare schneiden	5940
+kahle Stelle im Haar	5940
+das Reiben	5940
+trotz Frisieren in die Höhe stehen Haare	5940
+die Haare ganz glatt frisieren	5940
+umkleiden	5940
+haben	5940
+waschen Haare	5940
+stehen in Fügung	5940
+mittig gezogener Scheitel	5940
+eincremen	5940
+Haare mit Gel glätten	5940
+schlecht frisiert	5940
+Haare die sich nach dem Frisieren wieder aufstellen	5940
+in Unordnung bringen Haare	5940
+den Schnurrbart an den seitlichen Enden nach oben drehen	5940
+sexsüchtige Frau	5940
+feines Körperhaar	5940
+langer Zopf	5940
+Kopfhaut	5940
+durcheinander geraten verstrubbeln Haare	5940
+schreiben mit der Hand	5940
+unordentlich vom Wetter in Mitleidenschaft gezogen	5940
+Haare grob und ungeschickt schneiden	5940
+übertrieben zurechtgemacht	5940
+lange Zöpfe	5940
+Parfüm	5940
+säubern	5940
+Waschschüssel für Gesichtswäsche	5940
+grob kämmen	5940
+Haarschnitt mit deutlichem Absatz Topfschnitt	5940
+ondulieren	5940
+Bursche Mann pejor	6100
+bedauernswerter Mensch	6110
+Person die notorisch schimpft	6110
+Mensch der überall dabei sein will	6110
+duckmäuserischer Mensch	6110
+Mensch der Informationen sammelt aber keine preisgibt	6110
+wohl Italiener pejor	6110
+Schwede evtl. pejor	6110
+jemand der sich beugen erniedrigen lässt	6110
+jemand der sich von jedem herumkommandieren lässt	6110
+Mensch der sich ausnutzen lässt	6110
+gramvoller Mensch	6110
+Person die etwas ausplaudert	6110
+Russe pejor	6110
+Mensch mit schwankendem Charakter	6110
+Person die viel redet und es dabei mit der Wahrheit nicht so genau nimmt	6110
+lustiger Mensch	6110
+Person die weint abwertend	6110
+streitbarer Mensch der schnell vor Gericht zieht	6110
+spaßiger Mensch	6110
+Antreiber Scharfmacher	6110
+anhänglicher Mensch	6110
+Angsthase	6111
+Bauer pejor	6111
+Mann Bursche pejor	6111
+trübsinnige Person	6111
+Schüler Schülerin pejor	6111
+jemand der viel isst pejor	6111
+Person die schreit	6111
+frecher Mensch pejor	6111
+Person die andere quält	6112
+Person die streitet	6112
+unfreundliche unwirsche Person die anderen nur schadet	6112
+Person mit reinem Gewissen	6113
+Salonlöwe	6113
+lustiger origineller Mensch	6113
+Herumtreiber Faulenzer	6114
+Mann auch Mensch der auffallend wenig Energie zeigt	6114
+Person die flüchtig arbeitet	6114
+sich klemmen	6114
+leichtsinniger Bauer	6114
+sehr fauler Mensch	6114
+jemand der sich wiederholt aus etwas herausreden muss	6114
+schmutziger Mensch	6114
+notorischer Schurke	6116
+Person die viel und kräftig isst	6116
+Jugendlicher der sich ungebührlich benimmt	6116
+Person die verrückt ist	6116
+ständig hungriger ungepflegter Mensch pejor	6116
+jemand der schön tut bei Höhergestelltem	6116
+Jugendlicher pejor	6116
+mürrischer Mensch	6116
+Mensch mit ungebührlichem Verhalten	6116
+Mensch der nur in der Öffentlichkeit liebenswürdig und freundlich zu Hause jedoch unwirsch und unberechenbar ist	6116
+grober unhöflicher Mensch	6116
+dumm unbeholfen	6117
+schnell beleidigte Person pejor	6117
+Angeber Prahler	6117
+störrisch	6117
+empfindlicher schnell beleidigter Mensch	6117
+dumme Person	6117
+jemand der viel verträgt meistens unschicklich ist	6117
+Ausdruck für eine sehr empfindsame Person pejor	6117
+uneinsichtiger Mensch	6117
+Peron die man ausnutzen kann	6117
+Mensch mit großen runden Augen Dummkopf	6117
+fader träger stumpfsinniger Mensch	6117
+schlauer eigenwilliger Mensch	6118
+scharfer unberechenbarer Mensch	6118
+Mensch der sich verstellt	6118
+kluger intelligenter Mensch	6118
+berechnender Mensch	6118
+Person die etwas bestreitet und sich dadurch einen Vorteil verschafft	6118
+jemand der sich sehr wichtig nimmt	6119
+Person die mit ihrem Reichtum prahlt	6119
+einer der sich überall wichtigmacht	6119
+Junge der auffallend gut gekleidet ist	6119
+Mann Mensch	6120
+Mann der allein lebt	6120
+entschieden für etwas sein	6120
+Mann pejor Mann der sich von seiner Frau alles gefallen lässt	6121
+redseliger Mann	6121
+böser Bube	6122
+pflegen am Funktionieren halten	6123
+einer Fußspuren auf frisch geputztem Boden macht	6124
+schmutziger Mann	6124
+Person die das Bier direkt aus der Flasche trinkt	6125
+Mann pejor angeberischer liebestoller Mann	6126
+Junge der sich gerne mit jungen Frauen umgibt	6126
+ungezogener Junge	6126
+zu Streichen aufgelegter Mann	6126
+Mann der ständig auf neue Liebesabenteuer aus ist	6126
+Mann pejor dessen Frau ihm durch schimpfen zusetzt	6127
+Militarist sturer Mann	6127
+sturer Mann mit militärischen Umgangsformen	6127
+einer der sich überall lümmelhaft benimmt	6128
+Junge Mann pejor	6129
+Frau die streitet	6130
+Frau die unablässig putzt	6130
+unerfahrene junge weibliche Person	6130
+Frau pejor	6131
+promiskes Mädchen pejor	6131
+hexen	6132
+gutmütige Frau	6133
+Frau die herumkramt	6134
+Frau die in der Fabrik arbeitet pejor	6134
+tüchtige Frau die alles kann	6134
+Frau die bösen Klatsch verbreitet	6135
+Frau die den ganzen Tag in der Stadt herumläuft um Klatsch zu verbreiten	6135
+Person die viel redet	6135
+Frau evtl. pejor Mädchen das mit einem Amerikaner befreundet ist	6136
+Frau pejor	6136
+promiskes Mädchen	6136
+derbe wenig zart besaitete Frau die keine Manieren hat	6137
+naives Mädchen	6137
+blasse aufgeputzte Frau evtl. auch mit fahlem Make-up	6139
+Begabung	6200
+Begabung die jemanden zu ungewöhnlichen bzw. überdurchschnittlichen Leistungen befähigt	6200
+Wunsch etwas zu erfahren	6200
+töricht	6200
+stoßen	6200
+ohne jeden Geschmack	6200
+in der Lage sein	6200
+in der geistigen Entwicklung nicht der Norm entsprechend	6200
+in einer bestimmten Weise betrachten auffassen bewerten einschätzen	6210
+sehr dumm	6210
+Denkvermögen	6210
+versäumen nicht bemerken	6210
+anmerken	6210
+dumm unvorsichtig	6210
+Obacht geben Vorsicht walten lassen	6210
+vergessen übersehen	6230
+Sieb	6230
+im Gedächtnis bewahren sich erinnern	6230
+Gedächtnis Aufmerksamkeit	6230
+Phantasiegebilde	6240
+überlegen	6250
+hochachten für wichtig halten	6250
+voraussehen Folgen ahnen	6250
+klug	6250
+durch zu viel Laufen verformter Hintern	6250
+eine einmalige Gelegenheit nicht wahrnehmen	6250
+lang	6250
+meinen glauben	6250
+erschöpfter abgekämpfter Mensch	6250
+Ansicht haben	6250
+den Eindruck haben	6250
+in Erfahrung bringen	6250
+dumm schwer von Begriff	6250
+etwas können verstehen leisten	6250
+erfahrener Mensch	6250
+sich kennen	6250
+eingeschätzt werden einen bestimmten Ruf haben	6260
+sich gebärden sich geben	6260
+Aufmerksamkeit	6260
+unbeholfen	6260
+klug verständig	6260
+ertragen wollen	6260
+ohne Überlegung	6260
+Aufmerksamkeit Beachtung	6260
+unverbesserlich beharrlich	6260
+auf etwas eingehen	6260
+Person die es selbst mit Unbedeutendem übertrieben genau nimmt und dies auch von anderen fordert	6260
+lebhaft	6260
+in einem Zustand ständiger unsteter Bewegung befindlich	6270
+sehr dumm sehr albern	6270
+verwirrt durcheinander	6270
+verrückt sein	6270
+befallen werden vom Wahnsinn	6270
+unangenehmes nerviges Verhalten	6270
+sich aufspielen sich wichtigtun	6270
+frech unverschämt	6270
+übereilt unüberlegt verrückt	6270
+charakterlich unangenehm	6270
+Aufheben Theater	6270
+aberwitzige Vorliebe	6270
+lärmen etwas Übermütiges tun	6270
+närrischer sexbesessener Mensch	6270
+aufgeregt	6270
+geisteskranker Zustand	6270
+eine geistige Fähigkeit haben ein Verhalten zeigen	6270
+Gruppe	6280
+Mut Durchsetzungsvermögen Fügung	6280
+nicht kleinlich	6280
+bewusst auf sich aufmerksam machen seine Fähigkeiten zeigen damit wichtigtun	6280
+sparsam	6280
+wenig verbrauchend mit wenigem auskommend	6280
+raffiniert umtriebig klug	6280
+gemein	6280
+ungezwungen und ohne große Förmlichkeit liederlich	6280
+besserwisserisch	6280
+unterwürfig sein	6280
+Mensch pejor	6280
+prahlen	6280
+lästig störend	6280
+aufbrausend	6280
+einziehen	6280
+angeben flirten	6280
+Mut Durchsetzungsvermögen	6280
+sich einer Sache rühmen	6280
+eitel hochmütig	6280
+hochmütig stolz besser	6280
+verschlossener eigenwilliger junger Mensch	6280
+von Eigensinn bestimmt	6280
+zaghaft zurückhaltend	6280
+einer der beleidig ist	6280
+aufgeblasen eingebildet	6280
+hitzig lautstark	6280
+gutmütig	6280
+eingebildet größenwahnsinnig	6280
+Ausdruck des Erstaunens	6300
+Blut des Metzgers	6300
+dass ein Stein weich wird	6300
+sich vertragen miteinander verträglich umgehen	6300
+in einen Gemütszustand versetzen	6300
+sich verhalten	6300
+gierig nach Essbarem	6300
+sich befinden	6300
+Freude empfinden	6310
+Freudensprung	6310
+ausgiebig vergnüglich	6310
+vor Freude weinen	6310
+passen	6310
+vertrauen sich auf etwas verlassen	6310
+heimliches Berühren mit den Füßen unter dem Tisch	6310
+vergnüglich	6310
+wild wütend	6320
+Anfall in Fügung	6320
+traurig	6320
+aufregend spannend	6320
+Nörgler Nörglerin	6320
+überaus große Beschwerlichkeiten überaus großer Verdruss	6320
+Leid	6320
+Wut Gereiztheit schlechte Laune	6320
+Gefühl des Mangels an Abwechslung	6320
+sich um etwas kümmern sich für etwas interessieren	6320
+furchtsam	6320
+jemanden zur Verzweiflung bringen	6320
+einspannen	6320
+unheimlich nicht geheuer	6320
+neidisch	6320
+mulmig	6320
+einrollen vom Schwanz des Hundes	6320
+wild ungezügelt	6320
+gemeinsam weinen	6320
+körperlich oder seelisch angreifen anfassen anrühren	6320
+Missmut schlechte Laune	6320
+das Weinen der Frauen	6320
+fluchen	6320
+böse verletzend	6320
+Kummer und Sorge	6320
+sehr unangenehme körperliche Empfindung	6320
+Heimweh haben	6320
+in Mitleidenschaft ziehen	6320
+durch Fluchen vom Himmel auf die Erde holen	6320
+einsam vereinsamt	6320
+im Zorn gesprochener gotteslästerlicher Ausdruck	6320
+üble Laune Beleidigtheit	6320
+Wehklagen	6320
+sich in einer bestimmten Lage Situation Verfassung befinden	6320
+Kummer bereiten	6320
+traurig niedergeschlagen frustriert	6320
+salziger Tropfen den das Auge beim Weinen vergießt	6320
+Wut Zorn	6320
+tränenlos hinnehmen	6320
+betroffen machen	6320
+missgelaunt	6320
+Schmerz und Kummer	6320
+Aussehen Bewunderung erregen	6330
+Beachtung	6330
+Sympathie Erfolg bei anderen Menschen	6330
+verdrehen	6330
+unerwartetes freudiges Ereignis	6330
+sich aus Scham nicht überwinden bei den anderen zu sein	6330
+heftig	6330
+im Übermaß verliebt	6330
+Anrede des Geliebten	6332
+Kosewort für ein Kind	6332
+herausfordernd ansprechen und dabei unmissverständlich sexuelles Interesse zeigen	6332
+Sorge tragen für	6332
+mit jemandem gut auskommen ein gutes Verhältnis haben	6332
+verlieben	6332
+zärtliche Anrede	6332
+etwas haben wollen sich wünschen	6332
+schmeicheln sich anschmiegen	6332
+Respekt Hochachtung	6332
+sehr lieb	6332
+Hof	6332
+in den Bann ziehen	6332
+geliebte Person	6332
+Mitleid empfinden	6332
+bedauernswerte Frau	6332
+Liebkosung Wange an Wange Kindersprache	6332
+Hofbesitzer	6332
+verträglich	6332
+charakterliche Eigenschaft	6332
+geliebt geschätzt	6332
+sich bei jemandem herumtreiben	6332
+mit Nachsicht behandeln	6332
+wohlwollend zugestehen	6332
+anhänglich sein	6332
+Mädchen Partnerin suchen	6332
+etwas lindern	6332
+etwas hochschätzen	6332
+barmherziges Wesen Nachsicht	6332
+Neid	6333
+von etwas nichts wissen wollen	6333
+beschimpfen einen verächtlichen Namen geben	6333
+Arschlecken	6333
+grußlos vorbeigehen	6333
+überkreuzend in Fügung	6333
+Streit aus geringfügigem Anlass	6333
+jemand zurechtweisen beschimpfen	6333
+Streit laute Auseinandersetzung	6333
+sich aus einer Beziehung zurückziehen	6333
+wortreicher Streit	6333
+hinaufbinden in Fügung	6333
+Streit Zerwürfnis	6333
+männlicher Hase	6333
+Schnippchen	6333
+das plötzliche laute und wütende Losschimpfen	6333
+streiten sich überwerfen	6333
+schimpfen sich beklagen unfreundlich antworten	6333
+jemand die Meinung sagen erniedrigen	6333
+jemanden herabwürdigen einen verächtlichen Namen geben	6333
+übel nachreden	6333
+auf Streit aus	6333
+jemandem einen Namen geben etwas benennen	6333
+mit Worten oder Taten einen Konflikt austragen	6333
+unnachgiebig	6333
+Streit Auseinandersetzung	6333
+streiten in Streit geraten	6333
+jemanden nicht mögen in Fügung	6333
+heimlicher Zorn Groll	6333
+plötzlich laut und wütend losschimpfen	6333
+schimpfen beleidigt sein	6333
+bespötteln einen verächtlichen Namen geben	6333
+uneins in Streit	6333
+etwas oder jemanden nicht beachten	6333
+jemanden necken	6333
+Vorwürfe Erniedrigungen abbekommen	6333
+ungewollt	6400
+nichts tun die Arbeit vernachlässigen	6400
+Gelüste einer der Gelüste hat	6400
+mit Nachdruck Entschiedenheit und Ausdauer eingesetzte Kraft etwas durchzusetzen starke körperliche und geistige Spannkraft Tatkraft	6400
+benötigen begehren	6400
+anstreben wünschen	6400
+kräftig ausgiebig	6405
+sich über das normale Maß hinaus mühen	6405
+aber	6405
+voll Elan voller Energie	6405
+nachlässig schlampig	6405
+lahm wie gelähmt wirkend	6405
+ordentlich gründlich	6405
+abgeneigt zu arbeiten	6405
+verschwenderisch mit der Kraft	6405
+fade träge nachlässig	6405
+bereitwillig mit Freude	6405
+ohne Interesse oder innere Anteilnahme weder Lust noch Unlust bei etwas empfindend oder erkennen lassend	6405
+seinen Willen seine Entschlüsse immer wieder ändernd	6405
+nach jemandem etwas heftiges Verlangen haben gern erreichen haben wollen	6410
+sollen	6410
+Begehren das jemand bei sich hegt oder äußert dessen Erfüllung mehr erhofft als durch eigene Anstrengungen zu erreichen gesucht wird	6410
+verlangen wünschen in Fügung	6410
+bitte sei so gut	6410
+gieriger Mensch der alles für sich will	6410
+anstreben bereit sein etwas zu tun	6410
+Sammelsack eines Bettlers	6415
+jemandem etwas abnötigen abbetteln	6415
+tun treiben	6420
+zulassen gewähren	6420
+Anweisungen geben bestimmen	6420
+sich wichtigmachen sich aufdrängen	6420
+antun	6420
+zuleide tun etwas Unangenehmes zufügen	6420
+dürfen müssen	6420
+behandeln	6420
+überfordernd lästig anstrengend	6420
+jemandem eine Arbeit erklären	6420
+lassen veranlassen	6420
+aufmerksam sein sorgfältig mit etwas umgehen	6420
+nehmen anwenden	6420
+das Helfen das Tätigwerden zu jemandes Unterstützung	6420
+lassen zulassen	6420
+herstellen vollbringen	6420
+Prostitution bei der sich Frauen oder Männer auf der Straße in bestimmten Gegenden um bezahlten sexuellen Verkehr bemühen	6420
+egal einerlei	6420
+müssen notwendig sein	6420
+auf etwas abzielen etwas beabsichtigen	6420
+arbeiten herstellen	6420
+in einen Zustand versetzen	6420
+Zwang Strenge	6420
+treffen	6420
+lieber mit mehr Bereitschaft	6420
+engagieren	6420
+tun was jemand anderes sagt	6420
+von Fanggeräten aufstellen	6420
+verursachen dass etwas herauskommt	6420
+tun bewirken	6420
+jemanden bestrafen	6420
+sich nicht übermäßig belasten	6420
+zwingen	6420
+äußern	6421
+jemand unerwünscht ansprechen	6421
+sich um etwas bemühen nach etwas streben	6421
+lebhafte Erörterung Diskussion	6421
+erleben	6421
+erwischen ertappen	6421
+mit jemandem Umgang pflegen sich mit jemandem einlassen	6421
+nach etwas Ausschau halten	6421
+herausfinden	6421
+Auskunft	6421
+ansprechen pejor	6421
+jemanden achten hochschätzen	6421
+eine Falle stellen ertappen	6421
+herumgehen wo man nichts zu suchen hat	6421
+folgen	6421
+sich entschließen	6421
+veranstalten	6430
+Anstrengung Arbeit	6430
+tun ausführen	6430
+ein Ei legen	6430
+am Anfang als Erstes	6430
+schlecht nachlässig	6430
+Vorteil	6430
+bewirken erledigen	6430
+Hemmnis Schwierigkeit	6430
+so in dieser Weise	6430
+sich abspielen	6430
+sich erfüllen	6430
+oft ohne Zutun	6430
+unlösbares Problem Bias	6430
+sich bei der Arbeit auf etwas verstehen und daher schnell und dennoch gut arbeiten	6430
+sich sehr bemühen viel arbeiten	6430
+gestatten	6430
+vollständig	6430
+ohne Ergebnis	6430
+umsonst	6430
+Wirklichkeit werden	6430
+fiktiver Nachname	6430
+in der Lage sein vermögen	6430
+etwas weniger intensiv betreiben	6430
+Vorsicht	6430
+sich mit einem unzureichenden Ersatz helfen sich durch jemanden etwas Ersatz schaffen	6430
+Problem	6430
+in Ordnung erfolgreich abgeschlossen	6430
+für etwas sorgen etwas bewirken	6430
+gesundstoßen zu Wohlstand kommen	6430
+misslungen	6430
+meiden aus dem Weg gehen	6430
+beschwerlich umständlich verdrießlich	6430
+in etwas machen	6430
+gestatten geschehen lassen	6430
+Verwaltung nehmen weiterführen	6430
+möglich sein dürfen	6430
+zulassen belassen	6430
+darüber schlafen sich etwas noch einmal überlegen	6430
+zustande bringen	6430
+erreichen fertigbekommen	6430
+mit großer Anstrengung	6430
+auf gut Glück mit dem Mut der Verzweiflung	6430
+weggehen sich davonmachen Eheversprechen zurückziehen	6440
+in Abrede stellen leugnen	6440
+richtig	6440
+kleinlich spitzfindig eine Bedeutung finden	6440
+einig einverstanden	6440
+einmischen	6440
+zulassen erlauben	6440
+sich einmischen	6440
+für gültig erklären bekräftigen festmachen	6440
+Abrede	6440
+bewahre	6440
+ja	6440
+dürfen sollen	6440
+geben	6440
+entgegengesetzt	6440
+eventuell vielleicht	6450
+planen	6450
+Anliegen Vorhaben	6450
+vorhaben sich vornehmen beabsichtigen	6450
+in einem günstigen Augenblick geschehend eintretend zu jemandes Absichten passend	6450
+festsetzen festlegen bestimmen	6450
+mit etwas enden	6450
+Annahme Vermutung Vorstellung	6450
+vertrauen glauben	6450
+aufhören etwas sein lassen	6450
+Wille	6450
+mit Sicherheit	6450
+passend sein gelegen sein	6450
+hü oder hott in welche Richtung	6460
+stur	6460
+Ausdauer Stehvermögen	6460
+wegfressen	6460
+mit Leib und Seele	6460
+jemandem etwas zu Essen aufdrängen	6460
+notorisch unverbesserlich	6460
+Frau die andere aufhetzt	6460
+warten Geduld haben	6460
+behalten	6460
+alt notorisch	6460
+nicht wahrnehmen wollen	6460
+sich behaupten sich durchsetzen	6460
+an den Kopf werfen	6500
+jemand der zur Hälfte für etwas aufkommt	6500
+locker leichtlebig	6510
+unerzogen von schlechtem Benehmen	6510
+Frau pejor untreu	6510
+wild unflätig	6510
+richtig ordentlich echt	6510
+moralisch verwerflich	6510
+sehr streng unerbittlich hart rücksichtslos ohne Rücksichtnahme	6510
+Gutes	6510
+wie es den Manieren entspricht	6510
+durchtrieben	6510
+böse lästig	6510
+schlimm hässlich	6510
+treulos	6510
+Habsucht	6520
+Leichtfertigkeit Ausschweifung	6520
+schlechter Charakter schlechte Art	6520
+Bekräftigung der Wahrheit in Interjektion	6530
+wahrhaben	6530
+vielleicht wahrscheinlich	6530
+Beteuerung der Wahrheit	6530
+jemanden beschwindeln einreden	6530
+aufrichtig	6530
+sich erheben	6530
+anlügen	6530
+wahrhaftig echt	6530
+vortäuschen so tun als ob	6530
+fangen	6540
+jemanden abpassen	6540
+herumführen	6540
+umgehen vermeiden	6540
+Betrüger	6540
+im Verborgenen aus dem Hinterhalt	6540
+offenlegen darlegen	6540
+sich anders stellen geben als man ist	6540
+jemandem einen Streich spielen	6540
+verpetzen denunzieren	6540
+Betrüger Dieb	6540
+alten alleinstehenden Menschen in erbschleicherischer Absicht pflegen	6540
+anführen irreführen täuschen	6540
+Bogen	6550
+ein Grund etwas nicht zu tun	6550
+sich um etwas nicht kümmern	6550
+Haken	6550
+oberflächlich flüchtig erledigen	6550
+unordentliche Person	6550
+die Aufforderung Anweisung den Auftrag haben etwas Bestimmtes zu tun	6550
+ständig langsam tun	6550
+unentschuldigt dem Unterricht fernbleiben	6550
+auf anständige Weise	6560
+böse verhasst	6560
+gut	6560
+Einzelgänger	7010
+sozial hochgestellter Mensch	7010
+Gemeinschaft der unverheirateten jungen Männer eines Dorfes die sich für die Dauer der Kirchweih zusammenschließen um diese zu organisieren und zu feiern	7010
+Altersrente insbes. Witwenrente	7010
+am sozialen Aufstieg arbeiten	7010
+sich beugen erniedrigen	7010
+US-Amerikaner	7010
+Gemeinschaft von jungen Männern aus einem Dorf die die Kirchweihfeier organisieren und danach als Stammtischgruppe zusammenbleiben	7010
+vornehm reich	7010
+unerwünschtes Kind	7010
+alter Mann in Heilsbronn der dort als Original bekannt war	7010
+eine Freundschaft eingehen beginnen	7010
+hervorheben	7010
+Kind aus einer Beziehung zwischen einer deutschen Frau und einem US-Amerikaner pejor	7010
+Gemeinschaft der unverheirateten jungen Frauen eines Dorfes die sich für die Dauer der Kirchweih zusammenschließen um diese zu organisieren und zu feiern	7010
+Mensch der eine Traglast auf einem Gestell auf dem Rücken trägt	7010
+Frau die aus dem eigenen Dorf des Sprechers stammt	7010
+alteingesessener Bewohner einer Landschaft eines Ortes	7010
+neu in eine Gemeinde ziehen	7010
+unter Nachbarn üblich nach Art der Nachbarn	7010
+beseitigen	7010
+besuchen	7010
+Inzucht	7010
+fiktiver Gesprächspartner	7010
+freistehend einzeln	7010
+Vermögen soziale Stellung erwerben	7010
+Gastarbeiter	7010
+nicht mehr zusammen sein	7010
+gegenseitige Unterstützung	7010
+Zigeuner pejor	7010
+jemand der durch harte Arbeit sozialaufsteigt	7010
+in einem lockeren persönlichen Verhältnis zueinander stehen	7010
+Kind das erwünscht ist	7010
+sozial hochgestellt	7010
+Personen ohne Besitz pejor	7010
+überraschend besuchen	7010
+Gruppe der schulfreien unverheirateten jungen Männer im Dorf	7010
+Zugezogener Flüchtling	7011
+fälschliche Bezeichnung der Einwohner von Kälberau	7011
+Amerikaner evtl. pejor	7011
+spöttisch für die Alteingesessenen im Unterschied zu den nach dem zweiten Weltkrieg neu hinzugekommenen	7011
+Mann mit schwarzer Hautfarbe pejor	7011
+Stadtbewohnerin pejor	7011
+Gastarbeiter evtl. pejor	7011
+Mensch mit schwarzer Hautfarbe	7012
+beste Freundin	7012
+ungehobelt sich ungebührlich benehmend	7020
+geziert zimperlich eigen übertrieben fein steif und konventionell	7020
+unartig frech	7020
+seltsam ungebührlich	7020
+junger Mann der einer den Hof macht	7020
+von Männern betont höflich und gefällig gegenüber Damen	7020
+ohne Verabschiedung grußlos	7020
+gehorchen	7020
+durchgehen	7020
+mürrisch beleidigt	7020
+eine Rolle spielen ein Verhalten annehmen	7020
+übermäßig unangemessen Stolz auf sich selbst sein	7020
+Aufmerksamkeit Wirkung die man ausübt	7020
+aufgehen sich öffnen durch zerreißen	7020
+nicht normgerecht vom Verhalten ungehobelt ungezogen	7020
+vertrieben abgewiesen alleine abgesondert	7020
+den Regeln des Anstands den Normen der Sittlichkeit entsprechen sich schicken	7020
+zerstreiten	7030
+jemandem persönliche Dienste leisten	7030
+streitsüchtig	7030
+plötzlich miteinander streiten	7030
+Sündenbock	7030
+Zwist Streit	7030
+zum Streiten reizen	7030
+streitsüchtig auf Auseinandersetzungen erpicht	7030
+eine Ohrfeige einen Schlag versetzen	7030
+Anlass zum Streit	7030
+Streit herrschen	7030
+lautstark streiten	7030
+Streiterei	7030
+einen Streit auslösen	7030
+befriedet	7030
+Bruder	7100
+ursprünglich von etwas/jemanden herkommen	7100
+jüngstes Kind	7100
+Cousin	7100
+Schweinerasse	7100
+Geschlecht Familie	7100
+Vater Kindersprache	7100
+Frau die ihre erwachsenen Kinder bemuttert	7100
+verheiratete Frau	7100
+männliche wie weibliche Kinder gleicher Eltern	7100
+Soldaten im von Gerhard Leberecht von Blücher geführten Heer	7110
+fiktiver Familienname	7110
+Helmut	7120
+Vinzenz	7120
+fiktive Person Spott	7130
+träumen unaufmerksam sein	7200
+sich äußern sprechen	7200
+weglassen verschweigen	7200
+Wort Detail eines Texts	7200
+geheim	7200
+ohne Absprache	7200
+daherreden	7200
+ohne Weiteres ohne Absprache	7200
+Geschichten Berichte aus der vergangenen Woche	7200
+nennen	7200
+aber	7200
+Sprache	7200
+öffentliche Bekanntmachung einer beabsichtigten Eheschließung	7200
+Schwätzer Bramarbasierer	7200
+zu viel Zeit mit Reden verbringen	7200
+Mundwerk das nicht ruhen kann er spricht ununterbrochen	7200
+provokant unpassend	7200
+originalgetreu exakt	7200
+deplatziert inhaltsleer	7200
+zusammentreffen aufeinandertreffen	7200
+beim Aufsagen eines Textes nicht mehr weiterwissen	7200
+Spruch Aussage	7200
+benennen	7200
+jemand der nicht gerne spricht	7200
+veranlassen dass etwas in der Zeitung erscheint	7200
+viel und nicht wahrheitsgemäß reden	7210
+leeres Gerede	7210
+sehr schnelles und ununterbrochenes Sprechen	7210
+nachbarschaftliche Plauderei	7210
+dumm wirr reden	7210
+dummes Gerede	7210
+wortreich reden	7210
+sich aufspielen Aufmerksamkeit fordern	7210
+klatschen Neuigkeiten austragen	7210
+Art zu reden Gesprächsführung	7210
+Vortrag Rede halten	7210
+lärmende Unterhaltung	7210
+anstellen	7210
+klatschen übel nachreden	7210
+gestikulieren beim Sprechen aufgeregt argumentieren	7210
+Faxe Albernheit	7220
+Spaß Vergnügen	7220
+hinuntersteigen absteigen	7220
+Faxen Albernheiten	7220
+gemeinschaftlich genutzte Brille Scherz	7220
+unsinniges schädliches Vorgehen	7220
+Scherz Schabernack	7220
+nach etwas Ausschau halten	7220
+sich kümmern sich interessieren	7220
+festliche Tracht	7300
+Vergnügen Spaß ausgelassene Stimmung	7300
+Beieinandersein der Nachbarn	7300
+Vergnügen Spaß Kurzweil	7300
+nachmittägliches Zusammensitzen der Nachbarn nicht der Jugend	7300
+der Austausch von Neuigkeiten unter den Nachbarn beim Milchabliefern	7300
+Beieinandersein der Nachbarn zum Austausch von Neuigkeiten	7300
+erhöhte Holzbühne auf der man tanzt	7300
+Gruppe der jungen Männer die abends zusammen ausgehen	7300
+Feuerwerkskörper	7300
+bunte Figur die in einer Schießbude als Ziel dient	7300
+Alkohol trinken in Wortspiel	7310
+Apfel Gabe an die Hütejungen oder Hirten an Pfingsten	7310
+Neujahr in Fügung	7310
+Festessen zur Krönung des Fischkönigs	7310
+Fastnachtsnarr	7310
+Weihnachtswoche	7310
+gut	7310
+Zeitraum hoher Feiertage	7310
+Stroh Gabe an die Hütejungen oder Hirten an Pfingsten	7310
+zum Kirchweifest geschmückter Leiterwagen	7311
+Kirchweihsau	7311
+knusprig attributiver Bestandteil einer Gebäckbezeichnung	7311
+traditioneller Kirchweihkuchen in Zopfform aus Hefeteig	7311
+Schmalzgebäck das aus Teigresten Rosinen und gewürfeltem Weißbrot hergestellt wird	7311
+traditionelles Faschingsgebäck	7311
+breit attributiv gebraucht als Bestandteil einer Gebäckbezeichnung	7311
+Kirchweihlied	7311
+Kirchweihgebäck aus Hefeteig mit Quarkbelag	7311
+Tanzfläche errichten	7311
+Kirchweihgebäck aus Hefeteig mit Zwetschgenbelag	7311
+viereckig attributiver Bestandteil einer Gebäckbezeichnung	7311
+Baum der anlässlich der Kirchweih aufgestellt wird	7311
+Hähnchen die zur Kirchweih geschlachtet gebraten und gegessen wurden	7311
+traditioneller Kirchweihkuchen in Zopfform	7311
+Papierschleife mit der der Kirchweihbaum geschmückt wird	7311
+Zweig mit dem man zu Kirchweih die Türen schmückt	7311
+Kirchweihfigur die ein bestimmtes Kostüm trug	7311
+verkuppeln vermitteln	7321
+Person bzw. Paar die/das durch Vermittlung eine Ehe geschlossen hat	7321
+eine Heirat vermitteln	7321
+Trauzeuge	7321
+Hochzeitkutsche	7321
+Hochzeitsauto	7321
+weggehen sich davonmachen Eheversprechen zurückziehen	7321
+gesetzlich anerkannte Lebensgemeinschaft zweier Personen	7321
+Hochzeitskutsche pejor	7321
+Anrede unter Eheleuten	7321
+Ehebrecher	7321
+Person die beruflich Brautpaare vermittelt	7321
+Geld aufsammeln Kinder beim Brautaufhalten	7321
+Liebespaar	7321
+Hochzeitsgesellschaft	7321
+durch Vermittlung zustande gekommen	7321
+Gottesdienst mit Taufe	7322
+nach Konfirmation bei Respektpersonen Abbitte tun	7323
+Raunächte	7330
+Raunächte inclusive Weihnachten	7330
+Tag des Heiligen Simon 28. Oktober	7330
+mit dem Kopf voran ins Wasser springen	7340
+sportlich kämpfen	7340
+Eisbahn	7340
+sportlicher Wettkampf	7340
+Spiel sportlicher Wettbewerb	7340
+den Sieg erringen beim Sport	7340
+Reiterwettkampf	7340
+Beklemmung Furcht empfinden	7350
+Birke	7350
+Narrenkappe	7350
+posaunenspielen zur Jahreswende	7350
+esoterische Methode um Läuse zu vertreiben	7350
+oberster Teil des Christbaumes	7350
+als Engel kostümierte Posaunenbläser an Neujahr	7350
+männliche Gestalt die im Pfingstbrauchtum eine Rolle spielt	7350
+Anrede für unverheiratete Frau	7351
+Bestätigungsformel	7351
+tschüs Abschiedsformel	7351
+Versteckspiel	7360
+aus Stoffresten zusammengenähter Ball	7360
+sich auf dem Eis mit Schlittschuhen fortbewegen	7360
+mit oder im Wasser spielen	7360
+Samenkugel des Löwenzahns pusten	7360
+jemanden mit Schnee einreiben	7360
+das Sich-Fortbewegen auf dem Eis mit Schlittschuhen	7360
+Schneerolle für einen Schneemann	7360
+spielen wühlen im Dreck	7360
+Schießgerät mit dem Kinder Erbsen und dergleichen in die Luft schießen	7360
+Auge mit beweglichem Lid	7360
+Kinderspiel sich seitlich liegend einen Hang hinabrollen	7360
+Zusammenstoß Stirn an Stirn spielerisch mit Kind	7360
+auf dem Eis gleiten	7360
+Porzellanpuppe	7360
+Spiel	7360
+Schneeball	7360
+Kartenspielen	7380
+leichtsinnig hasardös Karten spielen	7380
+Zug Reihe	7390
+spielen tippen	7390
+fleißiger ehrgeiziger Bauer	7400
+Bauer der bis an die Grundstücksgrenze ackert	7400
+Frau die Dienstboten vermittelt	7400
+Bauer Hofbesitzer	7400
+Vereinigung von Bauern die eine gemeinsam erworbene Dreschmaschine nutzen	7400
+Bauer der neben der Hofarbeit noch in einem Betrieb arbeitet	7401
+Maschine zum Getreideschneiden	7402
+Heurechen	7402
+Gerät zur Bodenbearbeitung der Kohlfelder	7402
+dampfbetriebene Maschine mit Schlot durch die die Dreschmaschine angetrieben wurde	7402
+zweizinkige Getreidegabel	7402
+Stein zum Schärfen der Sense	7402
+Getreidesense	7402
+Unterlage des Dengelambosses	7402
+Spitzhacke	7402
+Maschine mit der man Getreide geschnitten hat	7402
+Gießkanne	7402
+Maschine auch dampfbetrieben mit der man drischt	7402
+Heubaum	7402
+mit dem Rechen etwas säubern z. B. den Acker von Steinen	7402
+Gitter an der Sense	7402
+Messer mit dem die Kartoffeln zerstampft und zu Schweinefutter verarbeitet werden	7402
+Amboss für das Dengeln der Sense	7402
+landwirtschaftliche Zugmaschine	7402
+Bolzen der Langwiede und hinteres Fahrgestell des Leiterwagens verbindet	7403
+Tier das ins Geschirr gespannt wird	7403
+Eisenhülse der Achse des Leiterwagens	7403
+Achsnagel Leiterwagen	7403
+Zuggeschirr	7403
+Zugstrang des Leiterwagens	7403
+moderner luftbereifter Ackerwagen	7403
+beim Montieren des Leiterwagens helfen	7403
+als Zugtier arbeiten	7403
+Seil das die beiden Wagenleitern zusammenhält	7403
+nach hinten anziehen der Zugtiere	7403
+vordere Bremse des Leiterwagens	7403
+Kranz des hölzernen Wagenrads	7403
+Fahrgestell des Leiterwagens	7403
+hinteres Fahrgestell des Leiterwagens	7403
+Teil eine Paares von Zugtieren	7403
+Eisenband das die beiden Deichselarme des Leiterwagens zusammenhält	7403
+Bremsbalken des Leiterwagens an dem die Bremsklötze sitzen	7403
+Tier Zugtier	7403
+Leiterwagen-Fahrgestell	7403
+Spannhebel für Kette die die Wagenleitern stabilisiert	7403
+Wagen mit Gummirädern meist landwirtschaftlich genutzt	7403
+Wagen der in schlechter Verfassung kaum noch zu gebrauchen ist	7403
+Kette die die beiden Wagenleitern zusammenhält	7403
+kurzer Leiterwagenaufbau für Schüttgüter	7403
+einrädrige Karre mit Leiter Schubkarre	7403
+Spannprügel für Ketten oder die Kette selbst	7403
+Deichsel des Leiterwagens	7403
+hölzerner Leiterwagen zum Transport von Heu	7403
+Ziehvorrichtung des Leiterwagens	7403
+zahm als Zugtier abgerichtet	7403
+Zugvorrichtung des Leiterwagens	7403
+über den beladenen Heuwagen gelegte beidseitig befestigte Stange	7403
+Kühe als Zugtiere anspannen	7403
+kraftvolles anziehen der Zugtiere	7403
+Ring der das hintere Fahrgestell des Leiterwagens mit der Langwiede verbindet	7403
+Wagenleitern mit einer Spannkette befestigen	7403
+Hebel zum Drehen der Heuwinde	7403
+Kartoffelpflug mit Schleudergabeln	7404
+Teil des Pflugs	7404
+Gerät zum Abputzen der Pflugschar Eher Teil des Pflugs-Fahrgestell	7404
+landwirtschaftliches Gerät mit dem man die Erde wendet	7404
+senkrecht oder leicht schräg auf den Schlittenkufen stehende Strebe Abbildung 7-10	7405
+Schlittentyp mit nach oben gebogenen Kufen	7405
+Teil des Schlittens seitliche Strebe am Schlitten die die Schlittenleiter stabilisiert	7405
+Teil des Schlittens Brett zwischen den Kufen das auch als Sitzfläche genutzt werden kann	7405
+Rodelschlitten bei dem die Kufen vorn im 90°-Winkel hochgebogen sind	7405
+Rodelschlitten mit vorn kreisrund gebogenen Kufen	7405
+von den Kindern auf dem Eis gebrauchter Schlitten	7405
+Teil des Schlittens vorderer Teil der Schlittenkufe	7405
+Schlitten mit Kufen die vorn im 45°-Winkel hochgebogen sind	7405
+Beschlag der Schlittenkufe	7405
+Rodel- Kinder- Lastschlitten	7405
+Stange mit einem Eisenhaken mit der man von Tieren gezogene Schlitten bremste	7405
+Rodel- Lastschlitten mit vorn kreisrund gebogenen Kufen	7405
+Schlitten mit vorn kreisrund gebogenen Kufen	7405
+Schlitten bei dem die Kufen vorn im 90°-Winkel hochgebogen sind	7405
+Teil des Schlittens breite Schlittenkufe	7405
+Abteil der Scheune	7410
+Abteil der Scheune für Getreide	7410
+Hofplatz	7410
+oberster Boden in der Scheune	7410
+landwirtschaftlicher Betrieb Anwesen	7410
+angebauter Schuppen für eine Kutsche	7410
+Tenne der Scheune	7410
+Tierbehausung	7410
+sumpfig	7420
+bearbeitete Ackerfläche	7420
+gepflügtes Feld	7420
+bis an die Grundstücksgrenze ackern	7420
+Schlamm sumpfiger Boden	7420
+Stelle auf dem Feld	7420
+unbebauter schmaler Streifen Land als Grenze zwischen zwei Äckern	7420
+herabgeschwemmte Ackererde	7420
+Teilstück des Waldes das abgeholzt wurde	7420
+Acker Feld	7420
+Furche die man quer über den Acker zieht damit das Wasser ablaufen kann	7420
+beim Anlegen des Rains über den eigenen Acker hinausackern	7420
+Grenzsteifen des Ackers	7420
+Wiese Weide	7420
+Teil eines Ackers	7420
+Bremse am Leiterwagen	7430
+Gabel die bei der Heuernte verwendet wird	7430
+die Ackerfurche genau entgegengesetzt zur vorherigen Furche ziehen	7430
+Land erstmals aufbrechen um es als Ackerboden zu nutzen	7430
+großer Stein im Acker	7430
+ungleichmäßig besät	7430
+die auf die Wiese oder den Rain beim Pflügen herausgetretene Erde auf den Acker zurückstreifen	7430
+anlegen bebauen	7430
+klopfen zerschlagen	7430
+Ladung Menge die man auf einmal mit dem Wagen transportiert	7430
+sich auf das Feld begeben	7430
+Ernte	7430
+die Sense dengeln wobei die Schneide vom Dengler weg zeigt	7430
+das Verschnüren der Getreidegarben	7430
+Klee auf dem Bock auftürmen	7430
+Säen	7430
+Heu aus dem Heustapel herausziehen	7430
+Frau die sät	7430
+ernten einbringen	7430
+Unkraut mit der Egge aus dem Acker eggen	7430
+das Saatgut mit der Hand ausbringen	7430
+sorgfältig Pflügen sodass kein ungepflügter Streifen stehen	7430
+tragen	7430
+vom Acker abgelesener Stein	7430
+Person die sät	7430
+Klee vom Bock nehmen	7430
+ausschirren Rind	7430
+ansäen anbauen	7430
+Saatgut ausbringen	7430
+Spreu das beim Drusch mit stationärer Maschine anfällt	7440
+Abzugsrohr Entwässerungsrohr	7440
+Leinentuch zum Transport von Klee- und Flachssamen	7440
+Stelle auf dem Feld wo kein Gras wächst	7440
+Getreidereste auf dem Feld nach dem Mähdreschen	7440
+Saat	7440
+Furche	7440
+durch Aufsammeln zusammengeführt	7440
+Erde zwischen Kartoffelwurzeln	7440
+Futterpflanze Onobrychis viciifolia	7440
+den Boden bestellen Früchte anpflanzen	7440
+Strohreste auf dem Feld nach dem Mähdreschen	7440
+letztes Getreide einbringen	7440
+Stück Ackerland	7440
+mit alten Kleidern behängtes Gestell das durch seine Ähnlichkeit mit einer menschlichen Gestalt auf Feldern und in Gärten Vögel und Wild fernhalten soll	7440
+das Pflugwenden	7440
+schmaler Weg im Getreidefeld der durch das erste Mähen entsteht	7440
+geerntetes Getreide	7440
+durch Wind niedergebrochen von Getreide	7440
+auf die Tenne gefallene Futter- oder Getreidereste	7440
+Frau die als Erntehelferin beim Dreschmaschinendreschen das gebundene Stroh wegschafft	7440
+zu dicht säen	7440
+Erntehelfer im Tagelohn	7440
+das Zerkleinern	7440
+Stück Acker	7440
+langer schmaler Acker	7440
+ausgedroschenes Getreide	7440
+durch Wind nach unten gedrückt sein vom Getreide	7440
+Getreideernte	7440
+auf dem Acker nach der Ernte verbliebene Pflanzenreste	7440
+gedeckter Abzugsgraben Entwässerungsgraben	7440
+zusammengestellte Garben Garbenhaufen	7440
+Flurstück größere Ackerfläche	7440
+über die eigene Grundstücksgrenze in den Nachbaracker pflügen	7440
+durch Drehen vom Wind in Unordnung Gebrachtsein des Getreides	7440
+Getreidespreu	7440
+letztes Getreide des Jahres ernten	7440
+Randfläche des Ackers	7440
+beschädigt sein der Getreidesaat	7440
+Getreide das aufgrund von Wind oder Hagel aneinander lehnt	7440
+eine Gasse ins Getreide mähen	7440
+kastrieren	7450
+grasen	7450
+fesseln Kuh	7450
+Öse an der die Kette festgezurrt wurde um eine Tier im Stall anzubinden	7450
+Ring den die Ziegen um den Hals trugen um im Stall angebunden werden zu können	7450
+in gefährlichem Maß rund und prall aufschwellen durch übermäßig viele Gase im Körper	7450
+einen Acker mit einem Zeichen für den Schäfer markieren indem ein Stecken in den Boden gesteckt wird	7450
+Stelle auf dem Feld	7450
+Abfälle die bei der Malzherstellung entstehen	7450
+Futter geben	7450
+das tägliche Mähen des Grases für Futterzwecke	7450
+Mastschwein schlachtreif	7450
+Gänsehirt	7450
+Ferkel von der Muttermilch entwöhnen	7450
+Misthaufen	7450
+Kette mit der ein Hund angebunden ist	7450
+Futtergestell im Stall an dem Ziegen angebunden wurden	7450
+Heuernte	7450
+Vorrichtung mit der man den Schafen bei der Schur die Füße zusammenbindet	7450
+weiches Viehfutter	7450
+Spreu als Viehfutter	7450
+dritter Heuschnitt	7450
+Gerätschaften mit denen man den Schafen bei der Schur die Füße zusammenbindet	7450
+ein Stierkalb kastrieren	7450
+zarter Klee	7450
+Futter dem Eierschalen beigemischt sind	7450
+Schweinehändler pejor	7450
+Futtergabe an Tiere	7450
+Verbotszeichen für den Hirten Strohbüschel	7450
+Wiese	7450
+Kuhmist	7450
+empfangen trächtig werden	7450
+einen Wurf von vier Jungtieren	7450
+Freifläche auf der die Schweine sich frei bewegen und fressen können	7450
+Trog am Brunnen aus dem das Vieh säuft	7450
+Viehfutter reichen	7450
+Samen aus dem geernteten Heu die als Saatgut verwendet werden	7450
+Gesamtertrag an Heu	7450
+Viehfutter aus Grünpflanzen wie Gras oder Klee	7450
+Ring in der Schnauze des Bullen	7450
+Futter aus dem Silo	7450
+zum Stier bringen decken lassen	7450
+Kraftfuttergemisch das die Milchleistung der Kühe verbessert	7450
+Gärfutter das aus Kartoffeln hergestellt wird	7450
+in die Scheune verbringen	7450
+Kette mit der der Ochse angebunden ist	7450
+zeugungsunfähig machen	7450
+Fütterungsmethode bei der den Schweinen weiches Futter vorgesetzt wird	7450
+Backsteinkäse	7455
+kleine Milchkanne	7455
+hart ausgetrocknet	7455
+Bauer der seine Milch selbst in die Stadt fährt und dort verkauft	7455
+Produkt aus Kolostralmilch	7455
+Klumpen Butter	7455
+Stück Butter	7455
+Geschäft in dem Käse verkauft wird	7455
+kleine Milchkanne mit bogenförmigem Griff aus Steingut	7455
+harter ausgetrockneter Teil	7455
+Bienenschwarm	7460
+Führungsbiene im Bienenvolk	7460
+Honigbiene	7460
+Trieb von Wein	7470
+aufgehen von Unkraut	7470
+schwer mit Obst behangen	7480
+abtrocknen Geschirr	7480
+großer eckiger Korb der bei der Apfelernte Verwendung findet	7480
+aufhäufen	7480
+Korb der auch bei der Apfelernte Verwendung findet	7480
+Maiskolben	7480
+zur Bepflanzung gedachtes Stück Erde im Garten	7480
+herabgefallen Obst	7480
+Saatgut ausbringen auf Gartenbeet	7480
+Achseltrieb der Tomate	7480
+Gerät zum Äpfelpflücken	7480
+anpflanzen	7480
+Kartoffelkeime entfernen	7480
+Stütze Stützpflock für Bäume	7480
+Obst ernten	7480
+Hopfen pflücken	7490
+Leiter	7500
+jemandem Arbeit geben	7500
+erbaut errichtet	7500
+ohne Arbeit bei Arbeitsfähigkeit erwerbslos	7500
+Schaufelvorrichtung vorne am Traktor	7500
+zusammenknüllen Papier	7500
+durch Bedienen eines Schalters o. Ä. abschalten ausschalten	7500
+Zeug	7500
+fest verbinden	7500
+Schraube	7500
+Lagerplatz von Baumaterial	7500
+Flusssand aus dem Fluss herausheben	7500
+in Ordnung bringen aufräumen	7500
+Handwerker	7500
+Brauerei	7500
+Hackstock	7500
+kaufmännisches oder gewerbliches Unternehmen	7500
+selbstständig gezüchtete Ware	7500
+verknoten durch Knoten verbinden	7500
+Person die etwas handwerklich repariert	7500
+Handwerker der Siebe herstellt	7500
+Radiogerät	7500
+Zeitung als Packpapier	7500
+geölt geschmiert	7500
+etwas mit kurzen starken Schlägen abhacken abklopfen Ecken Spitzen Ränder	7500
+Gerät mit dem der Metzger das Fleisch fein mahlt	7501
+Griff am Spazierstock	7501
+mit dem Messer verletzen	7501
+hintere Seite der Haue	7505
+Hammer aus Holz	7505
+Schraubenzieher	7505
+Gegenstand der für handwerkliche Arbeiten genutzt wird	7505
+Mörtel hinwerfen	7510
+Zapfhahn	7510
+Meißel	7510
+sich beim Hausbau unterstützend beteiligen	7510
+Latte langes meist kantiges Stück Holz das im Verhältnis zu seiner Länge sehr schmal und flach ist	7520
+durch Sägen entfernen	7520
+Balken	7520
+in kleine Stücke geschlagenes Holz	7520
+Sägewerk	7520
+Latten unter die Deckenbalken nageln	7520
+Zündholz	7520
+Bauholz	7520
+langes meist kantiges Stück Holz das im Verhältnis zu seiner Länge sehr schmal und flach ist	7520
+Hartholz	7520
+Bürstenbinder	7520
+Tischler	7520
+kleines schlechtes Messer	7530
+kleiner Dengelamboss der auf dem Feld verwendet wurde	7530
+Drahtseil	7530
+dünneres längliches an einem Ende zugespitztes Stück aus Eisen	7530
+Schmied	7530
+Kette an der man die Sense befestigte wenn man sie dengelte ohne das Sensenblatt vom Sensenstiel zu trennen	7530
+Schafleder	7540
+kleiner Schuhnagel aus Eisen	7540
+schlecht minderwertig	7545
+mit Stichen versehen damit es nicht ausfranst	7545
+Kreuzknoten	7545
+herstellen	7545
+bestimmte Naht die man beim Erstellen von Knopflöchern nutzt	7545
+Schneider	7545
+Wolle	7546
+Baumbestand eine Waldstücks	7550
+Bündel von Eichenreisig	7550
+abgebrochene Baustämme abgebrochene Äste	7550
+Jäger	7550
+auf dem Waldboden liegendes Astholz	7550
+zum Fällen angezeichnet	7550
+Wald mit vorwiegend dünnstämmigen Bäumen	7550
+abgebrochene Äste die man auflesen durfte	7550
+kernfaules stark vermorschtes Holz	7550
+Jagd auf Krammetsvögel	7550
+leer abgeholzt	7550
+Bündel Lindenreisig	7550
+jagdbare wild lebende Tiere	7550
+Wald Forstkultur	7550
+Holzbrett	7550
+Person die Heidelbeeren sammelt	7550
+Fällkerbe in Baumstamm schlagen	7550
+Bündel aus Fichtenreisig	7550
+beim Fällen zerbrechen aufbrechen	7550
+Person die Holz sägt	7550
+auf dem Waldboden liegendes Astholz grün Nadelholz	7550
+mit einer Schusswaffe bei der Jagd auf etwas zielen und zu treffen suchen	7550
+aus Leitersprossen und einem hölzernen Sitz bestehendes Gestell auf dem Jäger dem Wild auflauern und es beobachten	7550
+verwachsenes schwer zu zerhackendes Holz	7550
+Langholzabschnitt	7550
+Holzstapel	7550
+Person die Baumwurzeln aus der Erde gräbt	7550
+Sammelplatz für Mist auf einem Bauernhof bzw. gesammelter Mist auf einem Bauernhof	7550
+Mohnbrötchen	7560
+mischend zubereiten	7560
+sich platzend öffnen	7560
+Hefeteig Kuchen oder Brotteig bei dem Hefe als Triebmittel verwendet wird	7560
+misslungenes Backwerk	7560
+Gebäck	7560
+Käsekuchen flach	7560
+verschiedene Zutaten durch kreisförmige Bewegungen mischen	7560
+Brötchen	7560
+einen kropfartigen Auswuchs bilden beim Brot	7560
+Kirchweihgebäck aus Hefeteig	7560
+Gebäck zum Kirchweihfest	7560
+an einem Backtag als Zweiter backen	7560
+Gebäck aus Mürbeteig	7560
+erstes Stück von abgeschnittenem Kuchen	7560
+Brötchensorte ohne Schnitt	7560
+in der Pfanne geröstet	7560
+Teig formen	7560
+mit Füllung versehen sein von Gebäck	7560
+einzeln gebackenes Stück	7560
+traditionelles Faschingsgebäck	7560
+Kirchweihkuchen der im Gemeindebackofen gebacken wird	7560
+Gebäcksorte die traditionell zu Kirchweih gebacken wird	7560
+Kuchenbelag	7560
+den Teig mit dem Teigroller auf einer Fläche in die Länge ziehend ausbreiten	7560
+in Fett ausgebackenes Gebäck	7560
+beim Schlachten hervorschießendes Blut in einem Gefäß sammeln	7565
+Rindfleisch	7565
+Majoranart	7565
+bratfertig	7565
+Gewürz ähnlich Zimt	7565
+von schlachtbaren Tieren in dem Zustand befindlich in dem ein Tier sein soll wenn es geschlachtet wird	7565
+Wurst	7565
+schlachtreif	7565
+essbare Innereien der Gans	7565
+Körperteile z. B. Hautstücke oder Stücke von Fingernägeln die durch Verletzungen beim Kochen in das Essen gelangen	7565
+das Herausnehmen von Innereien aus einem Schlachttier	7565
+Person die bei der Hausschlachtung den Speck für die Würste schneidet	7565
+Tag an dem geschlachtet wird und Fleisch gegessen wird	7565
+Menge die man normalerweise bei einer Mahlzeit verzehrt	7565
+Schlachtgewürzmischung ohne Piment	7565
+geräucherte Bratwurst	7565
+Schwarte	7565
+in Teile schneiden	7565
+häuten geschlachtetes Tier	7565
+Anfangs- oder Endstück der Wurst	7565
+Fischei	7570
+stehendes Gewässer in dem Fische überwintern	7570
+Mühle	7580
+grob gemahlenes Getreide	7580
+die Zimmerwand weiß streichen	7590
+Name der örtlichen Tageszeitung	7595
+großes dickes Buch	7595
+Ware Handelsgut	7600
+Kundengeschenk beim Einkauf	7600
+durch Verdrehen einer Kette zusammenfügen befestigen	7600
+kostspielig	7600
+Armut Verarmung eines Bauernhofs	7600
+Misswirtschaft	7600
+Verzeichnis angebotener Waren	7600
+in größerem Umfang einkaufen	7600
+Geld Vermögen	7600
+auf Vorrat kaufen	7600
+vereinbaren aushandeln	7600
+Straßenverkäufer für Würste	7600
+ärmlich	7600
+für gültig erklären bekräftigen festmachen	7600
+Geld ausgeben etwas erwerben	7600
+Frau die am Wochenmarkt Waren feilbietet	7600
+Heringsverkäufer	7600
+Person die etwas zahlen muss	7600
+bestellen ordern	7600
+hergeben Geld	7600
+Geschäft durch dem Verkauf von Tauben	7600
+junge Frau die Milch in die Stadt fährt und dort verkauft	7600
+sich finanziell verausgaben	7600
+Porzellanladen	7600
+Strafe zahlen	7600
+Geld Wert	7600
+historischer Gebrauchtwarenmarkt in Nürnberg	7600
+kaufen	7600
+Raum mit unnützen Dingen	7600
+sehr teuer	7600
+Geld Sachwerte vertun vergeuden	7600
+kaufen durch Kauf erwerben	7600
+Frau die von Ort zu Ort geht um Hefe zu verkaufen	7600
+Wochenmarkt	7600
+bankrottgehen zahlungsunfähig werden	7600
+Geschäft in dem Käse verkauft wird	7600
+aufbewahren beiseite legen	7600
+Straßenverkäufer für Bratwürste	7600
+Geld Besitz	7600
+umsonst gratis	7600
+Person die einkauft	7600
+Händler wohl mobil	7600
+nehmen	7600
+Milch die für die Stadt bestimmt ist	7600
+das Zahlen von Geld	7600
+Geldschein im Wert von 100	7600
+Münzeinheit	7610
+kleiner Geldbetrag kleine Münze	7610
+jemand der zusätzlich zu seiner Haupteinnahmequelle noch etwas verdient	7620
+etwas ausgezahlt bekommen	7620
+Arbeitslosenunterstützung Kurzwort	7620
+eine Schuld in Raten begleichen	7620
+Schulden abarbeiten	7620
+Geld das ein Mann einer Prostituierten gibt pejor	7620
+Geländer aus Holz	7700
+Geländer aus Latten	7700
+gewähren	7700
+Balken	7710
+Balken als Teil eines Gebäudes	7710
+Haus mit einem Durchgang der zwei Straßen verbindet	7710
+oberster länglicher Balken des Dachstuhls	7710
+fertig gebaut Haus	7710
+mittlerer Querbalken des Dachstuhls	7710
+das Bauen Errichten Herstellen	7710
+länglicher Balken des Dachstuhls	7710
+senkrechter Stützbalken im Dachstuhl	7720
+Türschelle des Tores	7720
+Stube	7720
+Zimmerdecke	7720
+Mönch Scherz	7720
+Raum zwischen oberstem Geschoss und Dach eines Gebäudesaum zwischen oberstem Geschoss und Dach eines Gebäudes	7720
+Zimmer Wohnzimmer	7720
+Aufbewahrungsort für Kartoffeln und Rüben	7720
+oberste Balkenlage auf der der Dachstuhl ruht	7720
+Stube Zimmer	7720
+Türgehäuse	7720
+Stelle auf die das Wasser aus der Dachrinne tropft	7720
+Türschwelle Haustür	7720
+Dachform	7720
+Anrichte	7730
+Gesamtheit an Einrichtungsgegenständen	7730
+Unteraufbau für ein Möbelstück	7730
+Bank	7730
+Sitz	7730
+kleiner Schrank mit zwei Türen der oben mit einer Schublade und einem Aufsatz abschließt	7730
+Fußbank	7730
+ein geflochtenes festes Band mit Quaste mit dessen Hilfe sich alte oder kranke Menschen im Bett aufrichten	7730
+klein	7730
+Suppenschüssel	7735
+Kanne	7735
+Gefäß in das gemolken wird	7735
+Suppenteller Terrine	7735
+Flaschenhals	7735
+übermäßig gefüllter Sack	7735
+Nachttopf	7735
+zum Transport von Flaschen vorgesehener in einzelne Fächer unterteilter offener Behälter	7735
+Wasserkrug	7735
+Gefäß für Getreideabfälle	7735
+Tongefäß für Zimmerpflanzen	7735
+Glasbehälter in dem ein Fisch gehalten wird	7735
+Melkeimer	7735
+Gefäß in dem Bier ausgeschenkt wird Maßeinheit für Bier	7735
+Korb der auch bei der Apfelernte Verwendung findet	7735
+großer eckiger Korb der bei der Apfelernte Verwendung findet	7735
+Korb mit dem man Erde trägt	7735
+löchrig werden	7735
+kleiner Korb für die Obsternte	7735
+Aufbewahrungstank für Mais	7735
+Lappen zum Nassaufwischen	7736
+Messer	7736
+eiserne Schneeräumschaufel	7736
+Abfall beim Meerrettichputzen	7740
+Brotteig anrühren	7740
+Truhe in der gedörrte Birnen und Pflaumen über den Winter aufbewahrt werden	7740
+Handlung des Kochens	7740
+das Übergießen von Kaffeepulver mit heißem Wasser	7740
+mariniert in Essig gelegt	7740
+Wasser Spülwasser	7740
+Porzellan	7740
+grobes Sieb	7740
+Gestell aus Gitterrosten zur Aufbewahrung von Äpfeln	7740
+in der Pfanne geröstet	7740
+Brett auf das man Kaffeegeschirr usw. stellt um es aus der Küche an den Esstisch zu tragen	7740
+Vorteig für Brot anrühren	7740
+Säubern von Petersilie	7740
+Gesamtheit des Küchengeschirrs das gespült werden muss	7740
+Küche	7740
+Eßgeschirr	7740
+Brotschrank	7740
+angebrannt von Speisen	7740
+Küche in der ein großes Durcheinander herrscht	7740
+Sieb durch das gekochte Kartoffeln oder Äpfel gedrückt werden	7740
+kleiner Tiegel mit dem in der Küche Wasser geschöpft wird	7740
+kleines Küchensieb	7740
+mit dem Löffel herausholen bis alles verzehrt ist	7740
+Kochtopf	7740
+Geschirr	7740
+Schöpfkelle aus Blech	7740
+Schaum auf zerlassener Butter	7740
+Krautfass	7740
+fort verbrannt	7750
+kleine Kohlenschaufel	7750
+Asche aus dem Herd	7750
+warm	7750
+Holzhammer	7750
+Wärme	7750
+Feuer machen	7750
+Nachtlicht	7760
+kleine Laterne	7760
+das Trocknen frisch gewaschener Wäsche	7770
+gewaschene Kleidung	7770
+Bettlaken	7770
+sauer	7770
+Waschbrett	7770
+Zudecke	7770
+Seifenbrühe	7770
+putzen aufräumen	7780
+Großreinemachen halten	7780
+Stofffetzen Putzlumpen	7780
+Geschirr zum Trocknen umgedreht hinstellen	7780
+sich anhängen von Schmutz an Wagenrädern	7790
+putzen reinigen	7790
+Anblick des Durcheinanders in der Küche nach dem Kochen	7790
+kleiner Gemüseabfall	7790
+Reste Rückstand	7790
+Fußspuren auf frisch geputztem Boden	7790
+Schubkarren	7800
+tragen	7800
+Schneepflug	7800
+infolge ungleichmäßiger Bewegung auf unebenem steinigem o. ä. Untergrund schüttern wackeln	7800
+Bremse die bei Gefahr betätigt wird	7800
+Umhängesack	7800
+fahren	7800
+nach Hause bringen	7800
+Tragegefäß Korb um abgerutschte Ackererde wieder nach oben zu tragen	7800
+Verkehrszeichen	7800
+das Abfahren eines Verkehrsmittels	7800
+Gefäß in das man Äpfel pflückt	7800
+Leinentuch zum Transport von Einstreue	7800
+Leinentuch zum Transport von Gurken	7800
+Brücke über Straße oder Eisenbahnlinie	7810
+tief eingeschnittener Weg	7810
+schmale Straße in einer Siedlung	7810
+Dampfwalze	7810
+Weg der für Fußgänger zugänglich ist	7810
+Kurve eines Wegs	7810
+auf dem Weg	7810
+Holzweg	7810
+unbefestigter schmaler Weg der zwischen Feldern und Wiesen hindurchführt	7810
+schneefreigemachter Weg	7810
+Teil des Rades der die Bereifung aufnimmt und hält Radkranz	7820
+unsicher Rad fahren	7820
+Straßenbahn	7820
+niedrigster Gang des Getriebes	7820
+Auto	7820
+bei Motorfahrzeugen beim Fahrrad und bei Maschinen Vorrichtung zum zeitweiligen Ausschalten der Verbindung zwischen Antrieb und Rädern	7820
+landwirtschaftliche Zugmaschine	7820
+plötzlich sehr schnell losfahren	7820
+abgenutzter Reifen	7820
+beim Radfahren in die Pedale treten	7820
+großer Kraftwagen mit vielen Sitzen zur Beförderung von Personen	7820
+Fahrrad fahren	7820
+Kraftstoff-Luft-Gemisch das dem Motor eines Fahrzeugs durch Betätigen des Gashebels des Gaspedals zugeführt wird um die Motordrehzahl zu erhöhen	7820
+Kutsche Hochzeitskutsche	7820
+akustisches Gerät Hupe mit dem die Zugaufsicht das Zeichen zum Schließen der Türen gibt dem die Abfahrt des Zuges folgt	7830
+Eisenbahnzug	7830
+Personenzug der an jeder Station hält	7830
+Eisenbahnschiene	7830
+Entgelt für die Beförderung von Postsendungen	7840
+Reise	7850
+führen sich bis zu einem gewissen Punkt erstrecken	7850
+gedeckter Abzugsgraben Entwässerungsgraben	7900
+Wehr zum Stauen von Wasser in Bächen	7900
+Brunnen mit Wasserfontänen	7900
+Wasser das in einem Strahl aus der Dachrinne zur Erde fällt	7900
+Ort Stelle an die das Vieh zum Saufen geführt wurde	7900
+Entwässerungsgraben reinigen	7900
+alteingesessener Bewohner einer Landschaft eines Ortes	8100
+in dieser Gegend	8100
+Bewohner Bayerns im Unterschied zu den nach dem zweiten Weltkrieg neu hinzugekommenen pejor	8100
+siedeln	8100
+Einwohner von Diespeck	8100
+Region Gegend	8100
+Einwohner Bambergs	8100
+Dorf in Fügung	8110
+Stadtbewohner	8120
+Einwohner von Wohlmuthshüll	8130
+zu Rödelsee gehörend	8130
+Bezeichnung für einen Einwohner von Steinfeld	8130
+aus Treunitz	8130
+Au	8130
+aus Buckenreuth	8130
+aus Schaippach	8130
+in Nürnberg stattfindend	8130
+Person aus Wallenfels	8130
+aus Drosendorf stammend	8130
+aus Lobenstein stammend	8130
+Bad Neustadt an der Saale	8130
+Bezeichnung für einen Einwohner von Issigau	8130
+Bezeichnung für einen Einwohner von Lauf	8130
+Landschaft zwischen Nürnberg und Erlangen	8140
+Einwohner eines fiktiven Ortes dessen Einwohner gerne etwas annehmen Spott	8150
+fiktiver Ort dessen Einwohner gerne etwas annehmen Spott	8150
+Spottname für einen Einwohner von Lauf	8150
+Einwohner von Albertshof Spottname	8150
+Einwohner von Schlaifhausen Spottname	8150
+Einwohner von Lauf Spottname	8150
+Einwohner von Volsbach Spottname	8150
+Einwohner von Kahl am Main Spottname	8150
+fiktiver Ortsname	8150
+fiktiver Ort dessen Einwohner geizig sind Spott	8150
+Spottname für einen Bewohner des Altmühltals	8160
+Bezeichnung für einen Bewohner der Gegend um Michelfeld	8160
+Bezeichnung für einen Bewohner der Gegend um Bieswang	8160
+Bezeichnung für einen Bewohner der Gegend um Eußenheim	8160
+Elsässer pejor	8160
+Polen	8160
+in eine Gemeinde zuziehen	8160
+Bezeichnung für einen Bewohner der Gegend um Burgwindheim	8160
+nach böhmischer Art in Fügung	8160
+Bezeichnung für einen Bewohner der Gegend um Glasofen da diese Gegend zur Grafschaft Wertheim gehörte	8160
+Bezeichnung für einen Einwohner von Emskirchen	8160
+wohl Spanier pejor	8160
+Spottname für einen Bewohner des Spessarts	8160
+Amerikaner	8160
+Türke pejor	8160
+Ungar	8160
+Spottname für einen Einwohner von Bindlach	8160
+Bezeichnung für einen Bewohner der Gegend um Dingolshausen	8160
+Russe evtl. pejor	8160
+Frau evtl pejor Mädchen das mit einem Amerikaner befreundet ist	8160
+Grieche	8160
+Bezeichnung für einen Bewohner der Gegend um Rieshofen	8160
+Spottname für einen Bewohner der Sander Gegend	8160
+Gegend um Schwabach	8160
+Spottname für einen Bewohner des Steigerwaldes	8160
+Flüchtling pejor	8160
+Bezeichnung für einen Bewohner der Gegend um Immeldorf	8160
+wie in Bayern üblich	8160
+Person die neu in der Gemeinde ist	8160
+Bezeichnung für die Bewohner der Gegend um Nürnberg	8160
+Bezeichnung für einen Bewohner der Gegend um Neudorf	8160
+Gegend um Schwabach bzw. entlang der Schwabach	8160
+Bezeichnung für einen Bewohner der Gegend um Egersheim	8160
+Spottname für einen Bewohner der Gegend um Eismannsberg	8160
+Platzknecht Aufsichtsperson über einen Platz	8200
+in Deutschland und Österreich staatlicher Angestellter auf Lebenszeit mit Pensionsberechtigung und besonderen Dienst- und Treuepflichten der einen Eid auf die Verfassung leisten muss	8200
+Napoleon Bonaparte ehemaliger Kaiser der Franzosen	8210
+in Hinblick auf die Bevölkerungspolitik	8210
+Verwaltungsebene	8220
+Arbeitslosengeld beziehen	8220
+Finanzamt	8220
+Abgabe von Naturalien der Bauern an den Pfarrer	8220
+Staatskasse Spott	8220
+Grundstück Boden als Besitz	8221
+Feldgeschworener	8221
+jeden Zentimeter Ackerland und nach Möglichkeit sogar etwas mehr unter den Pflug nehmen	8221
+vermessen abgrenzen	8221
+Grenze zur DDR	8221
+Spritze zum Feuerlöschen	8222
+Polizei	8230
+etwas durch Prozessieren verlieren	8300
+prozessieren	8300
+Beamter der im Auftrag der Gerichte Zustellungen Ladungen und Vollstreckungsmaßnahmen durchführt	8300
+verklagen	8300
+Person die ausreißt	8300
+einzelner geerbter Gegenstand	8300
+Hinrichtung durch köpfen	8300
+plötzlich angreifen	8310
+Mann der eine Person mit Gewalt zur Liebe zwingt	8310
+Verbrecher	8310
+Haftstrafe verbüßen	8310
+krumme Sache Illegales	8310
+leihen ohne Rückgabe	8320
+Kleptomanie Stehlsucht	8320
+betrügerischer rückfälliger Mensch	8320
+Holzdiebstahl	8320
+arm besitzlos	8330
+gehören Eigentum sein	8330
+das Deine das was du besitzt	8330
+sich von jemandem Geld leihen um einen Vorschuss bitten	8330
+Besitz	8330
+ein Kind das das Schuljahr wiederholen muss vom letzten Jahrgang übernehmen	8330
+jemandem nebenher als Anteil Gewinn zufallen	8330
+mit einem Eigentumskennzeichen versehen sein	8330
+fangen	8330
+sparsam sein	8330
+Besitz Vermögen	8330
+Geldzahlung des Hoferben an dessen Geschwister	8330
+Hab und Gut Besitz	8330
+ohne Zeilen einzuhalten von schreiben	8400
+Wörterbuch	8400
+multipliziert mit	8400
+geschrieben sein	8400
+dem Unterricht fernbleiben	8400
+unentschuldigt dem Unterricht fernbleibend	8400
+ergeben als Rechenergebnis	8400
+U	8400
+Schullehrerin	8400
+die Zeile nicht einhalten	8400
+Schüler	8400
+wegbleiben	8400
+Analphabet	8400
+Rechnung Erwartung die auf Trugschlüssen aufgebaut ist	8400
+ein Kind in die Schule aufnehmen und eingewöhnen	8400
+schreiben ohne die Zeilen einzuhalten	8400
+Schule die am Sonntag stattfindet	8400
+Offizier	8500
+Waffe	8500
+Schießpulver	8500
+sturer Soldat	8500
+Angeber beim Militär	8500
+Stabsfeldwebel	8500
+gedienter Soldat	8500
+kleine Kügelchen aus Blei für die Patronen bestimmter Feuerwaffen	8500
+Unteroffiziersrang beim Militär Feldwebel	8500
+zu Fuß kämpfender Söldner	8500
+Angehöriger der höchsten Laufbahngruppe in Streitkräften oder auch polizeilichen oder paramilitärischen Organisationen	8500
+Handgranate	8500
+Heer	8500
+Romanerzählung	8600
+etwas auswendig Gelerntes fehlerlos aber nicht kunstvoll sprechend zu Gehör bringen	8600
+größerer freier Dorfplatz in der Dorfmitte	8700
+Marsch	8700
+Tanzhütte	8700
+Kirchweihtanz auf dem Dorfplatz	8700
+erhöhte hölzerne Plattform für die Musiker	8700
+Gesangsstunde	8720
+geigen	8730
+pfeifen	8730
+Gesang eines Chores	8730
+schlechte Musik von einem Blasinstrument z. B. einer Flöte	8730
+Musik von schlechter Qualität	8730
+Zusammenspiel mehrerer Posaunen	8730
+Loch einer Flöte	8730
+Tanz	8740
+katholisch	8800
+Gott in Grußformel	8800
+Segen	8800
+Gott in Formel	8800
+Blähungen bei Kindern	8810
+verfluchen verhexen	8810
+nicht	8810
+Diener Anhänger	8810
+Wassermann Schreckgestalt Kinderschreck	8810
+Hexe Schreckgestalt Kinderschreck	8810
+das Reich Gottes	8810
+Handlinie die beim Handlesen für die Zahl der zu erwartenden Kinder steht	8810
+verzaubern	8810
+um Hilfe bitten	8810
+Angehöriger einer evangelisch-lutherischen Kirche	8820
+den Himmel betreffend zu ihm gehörend dort befindlich	8820
+Predigt des Pfarrers anlässlich des Pfingstfests	8820
+Angehöriger einer protestantischen Kirche	8820
+evangelisch-lutherisch	8820
+Gipfel höchste Stelle eines Berges	8820
+weich	8820
+Urvater der Menschheit	8820
+Gesamtheit der Bücher des Alten und Neuen Testaments Heilige Schrift	8820
+Gesangbuch	8820
+nach unten steigen	8820
+Dom	8830
+Ende der Arbeitszeit	8830
+Kreuzzeichen religiös	8830
+vor dem Gottesdienst läuten	8830
+vom Priester geweihtes Wasser das für bestimmte religiöse Rituale verwendet wird	8830
+im Innern einer Glocke lose befestigter Stab mit verdicktem Ende der beim Läuten an die Wand der Glocke schlägt und den Klang erzeugt	8830
+die Glocke die läutet während der Pfarrer die Sterbesakramente bringt	8830
+drittes Läuten vor dem Gottesdienst	8830
+sich am Kircheneingang das Kreuz über Stirn und Brust schlagen	8840
+Predigt	8840
+durch Läuten den Beginn von etwas verkünden anzeigen	8840
+am Abend stattfindender Gottesdienst an Heiligabend	8840
+Gottesdienst mit der Bitte um Schutz der Ernte vor Hagel	8840
+Gottesdienst während der Passionszeit	8840
+während des Vaterunsers läuten	8840
+erklingen ausklingen	8840
+Läuten der Kirchenglocken zum Vaterunser	8840
+Abendgebet	8840
+Gottesdienst der nachmittags oder am Abend stattfindet	8840
+Vaterunser-Gebet	8840
+Gottesdienst in den frühen Morgenstunden	8840
+Läuten der Kirchenglocken zur Wandlung	8840
+Kirchengemeinde Kirchgänger	8840
+Mensch der an einer Prozession teilnimmt	8850
+Osterei	8850
+pfeifen	8850
+Engelfigur	8860
+Feiertag	8860
+Person die geheiligt wurde	8860
+Mesner	8870
+Priester Pfarrer	8870
+agil überaus lebendig	9100
+sich auswirken	9100
+Angelegenheit Affäre	9100
+walten vorhanden sein	9100
+hervorbringen	9100
+entstehen	9100
+mehr	9100
+Angelegenheit Ereignis	9100
+vorhanden sein herrschen	9100
+Gegenstände Siebensachen	9100
+Exemplar	9100
+leben	9100
+nicht etwas	9100
+Unglück	9110
+Zeit wirtschaftlicher Not Inflation	9110
+langsamer dummer Mensch	9110
+sich ergeben zu Pass kommen	9120
+gerades Wachstum aufweisen	9120
+sich abspielen	9120
+machen	9120
+herstellen erzeugen	9120
+verschwenden wegwerfen	9120
+in etwas erzeugen machen	9120
+gelingen glücken	9120
+ergeben resultieren in	9120
+hervorbringen	9120
+errichten aufbauen	9120
+zutage treten hervortreten	9120
+Futur-Umschreibung	9120
+durch den Winter kommen	9120
+in bestimmter Weise vor sich gehen	9120
+stellen	9120
+entrinnen	9120
+durch Wind niederbrechen von Getreide	9130
+verbrauchen	9130
+zerbrechen aufbrechen	9130
+durch Drücken zerkleinern	9130
+verdorben von minderer Qualität	9130
+aussetzen nicht funktionieren	9130
+durch Stechen öffnen	9130
+zum Zerplatzen	9130
+Schadstelle	9130
+mit Gewalt in Stücke sprengen	9130
+durch Fahren stark beanspruchen verschleißen abnutzen	9130
+brechen von Knochen	9130
+festtreten	9130
+beim Pflugwenden den Nachbaracker beschädigen	9130
+mit dem Unterrichtsstoff nicht zurechtkommen	9130
+absterben kaputt gehen	9130
+schadhaft werden entzweigehen mechanisch	9130
+einen Krach verursachen	9130
+vergehen zerfließen	9130
+mit dem Fingernagel zerdrücken	9130
+zerstört nicht mehr brauchbar	9130
+durch Hacken zerkleinert Fleisch	9130
+das Ziel verfehlen	9130
+durch Schlafen verpassen	9130
+inwendig hohl leer	9130
+restlos verbraucht werden	9130
+Art Weise	9200
+als	9200
+leergedroschen	9200
+Besten	9200
+hart ausgetrocknet	9200
+solchermaßen	9200
+aber	9200
+ohne Komplikationen ablaufen	9200
+sicher verlässlich	9200
+zum Überlaufen übermäßig	9210
+größer als das Kleinste aber kleiner als das Nächstgrößere	9210
+sperriger unförmiger Gegenstand	9210
+klein	9210
+ein starkes Stück Exemplar von etwas	9210
+engständig	9210
+überaus dünn	9210
+stark breit	9210
+groß geräumig	9210
+Begrenzung oberes Ende	9210
+das was besonders grob ist	9210
+hineinpassen	9210
+dünn	9210
+groß im Unterschied zu einer kleineren Sorte Mach-Art Ausprägung	9210
+genau knapp	9210
+sehr dünn	9210
+eine lange Reihe entlang	9211
+weit	9211
+breit wie eine Sämaschine	9212
+Tiefe	9213
+zu Ringeln geformt	9220
+klumpig werden	9220
+rechter oder linker flächiger Teil eines Gegenstands Körper	9220
+mit einem Kropf versehen	9220
+eben	9220
+ein unerwünschtes Wachstum aufweisend das durch Drehung verursacht ist	9220
+überaus krumm sehr krumm	9220
+rund und weich	9220
+geradlinig	9220
+Ecke	9220
+biegsam	9220
+krumme Linie	9220
+durch Blasen formen	9220
+halbrund nur auf einer Seit rund	9220
+einer Kugel gleichend	9220
+regnerisch	9230
+besonders von Lebensmitteln nicht alt abgestanden welk o. a.	9230
+Läuten einer Glocke	9230
+Tragfähigkeit haben	9230
+hart unnachgiebig	9230
+mit etwas bedecken	9230
+weich werden Mitleid empfinden	9230
+Schmutz	9230
+welk werden	9230
+abgenutzt	9230
+geschärft	9230
+überaus heiß	9230
+sauber frei von Verunreinigungen	9230
+Ackererde von großer Tiefe	9230
+sich mit Schimmel bedecken schimmelig werden	9230
+spröde werden von der Haut um den Fingernagel	9230
+schlechte Qualität aufweisend von Holz sodass es nicht zur Herstellung bestimmter Produkte z. B. Räder verwendet werden kann	9230
+Substanz	9230
+mit Öl getränkt	9230
+klumpen wässrig sein vom Schnee	9230
+leuchten glänzen	9230
+drückende treibende Kraft	9230
+rau spröde geworden	9230
+leicht brechend	9230
+sauber neu	9230
+kalkarm	9230
+aus Horn	9230
+zusammenrühren mischen kneten	9230
+mit einer Drehbewegung durch eine Maschine laufen lassen	9230
+Glas	9230
+borstig	9230
+leicht verdorben sein von Getränken Bier	9230
+Säure enthaltend	9230
+pichend in Fügung	9230
+weiß in Fügung	9231
+mit Farbe versehen	9231
+verschiedene Farben aufweisend	9231
+rot kupferfarben	9231
+glitzernd	9231
+grasgrün	9231
+weiß wie Käse	9231
+von brauner Farbe wie eine Wanze	9231
+leuchtend grün	9231
+Blaue	9231
+braun wie ein Reh	9231
+mit Farbe versehen in Fügung	9231
+die Farbe braun zur Bezeichnung einer Limonade	9231
+leuchtend grüne Farbe die im 19. Jh. im Schweinfurt industriell hergestellt wurde	9231
+grün verfärbt	9231
+Dampf Dunst warme Feuchtigkeit	9233
+Wasser als Element	9233
+in einzelnen Tropfen herabfallen	9233
+Dampf entwickeln beim Kochen von Flüssigkeit	9233
+eine Flüssigkeit saugend entfernen	9233
+von Flüssigkeit mit großer Wucht in schnellem Tempo in Form eines Strahls herankommen	9233
+Strahl	9233
+ohne Feuchtigkeit	9233
+trüb undurchsichtig	9233
+durch Feuer beschädigt	9235
+Streichholz	9235
+zum Brennen bringen	9235
+zum Nutzen des Besitzers abbrennen	9235
+anzünden zum Brennen bringen	9235
+hässlich	9240
+ganz genau	9240
+ausgezeichnet	9240
+durch Schreiben abgenutzt	9240
+verrußt schwarz dreckig verdächtig	9240
+hässlich abstoßend	9240
+nicht zu verzeihen	9240
+toll ziemlich	9240
+richtig in gefordertem Maße	9240
+bequem ausgestreckt	9240
+schön gut	9240
+betagt verbraucht	9240
+kümmerlich elend schlecht	9240
+Kleidung anlegen die nicht zusammenpasst	9240
+sehr knapp bemessen kärglich	9240
+sehr unschön	9240
+enttäuschend nicht den Ansprüchen genügend	9240
+rein unverfälscht	9240
+schön beachtlich	9240
+schlecht intolerabel	9240
+ausgesprochen erheblich	9240
+aber	9240
+wenig fruchtbar	9240
+als böse schlimm schlecht gefährlich usw. hinstellen	9240
+öde ereignislose Angelegenheit	9240
+gewöhnlich alltäglich	9240
+nützlich fruchtbar	9240
+recht	9240
+grob	9240
+Bedeutsamkeit erkennen lassen	9240
+alt kaputt in schlechtem Zustand	9240
+genau untersuchen	9240
+gut kräftig	9240
+bemerkenswert anerkennenswert	9240
+lückenhaft mit Leerständen	9240
+verflucht	9240
+schnell rasch	9240
+angemessen reichlich	9240
+plötzlich und mit großer Kraft	9240
+bedrohlich gefährlich	9240
+geringfügig nichtig	9240
+leicht brechend altersschwach zerbrechlich	9240
+sehr eindrucksvoll und Begeisterung auslösend	9240
+die Erdschicht betreffend die unter der bearbeiteten Erdschicht liegt	9240
+ironisch zum Bezeichnen von etwas Negativem	9240
+wirklich	9240
+Vorteilhaftes	9240
+einfach dünn	9240
+leicht zu bearbeitende meist sandreiche Ackererde	9240
+bequem	9240
+vollends	9240
+böse	9240
+sehr passend	9240
+überaus schlecht	9240
+gut wohlmeinend	9240
+Lücken aufweisend	9240
+minderwertige Ackererde	9240
+passend	9240
+fähig effizient	9240
+gut gut gewachsen	9240
+einfach ohne Anstrengung	9240
+ankommen	9240
+zügellos	9240
+einfach gut	9240
+schlimm ungeheuer	9240
+das gleiche	9300
+in das	9300
+durch Verdünnen Vermischen mit Zusätzen in der Menge vermehren ergiebiger machen	9300
+vollständig in jeder Beziehung	9300
+Anderer	9300
+fast beinahe	9300
+nehmen	9300
+oder	9300
+genau so	9300
+wie wenn	9300
+Gleichgewicht	9300
+als ob Vergleich	9300
+als wenn	9300
+durch hindurch	9310
+zum	9310
+bei für	9310
+von Herkunft	9310
+Angabe einer oberen Grenze	9310
+im Haushalt erzeugt	9310
+um	9310
+vor dem	9310
+gegen	9310
+in	9310
+mit jemandem zufällig zusammentreffen jemanden zufällig treffen	9310
+Präposition	9310
+auf lokal	9310
+auf nach	9310
+vom Baum gefallen Ast	9311
+weit	9311
+Brocken	9311
+sich öffnen	9311
+alternatives	9311
+los	9311
+das Herauslösen des Knochengerüsts eines gebratenen Huhns	9311
+aus dem Baumbestand entfernt werden müssen	9311
+entgegen	9311
+öffnen indem man etwas wegnimmt	9311
+voneinander entfernt	9311
+aufbrechen	9311
+nicht harmonieren Kleidung	9311
+ausreißen abreißen die Haare	9311
+locker	9311
+verpassen	9311
+aber	9311
+das Knochengerüst eines gebratenen Huhns herauslösen	9311
+verjagen vertreiben	9311
+auf den Boden werfen	9311
+ansonsten darüber hinaus	9311
+liegen	9311
+abschlagen abhacken	9311
+trotzdem	9311
+die normale Form verlieren	9311
+von etwas durch eine Grenze abtrennen	9311
+oh	9311
+von verschiedener Art	9311
+hinausfallen sich nicht halten können	9311
+herausziehen hervorholen	9311
+zur Sicherheit vorübergehend ausgesiedelt	9311
+zügellos	9311
+Arm in Arm gehen	9312
+an etwas kleben anhaften	9312
+haben	9312
+befestigen anbringen	9312
+rundherum mit einem Gatter versehen	9312
+zurückhalten für sich behalten	9312
+überdies	9312
+entsprechend	9312
+treffen mit Wucht berühren	9312
+aus	9312
+verbinden stabilisieren	9312
+an der richtigen Stelle sein passend sein	9312
+herummachen	9312
+gegenseitig einer gegen den anderen	9312
+auf etwas legen	9312
+die richtigen Abmessungen haben	9312
+anhaften	9312
+an dies	9312
+zusammenbinden Kopftuch	9312
+durch zusammentragen herstellen	9312
+geben schenken	9312
+verkleben	9312
+passen passend sein	9312
+zwei Stück der gleichen Art die zusammen eine Einheit bilden	9312
+daran an sich	9312
+auf etwas liegen	9312
+erhalten	9312
+ergattern	9312
+die Nacht verbringen	9312
+los	9313
+anlachen	9313
+einpflanzen	9313
+anfangen beginnen	9313
+Abschluss	9314
+kein Ende finden	9314
+erreichen	9314
+Angst Problem	9314
+nie mehr	9314
+am Ende	9314
+unüblich	9314
+fiktive Gesprächspartner	9314
+abschließen	9314
+abschnüren abpressen	9314
+sich aus jemandes Blickfeld entfernen und dann nicht mehr sichtbar sein	9314
+anbringen	9315
+herauskratzen	9315
+bedeckt mit	9315
+Beigabe Beilage	9315
+mit dem Besen zur Seite räumen	9315
+mit nach Hause nehmen	9315
+von innerhalb nach außen tragen	9315
+nicht vorhanden sein	9315
+nehmen	9315
+frei von	9315
+von seinem Posten entfernen um seine Stellung bringen	9315
+zu mangeln beginnen schwinden abhanden kommen	9315
+eine GeldSchuld begleichen	9315
+bekommen abhaben	9315
+sich um etwas kümmern	9315
+herabtun	9315
+bedecken	9315
+aus verschiedenen Quellen heraussuchen	9315
+herausgraben	9315
+erhalten	9315
+geben reichen	9315
+in einen schlechten Zustand versetzen	9315
+in Papier einwickeln	9315
+durch Stopfen füllen	9315
+verschenken	9315
+schenken spenden	9315
+gefüllt sein angefüllt sein mit	9315
+ausleeren	9315
+unauffällig übergeben unterjubeln	9315
+mit Schwerem belasten um eine Sache an ihrem Platz festzuhalten	9315
+über etwas gegeben werden	9315
+mitbringen bereitlegen	9315
+üppig	9315
+einen Rest nicht verbrauchen zurücklassen	9315
+vergeuden	9315
+etwas mit Pflöcken abstützen zum Beispiel eine Mauer einen Balken oder übervolle Obstbaumäste	9315
+leihen	9315
+das was erbettelt wurde	9315
+etwas aus Unachtsamkeit oder aufgrund widriger Umstände unwillentlich aufgeben	9316
+verloren gehen verschwinden	9316
+das Zugegensein	9316
+zugegen sein teilnehmen	9316
+kreuz und quer die Zeilen nicht einhaltend	9320
+Lage Richtung quer zu etwas	9320
+mit Löcherns versehen	9320
+ausrechnen herleiten	9320
+diejenige die die Gruppe anführt	9320
+zur Gärung einlagern	9320
+unordentlich unsauber	9320
+falsch	9320
+vier	9320
+an vorderster Stelle an der Spitze ganz vorn	9320
+zwölf	9320
+Gerümpel Kram	9320
+neun	9320
+nur einmal vertreten	9320
+als erstes	9320
+der vorn in der Nähe des Betrachters liegende Teil von dem was man sieht	9320
+acht	9320
+Kram	9320
+zehn Personen	9320
+fünf	9320
+zehn	9320
+wieder Ordnung in etwas bringen	9320
+übersäen verschmutzen	9320
+der Erste	9320
+am Ende einer Reihe	9320
+der Zweite	9320
+erste	9320
+flüchtig in großer Eile im Nu	9330
+ungleichmäßig	9330
+von geringer Größe	9330
+das Kleine als Kategorie	9330
+unnütze wertlose Gegenstände	9330
+alte abgenutzte minderwertige Gegenstände die auf dem Speicher verwahrt werden	9330
+faul schlecht nicht funktionstüchtig minderwertig	9330
+würdig	9330
+Sachen Gegenstände pejor	9330
+reichhaltig	9330
+der andere Teil die andere Hälfte	9330
+arm ärmlich	9330
+leichtsinnig und verschwenderisch mit etwas beim Verbrauch umgehen	9330
+alte minderwertige Ware	9330
+schlecht minderwertig nicht funktionstüchtig	9330
+abgenagt Knochen	9330
+schnell und schlampig hergestellte Ware	9330
+hochrangig Feiertag	9330
+unsinniges Gerede	9330
+schlecht minderwertig	9330
+wertvoller Gegenstand	9330
+einfaches Kleid verächtlich	9330
+auf schnelle und schlampige Weise herstellen und überteuert verkaufen	9330
+exakt	9330
+niedrig im Preis nicht teuer	9330
+schlechte Ware	9330
+Gefäß in dem Bier ausgeschenkt wird Maßeinheit für Bier	9350
+Gestiftete Maß Bier die man im Stehen trinkt	9350
+Viertelliter	9350
+Maßeinheit Gewicht	9370
+weit übergroße Strecke	9400
+vollkommen	9400
+kleiner Haufen	9400
+sehr stark	9400
+ungefüllt	9400
+unermesslich tief	9400
+dann	9400
+Schwarm	9400
+sehr schlecht	9400
+fragt nach der Anzahl Menge	9400
+nicht vorhanden sein mangeln	9400
+erheblich heftig	9400
+des Guten zu viel	9400
+ebenfalls darüber hinaus	9400
+ausgeprägt intensiv	9400
+Ladung Menge die man auf einmal mit dem Wagen transportiert	9400
+nicht wahr	9400
+einen Restbestandteil von einer größeren Mengen noch besitzen	9400
+alle Dinge die Gesamtheit	9400
+von geringem Ausmaß	9400
+tüchtig kraftvoll	9400
+zu sehr in zu großem Umfang	9400
+sehr stark beträchtlich	9400
+aufgehen genug sein	9400
+einige	9400
+bloß nur lediglich	9400
+neben einer anderen Tätigkeit	9400
+abermals	9400
+Superlativ zu gern	9400
+große Menge Zahl Vielfalt	9400
+ausgeprägt außergewöhnlich	9400
+aber wahrlich	9400
+Menge die man in den Mund nehmen kann	9400
+füllen	9400
+niemals	9400
+niemand	9400
+unzureichend	9400
+ziemlich auffallend	9400
+bezeichnet alle Einzelnen einer Gesamtheit ohne Ausnahme	9400
+ungefähr	9400
+kräftig erheblich	9400
+ganz hoch besonders hoch	9400
+vollständig	9400
+Fuhre Menge die auf einen Wagen passt	9400
+kaum	9400
+wenn ich es recht betrachte	9400
+vollständig all	9400
+gleichsam	9400
+meinetwegen	9400
+alle jeder	9400
+vollständig restlos	9400
+in großer Menge hervortreten	9400
+nichts als	9400
+genau in vollem Maß	9400
+bei dieser Gelegenheit dieses Mal	9400
+in geringer Menge	9400
+all gesamt	9400
+voll gefüllt mit	9400
+ja bekanntermaßen	9400
+ganz sehr	9400
+zur Bezeichnung von etwas regelmäßig Wiederkehrendem im Abstand von …	9400
+Menge die in einen Eimer passt	9400
+jedoch	9400
+groß gebührend angemessen	9400
+Kleinigkeit	9400
+ansammeln anhäufen	9400
+halt	9400
+Haufen	9400
+ausreichend in großer Menge	9400
+in wachsendem Maß	9400
+nun mal	9400
+zu mangeln beginnen schwinden abhanden kommen	9400
+Menge Quantität	9400
+überaus sehr	9400
+prall gefüllt abstehen	9400
+Betrag Menge Kleingeld	9400
+tatsächlich	9400
+richtig extrem	9400
+fehlen nicht Vorhandensein	9400
+dauernd immer wieder	9400
+innen im Körper	9400
+auf einmal sofort alles zusammen	9400
+bisschen kleine Menge	9400
+richtig ziemlich	9400
+alle jede	9400
+all jede	9400
+von Herzen kommend	9400
+drinnen innerhalb zwischen den Beinen	9500
+Boden	9500
+bis Ziel	9500
+einwärts	9500
+aus Material	9500
+dort oben	9500
+am oberen Rand	9500
+unter räumlich	9500
+Stelle auf dem Feld	9500
+an dem eben erwähnten räumlich	9500
+in einer Reihe	9500
+für eine Aufgabe abstellen beauftragen	9500
+um	9500
+ganz unten	9500
+umher umeinander	9500
+im Freien	9500
+vor	9500
+oben im höchsten Stock gelegen	9500
+lenken leiten bei Menschen	9500
+hierhin	9500
+am oberen Ende	9500
+rundum herum	9500
+abseits	9500
+in auf	9500
+ganz oben im Magen Hals	9500
+platzieren	9500
+hin zu in	9500
+irgendwo	9500
+auf der Seite drüben	9500
+hier an dieser Stelle lokal	9500
+nach oben führen Weg	9500
+überall	9500
+allerorts bei jeder Gelegenheit	9500
+in welchem	9500
+innerhalb von etwas	9500
+aus Richtung	9500
+sich zurückziehen	9500
+die kleine Zehe	9500
+hängen sich befinden	9500
+an einem unbestimmten Ort	9500
+zu Richtung	9510
+kommend von	9510
+in Richtung innen gehen vom Ausgangspunkt weg	9510
+rundum um diese Sache	9510
+in Richtung	9510
+in Richtung Stadt vom Ausgangspunkt weg	9510
+nach innen gehen auf den Sprecher zu	9510
+Seite	9510
+weit tief	9510
+in Richtung innen laufen vom Ausgangspunkt weg	9510
+in etwas rennen	9510
+in Richtung innen fahren vom Ausgangspunkt weg	9510
+nach drüben	9510
+aus heraus	9510
+drinnen innerhalb eines bestimmten Raumes	9520
+oben darauf	9520
+Daneben	9520
+unten Lage	9520
+in dem	9520
+drunter	9520
+innerhalb	9520
+Darunter in Fügung	9520
+unter etwas hängen	9520
+auf der Oberfläche	9520
+an	9520
+in der Mitte von etwas zwischen anderem anderen	9520
+jetzt aktuell	9600
+den Zeitraum eine bestimmten Zahl von Tagen umfassend	9600
+gelegentlich zuweilen	9600
+danach darauf	9600
+zu der	9600
+halb zur Hälfte von Zeiträumen	9600
+Nacht Tageszeit	9600
+lang temporal	9600
+Tour	9600
+hohes Tempo	9600
+dann von da an temporal	9600
+einmal	9600
+Zeiten	9600
+bereits	9600
+am Morgen in der Frühe Tageszeit	9600
+blicken nachsehen	9600
+zwei Jahre alt	9600
+schon	9600
+Folge von 7 Tagen	9600
+unbestimmter Zeitraum	9600
+von geringem Ausmaß von geringer Länge	9600
+wieviel Uhr	9600
+abends am Abend	9600
+Tag	9600
+Tageszeit	9600
+Läuten zu Beginn des Gottesdienstes	9600
+immer auf jeden Fall	9600
+in diesem Fall	9600
+Morgen Tageszeit	9600
+immerwährend	9600
+zu einem weiteren Zeitpunkt	9600
+jetzt sofort	9600
+mehrere viele Jahre	9600
+stets fortdauernd	9600
+4 Uhr 30	9600
+schnell mal	9600
+schneller leichter	9600
+Zeit	9600
+fortwährend	9600
+voll	9600
+fortwährend notorisch	9600
+Schnelligkeit Tempo	9600
+letzthin	9600
+bis zum nächsten Tag	9600
+Weihnachten bis Neujahr	9600
+nach und nach	9600
+zeitig	9600
+noch bislang	9600
+dereinst	9600
+am Abend	9600
+jetzt unverzüglich	9600
+immer unentwegt	9600
+Lebestag	9600
+bei	9600
+zuvor früher	9600
+Zeitangabe Zeitpunkt	9600
+kurzer Zeitraum	9600
+als Gleichzeitig	9600
+unerwartet plötzlich	9600
+im selben Moment	9600
+plötzlich unerwartet sehr schnell	9600
+endlich	9600
+Freitag	9600
+schnell	9600
+vorgestrig	9600
+noch temp	9600
+eine endlose Zeitspanne eine sehr lange Zeit	9600
+bei Nacht	9600
+deshalb deswegen	9700
+um	9700
+Anlass	9700
+zu dem Zweck	9700
+in dem Fall dass	9700
+deswegen	9700
+ohnehin	9700
+Gelegenheit Ereignis	9700
+wie auf welche Weise	9700
+aus wegen	9700
+aufgrund	9700
+kein Wunder	9700
+in diesem Fall	9710
+wenn cond	9710
+dass damit	9720
+schließlich	9720
+zu Hause bleiben	9800
+stoßen prellen	9800
+aufeinandertreffen	9800
+andersartig unterschiedlich	9800
+herausnehmen	9800
+mitnehmen	9800
+eine Entwicklung zu einem bestimmten Zustand durchlaufen	9800
+hinausgucken	9800
+auf dem Boden liegen	9800
+sich in eine bestimmte Lage bringen	9800
+freilassen	9800
+nach unten rutschen	9800
+durch Zwicken heraustreiben	9800
+spreizen	9800
+etwas verbringen an einen anderen Ort räumen	9800
+herauskommen	9800
+nach draußen gehen	9800
+stehen in Fügung	9800
+bewirken verursachen	9800
+nach hinten springen	9800
+herunterfallen wegfallen	9800
+verweilen	9800
+seitliches Neigen eines Zweirads bei Durchfahren einer Kurve	9800
+aufgeplatzt	9800
+entleert leer	9800
+vorübergehend an einem geeigneten Platz unterbringen hinstellen	9800
+Tour	9800
+verlassen	9800
+aufwärts bewegen	9800
+in großen Mengen hinunterlaufen	9800
+ungeschickt auf der Wasseroberfläche aufkommen	9800
+ablaufen vonstatten gehen	9800
+sich öffnen	9800
+hindurchfahren	9800
+still	9800
+nach außen rinnen	9800
+herausfließen herausquellen	9800
+schnell	9800
+den Kopf anschlagen Kinderwort	9800
+ins Haus bringen die Wohnung mit etwas verunzieren	9800
+kurz und kräftig hin- und herbewegen	9800
+hinausgehen um einer Arbeit einem Geschäft einem Vergnügen nachzugehen	9800
+in etwas kriechen	9800
+herauspfitzen	9800
+bewegen zum Klingen bringen	9800
+nur mit Mühe schließen können	9800
+stehen verharren	9800
+etwas z. B. eine Bremse bis zum Anschlag drücken	9800
+bleiben verbleiben	9800
+an einem bestimmten Ziel vorbeigehen	9800
+durch Ziehen betätigen z. B. eine Bremse	9800
+kleiner werdend an Umfang abnehmend	9800
+niederwerfen wankend machen	9800
+innen bleiben	9800
+nicht durchbrechen	9800
+aus der Regenrinne heraustropfen	9800
+durch Pumpen mit Luft füllen	9800
+sitzen festsitzen	9800
+so dass es immer wieder nach unten fällt	9800
+weit öffnen	9800
+in die vom Sprecher wegführende Richtung fahren	9800
+in einem Zustand verbleiben	9800
+Platz finden	9800
+von oben hinunterkommen	9800
+eine Fläche einen Raum durchqueren	9800
+in etwas legen	9800
+hinunterlaufen	9800
+übereilt handeln	9800
+die Rückseite nach vorne richten	9800
+nach außen befördern	9800
+aufritzen	9800
+nach außen ziehen	9800
+plötzlich sehr schnell losfahren oder losrennen	9800
+nach innen fließen	9800
+am Boden schleifen	9800
+nach außen springen	9800
+sich mit einem Fahrzeug mit sehr hohem Tempo nähern	9800
+Zug	9800
+beim Radfahren in die Pedale treten	9800
+nach hinten fahren	9800
+Sturz	9800
+das Verlassen des Hühnerstalls	9800
+sich abspielen	9800
+sich schließen	9800
+nach unten drücken	9800
+schnell nach unten fahren	9800
+abwerfen	9800
+nach unten springen	9800
+setzen in Fügung	9800
+schütteln	9800
+Bewegungsart ändern	9800
+unter etwas herausholen	9800
+sich hastig übereilt bewegen	9800
+herunterrutschen	9800
+trotz aller Bemühungen	9900

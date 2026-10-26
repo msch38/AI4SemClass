@@ -97,7 +97,7 @@ if __name__ == "__main__":
 
     DATA_DIR = "./data/input/wbf"
     CATEGORIES_PATH = f"./data/input/taxonomie/post/sachgruppen_bearbeitet.txt"
-    DATA_PATH = f"{DATA_DIR}/tbl_eintraege_2026-10-07.tab"
+    DATA_PATH = f"{DATA_DIR}/wbf_2026-10-08.tab"
     RESULT_FILE_PATH = f"{DATA_DIR}/wbf_unique_pairs.txt"
     DB_FILE_PATH = f"{DATA_DIR}/wbf.db"
     INVALID_RECORDS_FILE_PATH = f"{DATA_DIR}/bad_lines.txt"
