@@ -10,6 +10,10 @@ import pandas as pd
 import os
 from _argparse_datasplitter_ import args
 
+# Groups with number of samples below this threshold are kept in training.
+KEEP_IN_TRAINING = 5
+MIN_FOR_VALIDATION = 60
+
 df = pd.read_csv(
     os.path.join(args.data_dir, args.target, f"{args.target}_unique_pairs.txt"),
     names=["Bedeutung", "Label"],
@@ -29,7 +33,7 @@ for label, df_group in grouped:
     samples_in_group[label] = len(df_group)
     if args.exclude_main_groups and label % 1000 == 0:
         continue  # Exclude main groups
-    if len(df_group) <= 2:
+    if len(df_group) <= KEEP_IN_TRAINING:
         train_rows.append(df_group)  # keep all rare samples in training
     else:
         # Sample with given seed to make it reproducible.
@@ -41,7 +45,10 @@ for label, df_group in grouped:
             half = len(rest_shuffled) // 2
             sample1 = rest_shuffled.iloc[:half]
             sample2 = rest_shuffled.iloc[half:]
-            val_rows.append(sample1)
+            if len(df_group) >= MIN_FOR_VALIDATION:
+                val_rows.append(sample1)
+            else:
+                test_rows.append(sample1)
             test_rows.append(sample2)
         else:
             test_rows.append(rest_shuffled)
