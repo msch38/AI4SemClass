@@ -88,8 +88,8 @@ def make_records(
                     if text.lower() in exclude_text.lower():
                         ex_cnt += 1
                         break
-                else:
-                    records.append((text, cat))
+            else:
+                records.append((text, cat))
         except (KeyError, IndexError):
             bad_lines[idx + 1] = raw_lines[idx]
     return records, bad_lines, ex_cnt
@@ -103,10 +103,10 @@ if __name__ == "__main__":
     DATA_DIR = "./data/input/pfwb"
     CATEGORIES_PATH = f"./data/input/taxonomie/post/sachgruppen_bearbeitet.txt"
     RESULT_FILE_PATH = f"{DATA_DIR}/pfwb_unique_pairs.txt"
-    DB_FILE_PATH = f"{DATA_DIR}/pfwb/pfwb.db"
+    DB_FILE_PATH = f"{DATA_DIR}/pfwb.db"
     EXCLUDE_PATH = f"./data/input/evaluation/data_pfwb1000_test.txt"
-    DO_EXCLUDE = True
-    WRITE_DB = False
+    DO_EXCLUDE = False
+    WRITE_DB = True
     WRITE_LOG = True
     DRY_RUN = False
 
