@@ -75,9 +75,10 @@ if enforce_proto_rebuild:
     correct = []
     print("Classifying calibration data ...")
     for group, sample in tqdm(calibration_data):
-        top_results = sim_checker.proto_classify(sample, prototypes, top_k=1)
-        samples.append(top_results[0][1])
-        correct.append(int(top_results[0][0] == group))  # 0 or 1
+        top_results = sim_checker.proto_classify(sample, prototypes, top_k=3)
+        samples.append(top_results[0][1])  # Highest score
+        detected_groups = [t[0] for t in top_results]
+        correct.append(int(group in detected_groups))  # 0 or 1
     print("Training confidence predictor")
     confidence_pred = ConfidencePredictor()
     confidence_pred.train(samples, correct)
@@ -90,8 +91,8 @@ if not args.build_proto_only:
         for group, sample in tqdm(test_data):
             top_results = sim_checker.proto_classify(sample, prototypes, top_k=50)
             winner_group = top_results[0][0]
-            winner_similarity = f"{top_results[0][1]:.4f}".replace(".", ",")
             confidence = f"{confidence_pred.predict(top_results[0][1]):.4f}".replace(".", ",")
+            top_scores = [f"{t[1]:.4f}".replace(".", ",") for t in top_results[:3]]
             winner_denotation = categories[winner_group]
             top_10_categories = [str(item[0]) for item in top_results[:10]]
             top_10_denotations = [categories[item[0]] for item in top_results[:10]]
@@ -103,7 +104,9 @@ if not args.build_proto_only:
             in_top_50 = "T" if group in [item[0] for item in top_results[:50]] else "F"
             output = (
                 f"{sample}\t{group}\t{categories[group]}\t"
-                f"{winner_group}\t{winner_similarity}\t{confidence}\t{winner_denotation}\t"
+                f"{winner_group}\t{confidence}\t"
+                f"{'\t'.join(top_scores)}\t"
+                f"{winner_denotation}\t"
                 f"{is_top}\t{in_top_3}\t{in_top_5}\t{in_top_10}\t{in_top_20}\t{in_top_50}\t"
                 f"{'\t'.join(top_10_categories)}\t"
                 f"{'\t'.join(top_10_denotations)}"
