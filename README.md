@@ -4,9 +4,9 @@ SagBERT setzt Encoder-Modelle ein um Bedeutungsangaben in einem Dialektwörterbu
 
 Dazu wird ein vortrainiertes Basismodell des Typs BERT bzw. dessen Varianten mit Daten aus Dialektwörterbuchen nachtrainiert (im Folgenden auch als *Finetuning* bezeichnet). Das nachtrainierte Modell wird für die Inferenz von Sachgruppen genutzt. Im Folgenden wird dieses Modell als *Inferenzmodell* bezeichnet.
 
-Die Inferenz basiert auf Prototypen. Für jede trainierte Sachgruppe wird mit Hilfe des Inferenzmodells für jedes Beispiel aus den Trainingsdaten jeweils ein Embedding berechnet. Der Mittelwert dieser Embeddings ergibt den Prototypen für die Sachgruppe. Er wird als repräsentativ für die Sachgruppe angenommen.
+Die Inferenz basiert auf Prototypen. Für jede trainierte Sachgruppe wird mit Hilfe des Inferenzmodells für jedes Beispiel aus den Trainingsdaten jeweils ein Embedding berechnet. Der Mittelwert dieser Embeddings ergibt den Prototypen für die Sachgruppe. Er wird als repräsentativ für die Sachgruppe angenommen. Über eine Isotonische Regression wird aus den Embeddings der Validierungsdaten die Kalibrierung des Top-Scores im Hinblick auf die Accuracy ermittelt. 
 
-Das Inferenzmodell berechnet das Embedding für ein unbekanntes Beispiel und vergleicht es mit allen Prototypen. Die Ergebnisse werden Ähnlichkeit sortiert und somit die ähnlichsten Prototypen (und damit auch die am besten passenden Sachgruppen) ermittelt.  Als Ähnlichkeitsmaß zwischen Embeddings und Prototypen wird die Kosinus-Ähnlichkeit (cosine similarity) verwendet.
+Das Inferenzmodell berechnet das Embedding für ein unbekanntes Beispiel und vergleicht es mit allen Prototypen. Die Ergebnisse werden Ähnlichkeit sortiert und somit die ähnlichsten Prototypen (und damit auch die am besten passenden Sachgruppen) ermittelt.  Als Ähnlichkeitsmaß zwischen Embeddings und Prototypen wird die Kosinus-Ähnlichkeit (cosine similarity) verwendet. Über die Kalibrierungskurve des Top-Scores kann eine Abschätzung der Wahrscheinlichkeit dafür angeben werden, dass die richtige Sachgruppe innerhalb der Top-3 liegt.
 
 Vorteile der Methode: 
 
@@ -18,7 +18,7 @@ Vorteile der Methode:
 
 ## Installation
 
-Installation der notwendigen Zusatzbibliotheken (am besten in virtueller Umgebung, siehe setup.sh/setup.p1s):
+Installation der notwendigen Zusatzbibliotheken (vgl. setup.sh/setup.p1s):
 
 ```bash
 pip install -r requirements.txt
@@ -42,7 +42,7 @@ Es können alle Modelle nachtrainiert werden, die zusammen mit der [Sentence Tra
 
 - `--model-tag` vergibt für das nachtrainierte Modell die Kurzbezeichnung `model_tag`.
 - `--base_model` gibt an, welches Basismodel trainiert wird (Hugging Face Model Name). 
-- `--test-dictionary` definiert die Datenbasis und damit implizit auch die Pfade für das Lesen der Testdaten. Vgl. dazu die Default-Definitionen in `_argparse_train.py`.
+- `--train-dictionary` definiert die Datenbasis und damit implizit auch die Pfade für das Lesen der Trainingsdaten. Vgl. dazu die Default-Definitionen in `_argparse_train.py`.
 - `--download-path` gibt an, wo das Basismodell abgelegt wird bzw. abgelegt ist. Das Basismodell wird automatisch von Hugging Face geladen, falls es noch nicht vorhanden ist.
 
 Beispiel für einen Aufruf (Verwendung der Datenbasis `pfwb`, d. h. des Pfälzischen Wörterbuchs):
@@ -50,17 +50,19 @@ Beispiel für einen Aufruf (Verwendung der Datenbasis `pfwb`, d. h. des Pfälzis
 ```
 python train_pipeline.py --base-model aari1995/German_Semantic_STS_V2 \ 
 --model-tag aari-v2 --download-path "/home/user/.cache/huggingface/hub" \
---test-dictionary "pfwb"
+--train-dictionary "pfwb"
 ```
 
-Als Input für Training und Test werden Textdateien erwartet, in denen pro Zeile jeweils Text und die Nummer der Sachgruppe durch einen Tabulator getrennt vorliegen. Die Zuordnung von Sachgruppennummer zu Beschreibung der Sachgruppe ist in einer separaten Daten abgelegt.
+Als Input für Training und Test werden Textdateien erwartet, in denen pro Zeile jeweils Text und die Nummer der Sachgruppe durch einen Tabulator getrennt vorliegen. Die Zuordnung zwischen Sachgruppennummer und der textuellen Beschreibung der Sachgruppe ist in einer separaten Datei abgelegt.
 
 Ausschließlich mit deutschen Daten vortrainierte Modelle haben sich in den Tests als besser geeignet erwiesen als multisprachliche Modelle. Beispiele für deutsch vortrainierte Modell aus Hugging Face:
 
 - aari1995/German_Semantic_STS_V2
-- Sahajtomar/German-semantic
 - LSX-UniWue/ModernGBERT_134M
+- LSX-UniWue/ModernGBERT_1B
 - GottBERT/GottBERT_filtered_base_last
+
+Die größeren BERT-Modelle (Architektur BERT Large und Nachfolger mit Embedding Size 1024 und größer) lieferten in unseren Evaluierungen bessere Ergebnisse als die Modelle mit BERT-Base-Architektur (Embedding Size 768). Zudem hat sich für unsere Corpora das Training mit einer zusätzlichen Dense Layer der Dimension 256 (Default) als vorteilhaft erwiesen. Größere Embeddings lieferten keine höhere Accuracy.
 
 ## Inferenz
 
@@ -89,21 +91,22 @@ Die Ergebnisse der Inferenz werden in einer CSV-Datei (Spaltentrenner: Tab) zeil
 | 2       | Sachgruppennummer (Sample)                                   |
 | 3       | Beschreibung Sachgruppe (Sample)                             |
 | 4       | Sachgruppennummer (Inferenz)                                 |
-| 5       | Score der Inferenz                                           |
-| 6       | Aus dem Score errechnete Treffergenauigkeit (Accuracy) (0 <= p <= 1) |
-| 7       | Beschreibung der Sachgruppe (Inferenz)                       |
-| 8       | Inferenz entspricht der Referenz (**T**rue / **F**alse)      |
-| 9       | Referenz-Sachgruppe in den Top 3 der Inferenz (**T**rue / **F**alse) |
-| 10      | Referenz-Sachgruppe in den Top 5                             |
-| 11      | Referenz-Sachgruppe in den Top 10                            |
-| 12      | Referenz-Sachgruppe in den Top 20                            |
-| 13      | Referenz-Sachgruppe in den Top 50                            |
-| 14 - 23 | Top 10 der Sachgruppen (Inferenz, absteigender Score)        |
-| 24 - 33 | Beschreibung der Top 10                                      |
+| 5       | Aus dem Score errechnete Treffergenauigkeit (Accuracy) (0 <= p <= 1) |
+| 6       | Top-Score Score der Inferenz                                 |
+| 7       | Zweitbester Score                                            |
+| 8       | Drittbester Score                                            |
+| 9       | Beschreibung der Sachgruppe (Inferenz)                       |
+| 10      | Inferenz entspricht der Referenz (**T**rue / **F**alse)      |
+| 11      | Referenz-Sachgruppe in den Top 3 der Inferenz (**T**rue / **F**alse) |
+| 12      | Referenz-Sachgruppe in den Top 5                             |
+| 13      | Referenz-Sachgruppe in den Top 10                            |
+| 14      | Referenz-Sachgruppe in den Top 20                            |
+| 15      | Referenz-Sachgruppe in den Top 50                            |
+| 16 - 25 | Top 10 der Sachgruppen (Inferenz, absteigender Score)        |
+| 26 - 35 | Beschreibung der Top 10                                      |
 
 ## Daten
 
-Im Repository sind unter ./data Trainingsdatensätze sowie Testdatensätze abgelegt (Goldstandard und 80/20-Splits). 
-Trainings- und Testdatensatz `"pfwb"` enthalten den Goldstandard nicht.
+Im Repository ist unter ./data/input/pfwb der Train-/Test-/Validation-Split (80/10/10) für den Korpus des Pfälzischen Wörterbuchs abgelegt, ebenso wie der komplette aufbereitete Datensatz. Bei Bedarf kann daraus ein angepasster Split erzeugt werden.
 
-Die Beschreibung der Sachgruppen ist unter ./taxonomie/post abgelegt.
+Die Beschreibung der Sachgruppen ist unter ./data/input/taxonomie/post abgelegt.
