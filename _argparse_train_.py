@@ -12,6 +12,7 @@ parser.add_argument("--learning-rate", type=float, default=2e-5, help="Learning 
 parser.add_argument("--lr-scheduler", type=str, default="linear", help="Learning rate scheduler")
 parser.add_argument("--warmup-steps", type=int, default=1000, help="Number of warmup steps")
 parser.add_argument("--batch-size", type=int, default=64, help="Batch size")
+parser.add_argument("--min-num-pairs-per-cat", type=int, default=0, help="Upsample pairs for a category to min pairs if necessary")
 parser.add_argument("--max-num-pairs-per-cat", type=int, default=0, help="Maximum number of pairs to train per category")
 parser.add_argument("--embed-dim", type=int, default=256, help="Embedding dimension")
 parser.add_argument("--loss", type=str, default="MultipleNegativesRankingLoss", help="Loss function")

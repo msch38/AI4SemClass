@@ -98,6 +98,7 @@ class DatasetSampler():
             self,
             catdesc_by_label : dict[int, str],
             max_pairs_per_cat=0,
+            min_pairs_per_cat=0
             ) -> Dataset:
         """Create a dataset with positive pairs of category description and text.
 
@@ -107,15 +108,27 @@ class DatasetSampler():
                                If 0 (default) all available pairs are used. 
                                Otherwise if number of pairs for a category is greater 
                                max_pairs_per_cat pairs are sampled randomly.
+            min_pairs_per_cat: Minimum number of category description / text pairs per category required.
+                               If 0 (default) only available pairs are used, else pairs are duplicated
+                               in round robin way until required number is reached.
 
         Returns:
             Dataset with positive category description / text pairs.
+
+        Raises:
+            ValueError: A non-existing category identifier was detected.
         
         """
         pairs = []
         for cat, texts in self._texts_by_cat.items():
-            if cat not in catdesc_by_label:
-                continue  # play save for non existing categories
+            if cat not in catdesc_by_label:  # Should never happen for thoroughly prepared data.
+                raise ValueError(f"Invalid category {cat}.")
+            if min_pairs_per_cat and len(texts) < min_pairs_per_cat:
+                i = 0
+                ori_len = len(texts)
+                while len(texts) < min_pairs_per_cat:
+                    texts.append(texts[i % ori_len])
+                    i += 1
             if not max_pairs_per_cat or len(texts) <= max_pairs_per_cat:
                 # Append all existing pairs
                 for text in texts:
@@ -151,7 +164,7 @@ if __name__ == "__main__":
     try:
         TRAIN_DICTIONARY = sys.argv[1]
     except:
-        TRAIN_DICTIONARY = "dibswbf"
+        TRAIN_DICTIONARY = "pfwb"
         pass
 
     TRAIN_DATA_PATH = os.path.join(cwd, "data", "input", TRAIN_DICTIONARY, f"data_{TRAIN_DICTIONARY}_train.txt")

@@ -49,6 +49,7 @@ warmup_steps = int(args.warmup_steps)
 learning_rate = float(args.learning_rate)
 embed_dim = int(args.embed_dim)
 batch_size = int(args.batch_size)
+min_num_pairs_per_cat = int(args.min_num_pairs_per_cat)
 max_num_pairs_per_cat = int(args.max_num_pairs_per_cat)
 loss = args.loss
 loss_type = getattr(losses, loss)
@@ -63,7 +64,8 @@ data = loader.load_data(args.train_data_path, lambda cat: cat in categories)
 sampler = DatasetSampler(data)
 dataset = sampler.create_positive_cat_text_pairs_dataset(
     categories, 
-    max_pairs_per_cat=max_num_pairs_per_cat
+    max_pairs_per_cat=max_num_pairs_per_cat,
+    min_pairs_per_cat=min_num_pairs_per_cat
 )
 # Alternative: train with pairs of two positive texts.
 # dataset = sampler.create_positive_text_pairs_dataset(max_pairs_per_cat=500)
