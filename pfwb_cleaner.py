@@ -1,7 +1,11 @@
 """Read and clean raw PfWb data.
 
+Raw data are distributed over a set of text files.
+
 Unique records are written to tab separated CSV file.
 Format: text\tcategory_label
+
+Result may be easily stored in a single table in a Sqlite database (see main below). 
 
 """
 
@@ -19,7 +23,7 @@ def clean_text(text):
     text = text.replace("u.", "und")
     text = text.replace("od.", "oder")
 
-    # Remove all substrings enclosed by parentheses
+    # Remove all substrings enclosed in parentheses
     text = re.sub(r"\([^()]*\)", " ", text)  
     # Remove all punctuation chars but comma and period
     text = re.sub(r"[^\w\s.,]", " ", text)

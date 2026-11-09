@@ -5,7 +5,7 @@ E.g. the following line will result in two records only differing in group:
 
 ab	ab	weg, davon	ab	ab	Y27,9	Kitzingen	Repperndorf	KT	UF	9311;9500
 
-Result may be easily stored in a single table in a Sqlite datababe (see main below). 
+Result may be easily stored in a single table in a Sqlite database (see main below). 
 
 """
 
