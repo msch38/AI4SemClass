@@ -1,0 +1,202 @@
+   9909: ab	abstoßen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	abstoße	abstoßen	V21,4	Karlstein	Dettingen a.M.	AB	UF	4111
+  13973: aber	aber		doch, zweifellos (in Fügung)	aber	aber	U35,8	Kulmbach	Katschenreuth	KU	OF	NULL
+  13974: aber	aber		doch, zweifellos (in Fügung)	oe bestimmt	aber bestimmt	S35,5	Steinwiesen	Steinwiesen	KC	OF	NULL
+  13975: aber	aber		doch, zweifellos (in Fügung)	aber eben	aber eben	X32,1	Bamberg	Bamberg	BA	OF	NULL
+  13976: aber	aber		doch, zweifellos (in Fügung)	oabä echt	aber echt	c33,5	Nürnberg	Nürnberg	N	MF	NULL
+  13977: aber	aber		doch, zweifellos (in Fügung)	obber äihrli	aber ehrlich	h32,9	Weißenburg in Bayern	Weißenburg	WUG	MF	NULL
+  13978: aber	aber		doch, zweifellos (in Fügung)	ower ewer	aber etwa	b35,3	Vorra	Vorra	LAU	MF	NULL
+  13979: aber	aber		doch, zweifellos (in Fügung)	obber ebbert	aber etwa	d31,3	Großhabersdorf	Großhabersdorf	FÜ	MF	NULL
+  13980: aber	aber		doch, zweifellos (in Fügung)	oba fei scho	aber fei schon	b34,8	Lauf a.d.Pegnitz	Lauf a.d.Pegnitz	LAU	MF	NULL
+  13981: aber	aber		doch, zweifellos (in Fügung)	ower freilich	aber freilich	Q29,4	Mellrichstadt	Mühlfeld	NES	UF	NULL
+  13982: aber	aber		doch, zweifellos (in Fügung)	obä ganz bestimmt	aber ganz bestimmt	c32,3	Fürth	Fürth	FÜ	MF	NULL
+  13983: aber	aber		doch, zweifellos (in Fügung)	ober ganz bestimmt	aber ganz bestimmt	T39,5	Schönwald	Schönwald	WUN	OF	NULL
+  13984: aber	aber		doch, zweifellos (in Fügung)	äwwa ganz bestimmt	aber ganz bestimmt	W22,3	Waldaschaff	Waldaschaff	AB	UF	NULL
+  13985: aber	aber		doch, zweifellos (in Fügung)	o̊ba gans gwies	aber ganz gewiss	b32,6	Fürth	Vach	FÜ	MF	NULL
+  13986: aber	aber		doch, zweifellos (in Fügung)	ower ganz gwies	aber ganz gewiss	h33,3	Nennslingen	Wengen	WUG	MF	NULL
+  13987: aber	aber		doch, zweifellos (in Fügung)	awer ganz gwis	aber ganz gewiss	i31,1	Westheim	Hüssingen	WUG	MF	NULL
+  13988: aber	aber		doch, zweifellos (in Fügung)	ober ganz gwiis	aber ganz gewiss	Z26,6	Reichenberg	Fuchsstadt	WÜ	UF	NULL
+  13989: aber	aber		doch, zweifellos (in Fügung)	obä ganz sichä	aber ganz sicher	c32,3	Fürth	Fürth	FÜ	MF	NULL
+  13990: aber	aber		doch, zweifellos (in Fügung)	ober ganz sicher	aber ganz sicher	R38,5	Feilitzsch	Zedtwitz	HO	OF	NULL
+  13991: aber	aber		doch, zweifellos (in Fügung)	obber ganau	aber genau	S37,2	Selbitz	Selbitz	HO	OF	NULL
+  13992: aber	aber		doch, zweifellos (in Fügung)	obber gwies	aber gewiss	b30,3	Neustadt a.d.Aisch	Neustadt a.d.Aisch	NEA	MF	NULL
+  13993: aber	aber		doch, zweifellos (in Fügung)	obber gwies	aber gewiss	c31,3	Langenzenn	Langenzenn	FÜ	MF	NULL
+  13994: aber	aber		doch, zweifellos (in Fügung)	aber gwies	aber gewiss	d28,2	Neusitz	Schweinsdorf o.d.Tauber	AN	MF	NULL
+  13995: aber	aber		doch, zweifellos (in Fügung)	owwer gwiess	aber gewiss	d28,4	Neusitz	Neusitz	AN	MF	NULL
+  13996: aber	aber		doch, zweifellos (in Fügung)	obber gwies	aber gewiss	d31,3	Großhabersdorf	Großhabersdorf	FÜ	MF	NULL
+  13997: aber	aber		doch, zweifellos (in Fügung)	ober gwieß	aber gewiss	e30,8	Ansbach	Gösseldorf	AN	MF	NULL
+  13998: aber	aber		doch, zweifellos (in Fügung)	obber gwieß	aber gewiss	e31,6	Neuendettelsau	Weiherhof	AN	MF	NULL
+  13999: aber	aber		doch, zweifellos (in Fügung)	obba gwies	aber gewiss	e34,3	Burgthann	Unterferrieden	LAU	MF	NULL
+  14000: aber	aber		doch, zweifellos (in Fügung)	ober gwieß	aber gewiss	f28,9	Burk	Meierndorf	AN	MF	NULL
+  14001: aber	aber		doch, zweifellos (in Fügung)	abbör gwīs	aber gewiss	g30,7	Ehingen	Ehingen	AN	MF	NULL
+  14002: aber	aber		doch, zweifellos (in Fügung)	obber gwieß	aber gewiss	h32,9	Weißenburg in Bayern	Weißenburg	WUG	MF	NULL
+  14003: aber	aber		doch, zweifellos (in Fügung)	ower gewaeist	aber gewiss	R28,3	Oberstreu	Oberstreu	NES	UF	NULL
+  14004: aber	aber		doch, zweifellos (in Fügung)	obä gwies	aber gewiss	X32,1	Bamberg	Bamberg	BA	OF	NULL
+  14005: aber	aber		doch, zweifellos (in Fügung)	aber gwieß wahr	aber gewiss wahr	c32,3	Fürth	Fürth	FÜ	MF	NULL
+  14006: aber	aber		doch, zweifellos (in Fügung)	awer gwis wor	aber gewiss wahr	i31,1	Westheim	Hüssingen	WUG	MF	NULL
+  14007: aber	aber		doch, zweifellos (in Fügung)	obä ̆00%ig	aber hundertprozentig	Y26,5	Würzburg	Würzburg	WÜ	UF	NULL
+  14008: aber	aber		doch, zweifellos (in Fügung)	obber immer	aber immer	T37,9	Münchberg	Mussen	HO	OF	NULL
+  14009: aber	aber		doch, zweifellos (in Fügung)	owär imma	aber immer	W36,3	Goldkronach	Dressendorf	BT	OF	NULL
+  14010: aber	aber		doch, zweifellos (in Fügung)	ober klar	aber klar	S37,8	Schauenstein	Volkmannsgrün	HO	OF	NULL
+  14011: aber	aber		doch, zweifellos (in Fügung)	obbe klao	aber klar	U34,8	Altenkunstadt	Maineck	LIF	OF	NULL
+  14012: aber	aber		doch, zweifellos (in Fügung)	ower natirli	aber natürlich	i33,4	Pappenheim	Göhren	WUG	MF	NULL
+  14013: aber	aber		doch, zweifellos (in Fügung)	aber scho(n)	aber schon	b34,2	Lauf a.d.Pegnitz	Bullach	LAU	MF	NULL
+  14014: aber	aber		doch, zweifellos (in Fügung)	ober scho	aber schon	Z34,5	Egloffstein	Egloffstein	FO	OF	NULL
+  14015: aber	aber		doch, zweifellos (in Fügung)	ober scho	aber schon	b34,2	Lauf a.d.Pegnitz	Bullach	LAU	MF	NULL
+  14016: aber	aber		doch, zweifellos (in Fügung)	aber schon	aber schon	b34,2	Lauf a.d.Pegnitz	Bullach	LAU	MF	NULL
+  14017: aber	aber		doch, zweifellos (in Fügung)	obber scho werklich	aber schon wirklich	T37,9	Münchberg	Mussen	HO	OF	NULL
+  14018: aber	aber		doch, zweifellos (in Fügung)	aber selbsverständlich	aber selbstverständlich	b32,1	Herzogenaurach	Herzogenaurach	ERH	MF	NULL
+  14019: aber	aber		doch, zweifellos (in Fügung)	äww?& sälbv?&schendlisch	aber selbstverständlich	W21,8	Großostheim	Großostheim	AB	UF	NULL
+  14020: aber	aber		doch, zweifellos (in Fügung)	ower secher	aber sicher	Q29,4	Mellrichstadt	Mühlfeld	NES	UF	NULL
+  14021: aber	aber		doch, zweifellos (in Fügung)	oe siche	aber sicher	S34,9	Kronach	Seelach	KC	OF	NULL
+  14022: aber	aber		doch, zweifellos (in Fügung)	oabe siche	aber sicher	T34,3	Kronach	Kronach	KC	OF	NULL
+  14023: aber	aber		doch, zweifellos (in Fügung)	åber secher	aber sicher	U23,4	Wiesen	Wiesen	AB	UF	NULL
+  14024: aber	aber		doch, zweifellos (in Fügung)	öber sicher	aber sicher	U24,2	Fellen	Fellen	MSP	UF	NULL
+  14025: aber	aber		doch, zweifellos (in Fügung)	aber sicher	aber sicher	W28,5	Kolitzheim	Gernach	SW	UF	NULL
+  14026: aber	aber		doch, zweifellos (in Fügung)	obä sicher	aber sicher	W32,7	Hallstadt	Hallstadt	BA	OF	NULL
+  14027: aber	aber		doch, zweifellos (in Fügung)	owr sicher	aber sicher	X27,4	Unterpleichfeld	Unterpleichfeld	WÜ	UF	NULL
+  14028: aber	aber		doch, zweifellos (in Fügung)	ower secher läßt di sich nix sö	aber sicher lässt die sich nichts sagen	Q29,4	Mellrichstadt	Mühlfeld	NES	UF	NULL
+  14029: aber	aber		doch, zweifellos (in Fügung)	ower secher läßt sich dar Jong net wehr	aber sicher lässt sich der Junge nicht wehren	Q29,4	Mellrichstadt	Mühlfeld	NES	UF	NULL
+  14030: aber	aber		doch, zweifellos (in Fügung)	obber sicherlich	aber sicherlich	S37,2	Selbitz	Selbitz	HO	OF	NULL
+  14031: aber	aber		doch, zweifellos (in Fügung)	obber wirgli	aber wirklich	b32,1	Herzogenaurach	Herzogenaurach	ERH	MF	NULL
+  14032: aber	aber		doch, zweifellos (in Fügung)	aber werklich	aber wirklich	S28,1	Salz	Salz	NES	UF	NULL
+  14033: aber	aber		doch, zweifellos (in Fügung)	one werklich	aber wirklich	T34,1	Mitwitz	Leutendorf	KC	OF	NULL
+  14034: aber	aber		doch, zweifellos (in Fügung)	awer wirkle	aber wirklich	V39,6	Arzberg	Seußen	WUN	OF	NULL
+  14035: aber	aber		doch, zweifellos (in Fügung)	ober werkli	aber wirklich	Y29,7	Rüdenhausen	Rüdenhausen	KT	UF	NULL
+  14036: aber	aber		doch, zweifellos (in Fügung)	ober werkli wahr	aber wirklich wahr	Y29,7	Rüdenhausen	Rüdenhausen	KT	UF	NULL
+  14037: aber	aber		doch, zweifellos (in Fügung)	no öbä	na aber	R36,4	Nordhalben	Nordhalben	KC	OF	NULL
+  89251: aus	aushängen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	hängt aus	hängt aus	T30,4	Bundorf	Kimmelsbach	HAS	UF	4111
+ 200095: Boz	Holleböz	Vogelscheuche,
+ 200096: Schreckgestalt, Kinderschreck	Houlleböütz	Holleböz	W26,7	Thüngen	Thüngen	MSP	UF	NULL
+ 238264: Bund	Bund		Strohbüschel zum Dachdecken	Bund	Bund	U21,8	Alzenau	Alzenau	AB	UF	NULL
+ 238358: Bund	Bündelein		Strohbüschel zum Dachdecken	Bündala	Bündelein	e34,8	Allersberg	Allersberg	RH	MF	NULL
+ 239109: Bund	Schaubbündel		Strohbüschel zum Dachdecken	Schaubbindl	Schaubbündel	d35,2	Altdorf	Rieden	LAU	MF	NULL
+ 239111: Bund	Schilfbündel		Strohbüschel zum Dachdecken	schilfbindl	Schilfbündel	c35,5	Offenhausen	Breitenbrunn	LAU	MF	NULL
+ 239150: Bund	Strohbündel		Strohbüschel zum Dachdecken	dēs Stro=aubindl	das Strohbündel	a35,7	Schnaittach	Osternohe	LAU	MF	NULL
+ 239151: Bund	Strohbündel		Strohbüschel zum Dachdecken	Struabündl	Strohbündel	T35,1	Kronach	Vogtendorf	KC	OF	NULL
+ 239152: Bund	Strohbündel		Strohbüschel zum Dachdecken	Struabündl	Strohbündel	U33,6	Hochstadt a.M.	Obersdorf	LIF	OF	NULL
+ 239153: Bund	Strohbündel		Strohbüschel zum Dachdecken	Stroubünl	Strohbündel	Y23,2	Stadtprozelten	Neuenbuch	MIL	UF	NULL
+ 239155: Bund	Strohbündlein		Strohbüschel zum Dachdecken	Strohbündla	Strohbündlein	X33,2	Heiligenstadt in Oberfranken	Tiefenpölz	BA	OF	NULL
+ 489846: gehen	weggehen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	da geht wos weg	da geht was weg	d35,5	Altdorf	Hagenhausen	LAU	MF	4111
+ 584238: hängen	aushängen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	hängt aus	hängt aus	T30,4	Bundorf	Kimmelsbach	HAS	UF	4111
+ 617889: heraus	herauslassen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	de läßt was raus	die lässt was heraus	e30,4	Bechhofen	Aub	AN	MF	4111
+ 663446: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Glaubholz	Klaubholz	g29,1	Feuchtwangen	Aichenzell	AN	MF	7550
+ 663447: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klābhulz	Klaubholz	c32,6	Zirndorf	Zirndorf	FÜ	MF	7550
+ 663448: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	e30,5	Ansbach	Aumühle	AN	MF	7550
+ 663449: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klabholz	Klaubholz	f29,2	Aurach	Aurach	AN	MF	7550
+ 663450: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Glaubhulz	Klaubholz	f32,8	Spalt	Spalt	RH	MF	7550
+ 663451: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Gla(ū)bhōlz	Klaubholz	g29,8	Langfurth	Dorfkemmathen	AN	MF	7550
+ 663452: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	g30,6	Arberg	Kleinlellenfeld	AN	MF	7550
+ 663453: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	g32,9	Pleinfeld	Pleinfeld	WUG	MF	7550
+ 663454: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	h29,7	Mönchsroth	Mönchsroth	AN	MF	7550
+ 663455: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klabhůlz	Klaubholz	k32,2	Langenaltheim	Büttelbronn	WUG	MF	7550
+ 663456: Holz	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Glaubholz	Klaubholz	l34,5	Egweil	Egweil	EI	OB	7550
+ 685580: ich	ich	ich	Dös waßt daß di nu ni oklugn hob	Das weißt
+ 685581: du, dass (ich) dich noch nie angelogen habe.	d31,9	Heilsbronn	Butzenhof	AN	MF	1130
+ 764361: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klābhulz	Klaubholz	c32,6	Zirndorf	Zirndorf	FÜ	MF	7550
+ 764362: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	e30,5	Ansbach	Aumühle	AN	MF	7550
+ 764363: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klabholz	Klaubholz	f29,2	Aurach	Aurach	AN	MF	7550
+ 764364: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Glaubhulz	Klaubholz	f32,8	Spalt	Spalt	RH	MF	7550
+ 764365: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Glaubholz	Klaubholz	g29,1	Feuchtwangen	Aichenzell	AN	MF	7550
+ 764366: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Gla(ū)bhōlz	Klaubholz	g29,8	Langfurth	Dorfkemmathen	AN	MF	7550
+ 764367: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	g30,6	Arberg	Kleinlellenfeld	AN	MF	7550
+ 764368: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	g32,9	Pleinfeld	Pleinfeld	WUG	MF	7550
+ 764369: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klaubholz	Klaubholz	h29,7	Mönchsroth	Mönchsroth	AN	MF	7550
+ 764370: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Klabhůlz	Klaubholz	k32,2	Langenaltheim	Büttelbronn	WUG	MF	7550
+ 764371: klauben	Klaubholz		auf dem Waldboden liegendes Astholz, das gesammelt und als Brennholz verwendet wird	Glaubholz	Klaubholz	l34,5	Egweil	Egweil	EI	OB	7550
+ 852387: lassen	derlassen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	dörlassen	derlassen	e31,7	Lichtenau	Gotzenmühle	AN	MF	4111
+ 852388: lassen	derlassen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die had dalun	die hat derlassen	d32,6	Rohr	Regelsbach	RH	MF	4111
+ 852389: lassen	derlassen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die Kouh ha^ut bra^uh derla^uhn	die Kuh hat braun derlassen	d32,4	Buttendorf	Raitersaich	FÜ	MF	4111
+ 852503: lassen	herauslassen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	de läßt was raus	die lässt was heraus	e30,4	Bechhofen	Aub	AN	MF	4111
+ 852885: lassen	lassen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	gelassen	gelassen	d32,6	Rohr	Regelsbach	RH	MF	4111
+ 997443: nach	nachrinnen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	nooch rinnən	nachrinnen	U38,2	Kirchenlamitz	Kirchenlamitz	WUN	OF	4111
+ 997483: nach	nachschläudern		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	Nochschleun	nachschläudern	X34,6	Waischenfeld	Breitenlesau	BT	OF	4111
+1029642: Ochse	ochs(e)nen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	geochsnd	geochsent	V29,9	Wonfurt	Wonfurt	HAS	UF	4111
+1055923: pfi
+1088913: putzen	putzen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	putzen	putzen	h29,3	Wittelshofen	Wittelshofen	AN	MF	4111
+1088914: putzen	putzen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	putzt sich	putzt sich	l34,2	Adelschlag	Möckenlohe	EI	OB	4111
+1091971: quasse
+1096153: Rad	Eisenrad	Wagenrad des Leiterwagens,
+1096154: Holzrad mit eisernen Reifen	Eisenrod	Eisenrad	b28,8	Ergersheim	Ermetzhofen	NEA	MF	7403
+1104306: rar	rarmachen, sich	sich vor der Arbeit drücken,
+1104307: sich heimlich entfernen	hot se rar gmacht	hat sich rargemacht	k33,5	Dollnstein	Dollnstein	EI	OB	6420
+1133165: reiten	reiten		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die Kuh reit	die Kuh reitet	a34,2	Gräfenberg	Gräfenberg	FO	OF	4111
+1141135: Rind	rindern		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	rindert	rindert	T30,4	Bundorf	Kimmelsbach	HAS	UF	4111
+1141136: Rind	rindern		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimt u. rindert	schleimt und rindert	T30,4	Bundorf	Kimmelsbach	HAS	UF	4111
+1145016: rinnen	nachrinnen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	nooch rinnən	nachrinnen	U38,2	Kirchenlamitz	Kirchenlamitz	WUN	OF	4111
+1181633: Sau	sauen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	dä Humml hat si überschprunga, jetzt saut die Kuah	der Hummel hat sich übersprungen, jetzt saut die Kuh	h31,7	Heidenheim	Hohentrüdingen	WUG	MF	4111
+1181634: Sau	sauen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	d' Koh hod gsåud	die Kuh hat gesaut	i31,2	Heidenheim	Hechlingen a.See	WUG	MF	4111
+1181635: Sau	säuen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die (Kuh) säut	die Kuh säut	Z33,6	Pinzberg	Dobenreuth	FO	OF	4111
+1181636: Sau	sauen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	saue	sauen	g28,6	Schopfloch	Schopfloch	AN	MF	4111
+1181637: Sau	säuen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	Säua	säuen	Y34,1	Wiesenttal	Streitberg	FO	OF	4111
+1181638: Sau	sauen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	saut	saut	f28,7	Schnelldorf	Haundorf	AN	MF	4111
+1181639: Sau	säuen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie seut	säut	X33,3	Heiligenstadt in Oberfranken	Oberleinleiter	BA	OF	4111
+1181640: Sau	sauen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie saut	sie saut	Y28,2	Schwarzach a.M.	Düllstadt	KT	UF	4111
+1181641: Sau	säuen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	Sie säut	sie säut	S28,1	Salz	Salz	NES	UF	4111
+1181642: Sau	sauen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie saut recht	sie saut recht	f28,4	Schnelldorf	Oberampfrach	AN	MF	4111
+1240430: Schlauder	nachschläudern		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	Nochschleun	nachschläudern	X34,6	Waischenfeld	Breitenlesau	BT	OF	4111
+1240452: Schlauder	schlaudern		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schaudern	schlaudern	Z22,7	Weilbach	Weilbach	MIL	UF	4111
+1245356: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	de Kuh schlaimt	die Kuh schleimt	Y34,8	Gößweinstein	Morschreuth	FO	OF	4111
+1245357: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die Kouh schleimt	die Kuh schleimt	Q35,8	Teuschnitz	Reichenbach b.Teuschnitz	KC	OF	4111
+1245358: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die Kuh schleimt	die Kuh schleimt	X31,5	Walsdorf	Kolmsdorf	BA	OF	4111
+1245359: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die Kuh schleumt	die Kuh schleimt	Y32,2	Pettstadt	Pettstadt	BA	OF	4111
+1245360: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	gschleimt	geschleimt	R34,6	Pressig	Rothenkirchen	KC	OF	4111
+1245361: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	Scheima	schleimen	X35,2	Mistelgau	Wohnsgehaig	BT	OF	4111
+1245362: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	Schleima	schleimen	a33,2	Langensendelbach	Langensendelbach	FO	OF	4111
+1245363: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	Schleima	schleimen	S37,8	Schauenstein	Volkmannsgrün	HO	OF	4111
+1245364: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimen	schleimen	b36,7	Pommelsbrunn	Pommelsbrunn	LAU	MF	4111
+1245365: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimen	schleimen	R29,9	Höchheim	Irmelshausen	NES	UF	4111
+1245366: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimt	schleimt	a35,8	Kirchensittenbach	Hohenstein	LAU	MF	4111
+1245367: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimt	schleimt	Q35,7	Steinbach a.Wald	Steinbach a.Wald	KC	OF	4111
+1245368: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimt	schleimt	V30,2	Königsberg	Altershausen	HAS	UF	4111
+1245369: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimt	schleimt	V31,7	Ebelsbach	Schönbrunn	HAS	UF	4111
+1245370: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimt u. rindert	schleimt und rindert	T30,4	Bundorf	Kimmelsbach	HAS	UF	4111
+1245371: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schleimt weiß	schleimt weiß	Z35,8	Betzenstein	Betzenstein	BT	OF	4111
+1245372: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie ist nicht blieben sie schleimt noch	sie ist nicht geblieben sie schleimt noch	a33,6	Neunkirchen a.B.	Neunkirchen a.B.	FO	OF	4111
+1245373: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schleimt	sie schleimt	b33,7	Nürnberg	Knoblauchsland	N	MF	4111
+1245374: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schleimt	sie schleimt	R29,7	Saal a.d.Saale	Waltershausen	NES	UF	4111
+1245375: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schleimt	sie schleimt	S33,4	Coburg	Seidmannsdorf	CO	OF	4111
+1245376: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schleimt	sie schleimt	S38,2	Hof	Hof	HO	OF	4111
+1245377: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schleimt	sie schleimt	T34,1	Mitwitz	Leutendorf	KC	OF	4111
+1245378: Schleim	schleimen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schleimt	sie schleimt	W32,1	Baunach	Baunach	BA	OF	4111
+1245464: Schleim	schleimen, sich		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	di Kuh schleimt sich, s gett widde von ere	die Kuh schleimt sich, es geht wieder von ihr	T34,1	Mitwitz	Leutendorf	KC	OF	4111
+1251119: Schlotz	schlutzen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schluzen	schlutzen	g31,9	Theilenhofen	Dornhausen	WUG	MF	4111
+1251120: Schlotz	schlutzen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schluz'n	schlutzen	f32,8	Spalt	Spalt	RH	MF	4111
+1262443: schnackeln	schnäckeln		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schneckeln	schnäckeln	i32,8	Langenaltheim	Rehlingen	WUG	MF	4111
+1282029: Schnotzen	schnotzen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schnotzt noch	schnotzt noch	h29,3	Wittelshofen	Wittelshofen	AN	MF	4111
+1284116: Schnur	schnüren		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	rot schnürt	rot schnürt	S26,7	Rothenrain (Wüstung)	Rothenrain (Wüstung)	KG	UF	4111
+1284117: Schnur	schnüren		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	shnürt	schnürt	Y28,4	Schwarzach a.M.	Hörblach	KT	UF	4111
+1284118: Schnur	schnüren		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	si schnürd sich braun	sie schnürt sich braun	W25,9	Himmelstadt	Himmelstadt	MSP	UF	4111
+1284119: Schnur	schnüren		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schnüart trüab	sie schnürt trüb	Z25,1	Neubrunn	Neubrunn	WÜ	UF	4111
+1317899: schwären	schwären		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die Kuh schwiert	die Kuh schwärt	d32,1	Buttendorf	Buttendorf	FÜ	MF	4111
+1317900: schwären	schwären		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schwiʌd	schwärt	c30,7	Flachslanden	Virnsberg	AN	MF	4111
+1317901: schwären	schwären		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie schwiert	sie schwärt	f31,4	Merkendorf	Merkendorf	AN	MF	4111
+1320901: Schweif	schweifen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	schwafen	schweifen	d30,3	Dietenhofen	Methlach	AN	MF	4111
+1332387: Seil	seilen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	die sǟld	die seilt	X24,2	Marktheidenfeld	Zimmern	MSP	UF	4111
+1367075: spannen	anspannen	Zugtier vor den Wagen
+1367076: spannen	āschbanna	anspannen	Z33,4	Hausen b.Forchheim	Wimmelbach	FO	OF	7403
+1429560: stoßen	abstoßen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	abstoße	abstoßen	V21,4	Karlstein	Dettingen a.M.	AB	UF	4111
+1430830: Strähne	strähnen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	sie strähnt	sie strähnt	T27,7	Bad Kissingen	Garitz	KG	UF	4111
+1537262: voll	voll	gefüllt mit	dou stinkt's wöi in an Stall vull Affen	da stinkt es wie in einem Stall
+1537263: voller Affen	c33,5	Nürnberg	Nürnberg	N	MF	9315;9400
+1573672: weg	weggehen		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	da geht wos weg	da geht was weg	d35,5	Altdorf	Hagenhausen	LAU	MF	4111
+1631674: wischen	Spindelwisch		Strohbüschel zum Dachdecken	Spindlwiesch.	Spindelwisch	d35,2	Altdorf	Rieden	LAU	MF	NULL
+1631675: wischen	Strohwisch		Strohbüschel zum Dachdecken	Strohwüsch	Strohwisch	R25,5	Motten	Kothen	KG	UF	NULL
+1631676: wischen	Strohwisch		Strohbüschel zum Dachdecken	Strūwisch	Strohwisch	S32,3	Lautertal	Oberlauter	CO	OF	NULL
+1631677: wischen	Strohwisch		Strohbüschel zum Dachdecken	Struâ wisch	Strohwisch	T33,3	Sonnefeld	Bieberbach	CO	OF	NULL
+1631678: wischen	Strohwisch		Strohbüschel zum Dachdecken	Struawisch	Strohwisch	T34,1	Mitwitz	Leutendorf	KC	OF	NULL
+1631679: wischen	Strohwisch		Strohbüschel zum Dachdecken	Stroawǖsch	Strohwisch	V30,9	Zeil a.M.	Ziegelanger	HAS	UF	NULL
+1631680: wischen	Strohwisch		Strohbüschel zum Dachdecken	Stroa-Wüsch	Strohwisch	W27,2	Werneck	Zeuzleben	SW	UF	NULL
+1631681: wischen	Strohwisch		Strohbüschel zum Dachdecken	Strohwiesch	Strohwisch	X34,7	Heiligenstadt in Oberfranken	Siegritz	BA	OF	NULL
+1631682: wischen	Strohwisch		Strohbüschel zum Dachdecken	Strohwisch	Strohwisch	Y33,7	Hallerndorf	Pautzfeld	FO	OF	NULL
+1631727: wischen	Strohwischelein		Strohbüschel zum Dachdecken	Stroawischeli	Strohwischelein	c27,1	Bieberehren	Klingen	WÜ	UF	NULL
+1631728: wischen	Strohwischelein		Strohbüschel zum Dachdecken	Stroh-Wischerlich	Strohwischelein	T31,7	Maroldsweisach	Pfaffendorf	HAS	UF	NULL
+1631754: wischen	Wisch		Strohbüschel zum Dachdecken	a Wīsch	ein Wisch	g33,1	Röttenbach	Röttenbach	RH	MF	NULL
+1631755: wischen	Wisch		Strohbüschel zum Dachdecken	Wisch	Wisch	e31,7	Lichtenau	Gotzenmühle	AN	MF	NULL
+1631756: wischen	Wisch		Strohbüschel zum Dachdecken	Wisch	Wisch	Q35,7	Steinbach a.Wald	Steinbach a.Wald	KC	OF	NULL
+1631757: wischen	Wisch		Strohbüschel zum Dachdecken	Wǖsch	Wisch	U28,9	Üchtelhausen	Hesselbach	SW	UF	NULL
+1631758: wischen	Wisch		Strohbüschel zum Dachdecken	Wüsch	Wisch	W27,2	Werneck	Zeuzleben	SW	UF	NULL
+1631759: wischen	Wisch		Strohbüschel zum Dachdecken	Wisch	Wisch	Y36,2	Schnabelwaid	Schnabelwaid	BT	OF	NULL
+1631860: wischen	Wischlein		Strohbüschel zum Dachdecken	Wischli	Wischlein	h31,7	Heidenheim	Hohentrüdingen	WUG	MF	NULL
+1631909: wischen	Wusch		Strohbüschel zum Dachdecken	Wusch	Wusch	g33,1	Röttenbach	Röttenbach	RH	MF	NULL
+1631916: wischen	Ziegelwuschlein		Strohbüschel zum Dachdecken	die Zieglwuschla=e	die Ziegelwuschlein	S32,6	Lautertal	Unterlauter	CO	OF	NULL
+1655219: Zeichen	zeichern, sich		das Absondern von Ausfluss aus den Geschlechtsorganen der Kuh nach dem Bespringen	si zeichern sich	sie zeichern sich	R26,3	Bischofsheim a.d.Rhön	Haselbach	NES	UF	4111

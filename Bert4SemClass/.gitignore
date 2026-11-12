@@ -1,0 +1,10 @@
+__pycache__/
+venv/
+data/output/models/
+data/output/protos/*.pkl
+data/downloads/
+*.tab
+*.~lock*
+*.db
+bak/
+.vscode/
