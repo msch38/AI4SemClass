@@ -1,6 +1,6 @@
-# SagBERT: Sachgruppen-Inferenz mit Hilfe von BERT
+# Sachgruppen-Inferenz mit Hilfe von BERT-Modellen
 
-SagBERT setzt Encoder-Modelle ein um Bedeutungsangaben in einem Dialektwörterbuch in vorgegebene Kategorien einzuordnen.
+Auf BERT basierende Encoder-Modelle werden eingesetzt, um Bedeutungsangaben in einem Dialektwörterbuch in vorgegebene Kategorien einzuordnen.
 
 Dazu wird ein vortrainiertes Basismodell des Typs BERT bzw. dessen Varianten mit Daten aus Dialektwörterbuchen nachtrainiert (im Folgenden auch als *Finetuning* bezeichnet). Das nachtrainierte Modell wird für die Inferenz von Sachgruppen genutzt. Im Folgenden wird dieses Modell als *Inferenzmodell* bezeichnet.
 
