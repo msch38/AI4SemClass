@@ -3,3 +3,5 @@ models/*
 logs/*
 
 !.gitkeep
+
+run_search_for_hyperparameters.sh
