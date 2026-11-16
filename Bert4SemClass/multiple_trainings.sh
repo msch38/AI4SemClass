@@ -31,15 +31,3 @@ for MODEL in "${!MODELS[@]}"; do
   python train_pipeline.py --base-model "$MODEL" --model-tag "${MODELS[${MODEL}]}"
   echo -e "\n"
 done
-
-# Venv verlassen
-#deactivate
-
-# Modelle zum Testen
-#   intfloat/multilingual-e5-large
-#       davon abgeleitet: https://huggingface.co/SHIPAI-IKIM/miracle-german
-#   intfloat/multilingual-e5-large-instruct
-#   bge-m3
-#   jina-embeddings-v3
-#   nomic-embed-text-v1.5
-#   gte-multilingual-base

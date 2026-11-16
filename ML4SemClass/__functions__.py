@@ -1,0 +1,649 @@
+"""Gemeinsame Hilfsfunktionen für alle Verfahren (RF, XGBoost, SVM, LogReg, NN)."""
+from __future__ import annotations
+
+import csv
+import json
+import logging
+import re
+import joblib
+import numpy as np
+
+from argparse import ArgumentTypeError
+from pathlib import Path
+from scipy.optimize import minimize_scalar
+from scipy.special import log_softmax, softmax
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics import f1_score
+from sklearn.pipeline import FeatureUnion
+
+log = logging.getLogger(__name__)
+VALID_MODES, CURRENT_MODE = ["lr", "nn", "svm", "rf", "xgb"], None
+TOP_K = (1, 3, 5, 10)
+SEPARATORS = " \t;"
+# Bedeutung, mindestens ein Trennzeichen, Sachgruppennummer als letzte Zahl der Zeile
+LINE_RE = re.compile(r"^(?P<text>.*?)[\s;,|]+(?P<label>\d+)[\s;,|]*$")
+THRESHOLDS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
+FEATURE_DEFAULTS = {
+    "char_ngram_min": 2,
+    "word_ngram_max": 2,
+    "min_df": 2,
+    "analyzer": "char_wb"
+}
+
+
+def set_mode(mode: str) -> None:
+    """Sets the current mode for the application, validating against a list of valid modes.
+    
+    Args:
+        mode (str): The mode to set, which must be one of the valid modes.
+    """
+    global CURRENT_MODE
+    if mode in VALID_MODES:
+        CURRENT_MODE = mode
+    else:
+        raise ValueError(f"Mode '{mode}' is invalid. Valid modes are: {VALID_MODES}")
+
+
+def positive_int(value: str) -> int:
+    """Check that the value is a positive integer
+    
+    Args:
+        value (str): the value to check
+    Returns:
+        int: the checked value
+    Raises:
+        ArgumentTypeError: if the value is not a positive integer
+    """
+    n = int(value)
+    if n < 1:
+        raise ArgumentTypeError("muss >= 1 sein")
+    return n
+
+
+def positive_float(value: str) -> float:
+    """Check that the value is a positive float
+    
+    Args:
+        value (str): the value to check
+    Returns:
+        float: the checked value
+    Raises:
+        ArgumentTypeError: if the value is not a positive float
+    """
+    x = float(value)
+    if x <= 0:
+        raise ArgumentTypeError("muss > 0 sein")
+    return x
+
+
+def ngram_max(value: str) -> int:
+    """Check that the value is an integer >= 2
+    
+    Args:
+        value (str): the value to check
+    Returns:
+        int: the checked value
+    Raises:
+        ArgumentTypeError: if the value is not an integer >= 2
+    """
+    n = int(value)
+    if n < 2:
+        raise ArgumentTypeError("muss >= 2 sein")
+    return n
+
+
+def class_weight_arg(value: str) -> str | None:        
+    """Check that the value is a valid class weight argument for the current mode
+    
+    Args:
+        value (str): the value to check
+    Returns:
+        str | None: the checked value, or None if the value is "none" 
+    Raises:
+        ArgumentTypeError: if the value is not a valid class weight argument
+    """
+    value = value.lower()
+    if value == "none":
+        return None
+    if (CURRENT_MODE != "rf" and value == "balanced") or (CURRENT_MODE == "rf" and value in ('balanced', 'balanced_subsample')):
+        return value
+    error_msg = "valid class weight argument(s): none, balanced"
+    raise ArgumentTypeError(error_msg if CURRENT_MODE != "rf" else error_msg + ", balanced_subsample")
+
+
+def setup_logging(level: int = logging.INFO) -> None:
+    """Sets up logging configuration with the specified logging level and format.
+    
+    Args:
+        level (int): The logging level to set. Default is logging.INFO.
+    """
+    logging.basicConfig(level=level, format="%(asctime)s %(levelname)-7s %(message)s", datefmt="%H:%M:%S")
+
+
+def resolve_n_jobs(n_jobs: int) -> int:
+    """Resolve the number of jobs to use for parallel processing.
+
+    Args:
+        n_jobs (int): The number of jobs to use. If n_jobs is 0, a ValueError is raised. If n_jobs is negative, it will be interpreted as the number of CPUs to leave free.
+
+    Returns:
+        int: The resolved number of jobs to use for parallel processing.    
+    """
+
+    if n_jobs == 0:
+        raise ValueError("n_jobs darf nicht 0 sein.")
+    return n_jobs if n_jobs > 0 else max(1, joblib.cpu_count() + 1 + n_jobs)
+
+
+def read_data(path: str | Path) -> tuple[list[str], list[str], dict[str, str]]:
+    """Reads a data file and returns texts, labels, and a mapping of labels to names.
+
+    Args:   
+        path (str | Path): The path to the data file.   
+
+    Returns:
+        tuple[list[str], list[str], dict[str, str]]: A tuple containing a list of texts, a list of labels, and a dictionary mapping labels to names.
+
+    Raises:
+        ValueError: If no valid entries are found in the data file.   
+    """
+    texts, labels, names = [], [], {}
+    # utf-8-sig: UTF-8, ein eventuelles BOM am Dateianfang wird entfernt
+    with open(path, encoding="utf-8-sig") as f:
+        for no, raw in enumerate(f, 1):
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            m = LINE_RE.match(line)
+            text = m.group("text").strip(SEPARATORS) if m else ""
+            if not text:
+                log.warning("%s, line %d invalid, skipped: %r", path, no, line)
+                continue
+            label = m.group("label")
+            texts.append(text)
+            labels.append(label)
+            names.setdefault(label, text)
+    if not texts:
+        raise ValueError(f"No valid entries in {path}")
+    log.info("%s: %d entries, %d label groups", path, len(texts), len(names))
+    return texts, labels, names
+
+
+def warn_unseen_labels(train_labels: list[str], labels: list[str], split: str) -> None:
+    """Warns if label groups from validation/test are missing in the training data.
+
+    Args:
+        train_labels (list[str]): The list of labels from the training data.    
+        labels (list[str]): The list of labels from the validation/test data.
+        split (str): The name of the data split (e.g., "validation" or "test") for logging purposes.
+    """
+    known = set(train_labels)
+    unseen = [lab for lab in labels if lab not in known]
+    if unseen:
+        log.warning(
+            "%s: %d of %d examples (%d label groups) missing in training – "
+            "maximal achievable Accuracy: %.2f %%", split, len(unseen), len(labels),
+            len(set(unseen)), 100 * (1 - len(unseen) / len(labels))
+        )
+
+
+def read_input_lines(path: str | Path) -> list[str]:
+    """Reads an input file for inference, returning a list of non-empty lines.
+
+    Args:
+        path (str | Path): The path to the input file.
+
+    Returns:
+        list[str]: A list of non-empty lines from the input file.
+    """
+    with open(path, encoding="utf-8-sig") as f:
+        return [line.strip() for line in f if line.strip()]
+
+
+def parent_label(label: str) -> str | None:
+    """ Returns the parent label of a given label by replacing the last non-zero digit with zero. If the resulting parent label is empty after stripping zeros, None is returned.
+
+    Args:
+        label (str): The input label for which to find the parent label.
+    
+    Returns:
+        str | None: The parent label if it exists, otherwise None.
+    """
+    digits = list(label)
+    for i in range(len(digits) - 1, -1, -1):
+        if digits[i] != "0":
+            digits[i] = "0"
+            parent = "".join(digits)
+            return parent if parent.strip("0") else None
+    return None
+
+
+def hierarchy_path(label: str) -> str:
+
+    """Pfad aus Sachgruppennummern, z. B. '4000 > 4200 > 4240'."""
+    chain = []
+    node = label
+    while node:
+        chain.append(node)
+        node = parent_label(node)
+    return " > ".join(reversed(chain))
+
+
+def build_features(char_ngram_max: int, char_ngram_min: int = 2, word_ngram_max: int = 2, min_df: int = 2, analyzer: str = "char_wb") -> FeatureUnion:
+    """Builds a feature union of TF-IDF vectorizers for character n-grams and word n-grams.
+    
+    Args:
+        char_ngram_max (int): The maximum length of character n-grams to consider.
+        char_ngram_min (int): The minimum length of character n-grams to consider. Default is 2.
+        word_ngram_max (int): The maximum length of word n-grams to consider. Default is 2.
+        min_df (int): The minimum document frequency for character n-grams. Default is 2.
+        analyzer (str): The analyzer to use for character n-grams. Default is "char_wb".
+
+    Returns:
+        FeatureUnion: A feature union of TF-IDF vectorizers for character n-grams and word n-grams.
+    """
+    
+    return FeatureUnion([
+        ("char", TfidfVectorizer(
+            analyzer=analyzer,
+            ngram_range=(char_ngram_min, char_ngram_max),
+            min_df=min_df,
+            lowercase=True,
+            sublinear_tf=True)
+         ),
+        ("word", TfidfVectorizer(
+            analyzer="word",
+            token_pattern=r"(?u)\b\w+\b",
+            ngram_range=(1, word_ngram_max),
+            lowercase=True,
+            sublinear_tf=True)
+         ),
+    ])
+
+
+def canonical_csr(X):
+    """Canonicalizes a sparse matrix by converting it to Compressed Sparse Row format and summing duplicate entries.
+
+    Args:
+        X (scipy.sparse.spmatrix): The input sparse matrix to canonicalize.
+
+    Returns:
+        scipy.sparse.spmatrix: The canonicalized sparse matrix.
+    """
+
+    X = X.tocsr()
+    X.sum_duplicates()
+    return X
+
+
+def feature_params(params: dict) -> dict:
+    """Returns a dictionary of feature parameters, using defaults for any missing keys.
+    
+    Args:
+        params (dict): A dictionary of parameters, which may include 'char_ngram_max', 'char_ngram_min', 'word_ngram_max', 'min_df', and 'analyzer'.    
+
+    Returns:
+        dict: A dictionary containing the feature parameters, with defaults applied for any missing keys.
+    """
+
+    return {
+        "char_ngram_max": params["char_ngram_max"],
+        **{k: params.get(k, v) for k, v in FEATURE_DEFAULTS.items()}
+    }
+
+
+def _classes(model, classes=None) -> np.ndarray:
+    """Returns the classes of a model as a NumPy array, using the model's classes_ attribute if no classes are provided.
+    
+    Args:
+        model: The model from which to retrieve the classes.
+        classes (optional): An optional array of classes. If provided, this will be used instead of the model's classes_ attribute.
+        
+    Returns:
+        np.ndarray: The classes of the model as a NumPy array.
+    """
+    return np.asarray(model.classes_ if classes is None else classes)
+
+
+def _scores(model, X) -> tuple[np.ndarray, bool]:
+    """Returns the scores of a model for the given input data X, along with a boolean indicating whether the scores are probabilities.
+
+    Args:
+        model: The model from which to retrieve the scores.
+        X: The input data for which to retrieve the scores.
+    Returns:
+        tuple[np.ndarray, bool]: A tuple containing the scores as a NumPy array and a boolean indicating whether the scores are probabilities (True) or decision function values (False).
+    """
+
+    if hasattr(model, "predict_proba"):
+        return model.predict_proba(X), True
+    s = np.asarray(model.decision_function(X), dtype=float)
+    if s.ndim == 1:
+        s = np.column_stack([np.zeros_like(s), s])
+    return s, False
+
+
+def _logits(model, X) -> np.ndarray:
+    """Returns the logits of a model for the given input data X, applying log to probabilities if necessary.
+
+    Args:
+        model: The model from which to retrieve the logits.
+        X: The input data for which to retrieve the logits.
+    Returns:
+        np.ndarray: The logits of the model as a NumPy array.
+    """
+    s, is_proba = _scores(model, X)
+    return np.log(np.clip(s, 1e-12, None)) if is_proba else s
+
+
+def compute_metrics(model, X, y, classes=None) -> dict:
+    """Computes evaluation metrics for a model on the given input data X and true labels y.
+    
+    Args:
+        model: The model to evaluate.
+        X: The input data for which to compute metrics.
+        y: The true labels for the input data.
+        classes (optional): An optional array of classes. If provided, this will be used instead of the model's classes_ attribute.
+    Returns:
+        dict: A dictionary containing the computed metrics, including the number of samples, top-k accuracy for k in TOP_K, and macro F1 score.
+    """
+    scores, _ = _scores(model, X)
+    classes = _classes(model, classes)
+    y = np.asarray(y)
+    top = np.argsort(-scores, axis=1)[:, :max(TOP_K)]
+    hits = classes[top] == y[:, None]
+    metrics = {"n": int(len(y))}
+    for k in TOP_K:
+        metrics[f"top{k}"] = float(hits[:, :k].any(axis=1).mean())
+    metrics["f1_macro"] = float(f1_score(y, classes[top[:, 0]], average="macro", zero_division=0))
+    return metrics
+
+
+def format_metrics(results: dict[str, dict]) -> str:
+    """Formats the computed metrics into a human-readable string representation.
+    
+    Args:
+        results (dict[str, dict]): A dictionary containing the computed metrics for each dataset, where the keys are dataset names and the values are dictionaries of metrics.
+    Returns:
+        str: A formatted string representation of the computed metrics, including the dataset name, number of samples, top-k accuracy for k in TOP_K, and macro F1 score.
+    """
+    header = (
+        f"{'Datensatz':<36}{'N':>8}{'Top-1':>9}{'Top-3':>9}"
+        f"{'Top-5':>9}{'Top-10':>9}{'F1-Macro':>10}"
+    )
+    lines = [header, "-" * len(header)]
+    for name, m in results.items():
+        lines.append(
+            f"{name:<36}{m['n']:>8}{m['top1']:>9.4f}{m['top3']:>9.4f}"
+            f"{m['top5']:>9.4f}{m['top10']:>9.4f}{m['f1_macro']:>10.4f}"
+        )
+    return "\n".join(lines)
+
+
+def fit_temperature(model, X, y, classes=None) -> float:
+    """Fits a temperature scaling parameter to calibrate the model's output probabilities.
+    
+    Args:
+        model: The model for which to fit the temperature scaling parameter.
+        X: The input data for which to compute logits.
+        y: The true labels for the input data.
+        classes (optional): An optional array of classes. If provided, this will be used instead of the model's classes_ attribute.
+    Returns:
+        float: The fitted temperature scaling parameter.
+    """
+    classes = _classes(model, classes)
+    index = {c: i for i, c in enumerate(classes)}
+    y = np.asarray(y)
+    mask = np.array([lab in index for lab in y])
+    if not mask.any():
+        log.warning("No validation examples with known label groups – T = 1.0")
+        return 1.0
+    logits = _logits(model, X)[mask]
+    target = np.array([index[lab] for lab in y[mask]])
+    rows = np.arange(len(target))
+
+    def nll(log_t: float) -> float:
+        return -log_softmax(logits / np.exp(log_t), axis=1)[rows, target].mean()
+
+    res = minimize_scalar(nll, bounds=(np.log(1e-3), np.log(1e3)), method="bounded")
+    
+    return float(np.exp(res.x))
+
+
+def calibration_report(model, X, y, temperature: float, classes=None) -> dict:
+    """Computes a calibration report for a model, including expected calibration error (ECE) and confidence bins. 
+    
+    Args:
+        model: The model for which to compute the calibration report.
+        X: The input data for which to compute logits.
+        y: The true labels for the input data.
+        temperature (float): The temperature scaling parameter to apply to the logits.
+        classes (optional): An optional array of classes. If provided, this will be used instead of the model's classes_ attribute.
+    Returns:
+        dict: A dictionary containing the calibration report, including the temperature, number of samples, expected calibration error (ECE), and confidence bins. 
+    """
+    classes = _classes(model, classes)
+    probs = softmax(_logits(model, X) / temperature, axis=1)
+    top = probs.argmax(axis=1)
+    conf = probs[np.arange(len(top)), top]
+    correct = classes[top] == np.asarray(y)
+    bins = np.minimum((conf * 10).astype(int), 9)
+    rows, ece = [], 0.0
+    for b in range(10):
+        m = bins == b
+        n = int(m.sum())
+        avg_conf = float(conf[m].mean()) if n else None
+        acc = float(correct[m].mean()) if n else None
+        if n:
+            ece += n / len(conf) * abs(acc - avg_conf)
+        rows.append({"area": f"{b * 10}-{(b + 1) * 10} %", "count": n, "confidence": avg_conf, "accuracy": acc})
+
+    return {
+        "temperature": float(temperature), 
+        "n": int(len(conf)), 
+        "ece": float(ece),
+          "bins": rows
+          }
+
+
+def format_calibration(report: dict) -> str:
+    """Formats the calibration report into a human-readable string representation.
+    
+    Args:
+        report (dict): A dictionary containing the calibration report, including the temperature, number of samples, expected calibration error (ECE), and confidence bins.
+    Returns:
+        str: A formatted string representation of the calibration report.
+    """
+    def pct(v):
+        return "-" if v is None else f"{100 * v:.2f} %"
+
+    lines = [
+        f"Calibration (T = {report['temperature']:.4f}, N = {report['n']}, "
+        f"ECE = {report['ece']:.4f})",
+        f"{'Area':<12}{'Count':>8}{'Avg Confidence':>14}{'Accuracy':>14}"
+    ]
+
+    lines.append("-" * len(lines[1]))
+    for r in report["bins"]:
+        lines.append(
+            f"{r['area']:<12}{r['count']:>8}{pct(r['confidence']):>14}"
+                     f"{pct(r['accuracy']):>14}"
+                     )
+    return "\n".join(lines)
+
+
+def threshold_table(model, X, y, temperature: float, classes=None) -> dict:
+    """Computes a threshold table for a model, including confidence and margin thresholds.
+    
+    Args:
+        model: The model for which to compute the threshold table.
+        X: The input data.
+        y: The true labels.
+        temperature: The temperature for scaling the logits.
+        classes: The class labels.
+
+    Returns:
+        dict: A dictionary containing the threshold table with confidence and margin thresholds.
+    """
+    classes = _classes(model, classes)
+    probs = softmax(_logits(model, X) / temperature, axis=1)
+    top2 = np.partition(probs, [-2, -1], axis=1)[:, -2:]
+    conf, margin = top2[:, 1], top2[:, 1] - top2[:, 0]
+    correct = classes[probs.argmax(axis=1)] == np.asarray(y)
+
+    def rows(values):
+        out = []
+        for t in THRESHOLDS:
+            accepted = values >= t
+            n = int(accepted.sum())
+            out.append({"schwelle": t, "angenommen": n, "anteil": n / len(values),
+                        "trefferquote": float(correct[accepted].mean()) if n else None})
+        return out
+
+    return {"temperature": float(temperature), "n": int(len(conf)),
+            "accuracy_overall": float(correct.mean()),
+            "confidence": rows(conf), "margin": rows(margin)}
+
+
+def format_thresholds(report: dict, title: str) -> str:
+    """Formats the threshold report into a human-readable string representation.
+    
+    Args:
+        report (dict): A dictionary containing the threshold report, including the temperature, number of samples, overall accuracy, and confidence and margin thresholds.
+        title (str): The title to display at the top of the formatted report.
+    Returns:
+        str: A formatted string representation of the threshold report.
+    """
+    def pct(v):
+        return "-" if v is None else f"{100 * v:.1f} %"
+
+    lines = [f"{title} (N = {report['n']}, Accuracy without threshold: "
+             f"{pct(report['accuracy_overall'])})",
+             f"{'':>10}{'Top-1 Confidence >= Threshold':^28}{'Margin Place 1-2 >= Threshold':^30}",
+             f"{'Threshold':>10}{'Accepted':>14}{'of which correct':>14}"
+             f"{'Accepted':>15}{'of which correct':>15}"]
+    lines.append("-" * len(lines[2]))
+    for c, a in zip(report["confidence"], report["margin"]):
+        lines.append(f"{c['threshold']:>10.2f}{pct(c['']):>14}{pct(c['accuracy']):>14}"
+                     f"{pct(a['accepted']):>15}{pct(a['accuracy']):>15}")
+    return "\n".join(lines)
+
+
+def _json_default(obj):
+    """Default JSON serializer for objects not serializable by default json code.
+    
+    Args:
+        obj: The object to serialize.
+    Returns:
+        The serialized object.
+    """
+    if isinstance(obj, np.generic):
+        return obj.item()
+    return str(obj)
+
+
+def save_model(path: str | Path, model, classes, group_names: dict, temperature: float, metadata: dict) -> Path:
+    """Saves the model, classes, group names, temperature, and metadata to a file using joblib and JSON.
+    
+    Args:
+        path (str | Path): The path to save the model file.
+        model: The trained model to save.
+        classes: The classes associated with the model.
+        group_names (dict): A dictionary mapping group IDs to group names.
+        temperature (float): The temperature parameter for the model.
+        metadata (dict): Additional metadata to save.
+    Returns:
+        Path: The path to the saved metrics file.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump({
+        "model": model,
+        "classes": list(classes),
+        "group_names": group_names,
+        "temperature": float(temperature),
+        "metadata": metadata
+    }, path, compress=3)
+
+    json_path = path.with_suffix(".metrics.json")
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=2, ensure_ascii=False, default=_json_default)
+    log.info("Modell gespeichert: %s (Metadaten: %s)", path, json_path)
+    return json_path
+
+
+def load_model(path: str | Path) -> dict:
+    """Loads a model, classes, group names, temperature, and metadata from a file using joblib.
+    
+    Args:
+        path (str | Path): The path to the model file.
+    Returns:
+        dict: A dictionary containing the loaded model and associated data.
+    """
+    bundle = joblib.load(path)
+    bundle.setdefault("temperature", 1.0)  # ältere Modelle ohne Kalibrierung
+    return bundle
+
+
+def load_best_params(json_path: str | Path) -> dict:
+    """Loads the best parameters from a JSON file.
+    
+    Args:
+        json_path (str | Path): The path to the JSON file.
+    Returns:
+        dict: A dictionary containing the best parameters.
+    """
+    with open(json_path, encoding="utf-8") as f:
+        return json.load(f)["params"]
+
+
+def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, temperature: float = 1.0) -> list[list[tuple[str, float]]]:
+    """Predicts the top-k classes for a list of input texts using the provided model, applying temperature scaling to the logits.
+    
+    Args:
+        model: The trained model to use for predictions.
+        texts (list[str]): The input texts for which to make predictions.
+        top_k (int): The number of top classes to return for each text.
+        classes: The classes associated with the model.
+        temperature (float): The temperature parameter for the model.
+    Returns:
+        list[list[tuple[str, float]]]: A list of lists containing the top-k predicted classes and their probabilities.
+    """
+    classes = _classes(model, classes)
+    probs = softmax(_logits(model, texts) / temperature, axis=1)
+    order = np.argsort(-probs, axis=1)[:, :min(top_k, probs.shape[1])]
+    return [[(str(classes[i]), float(p[i])) for i in row] for p, row in zip(probs, order)]
+
+
+def print_predictions(texts: list[str], results, names: dict[str, str]) -> None:
+    """Prints the predicted top-k classes and their probabilities for a list of input texts.
+    
+    Args:
+        texts (list[str]): The input texts for which to make predictions.
+        results: The predicted results.
+        names (dict[str, str]): A dictionary mapping class names to their display names.
+    """
+    for text, preds in zip(texts, results):
+        print(f"\n{text}")
+        for rank, (label, p) in enumerate(preds, 1):
+            print(f"  {rank:>2}. {label:<8} {100 * p:6.2f} %  {hierarchy_path(label)}")
+
+
+def save_predictions_csv(path: str | Path, texts: list[str], results, names: dict[str, str]) -> None:
+    """Saves the predicted top-k classes and their probabilities for a list of input texts to a CSV file.
+    
+    Args:
+        path (str | Path): The path to the CSV file.
+        texts (list[str]): The input texts for which to make predictions.
+        results: The predicted results.
+        names (dict[str, str]): A dictionary mapping class names to their display names.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, delimiter=";")
+        writer.writerow(["eingabe", "rang", "sachgruppe", "konfidenz", "pfad"])
+        for text, preds in zip(texts, results):
+            for rank, (label, p) in enumerate(preds, 1):
+                writer.writerow([text, rank, label, f"{100 * p:.2f}", hierarchy_path(label)])
+    log.info("suggestions saved: %s", path)
