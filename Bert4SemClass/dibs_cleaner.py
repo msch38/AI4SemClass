@@ -37,7 +37,7 @@ def write_log_file(filename, numbered_lines):
             file.write(f"{line_number:>7}: {line}\n")
 
 
-TO_REPLACE = '"#!?,;:()'
+TO_REPLACE = '"#!?;:()'  # preserve comma
 TRANS_TABLE = str.maketrans({c: "" for c in TO_REPLACE})
 
 def clean_text(text):
