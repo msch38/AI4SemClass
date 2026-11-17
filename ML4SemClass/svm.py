@@ -20,8 +20,7 @@ from __functions__ import (
     format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
     predict_top_k, read_data, read_input_lines, resolve_n_jobs,
     save_model, setup_logging, threshold_table, warn_unseen_labels,
-    output_predictions,
-    positive_int, positive_float, ngram_max, class_weight_arg, set_mode,
+    output_predictions, positive_int, positive_float,  set_mode,
     FEATURE_DEFAULTS, feature_params,
     evaluate_predictions,
 )

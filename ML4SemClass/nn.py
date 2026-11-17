@@ -26,7 +26,7 @@ from __functions__ import (
     format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
     predict_top_k, output_predictions, read_data, read_input_lines, resolve_n_jobs,
     save_model, setup_logging, threshold_table, warn_unseen_labels,
-    positive_int, positive_float, ngram_max, set_mode, class_weight_arg,
+    positive_int, positive_float, set_mode,
 )
 from __argparse__ import *
 
