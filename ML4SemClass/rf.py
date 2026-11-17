@@ -19,8 +19,8 @@ from sklearn.utils.class_weight import compute_sample_weight, compute_class_weig
 from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
     format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
-    predict_top_k, print_predictions, read_data, read_input_lines, resolve_n_jobs,
-    save_model, save_predictions_csv, setup_logging, threshold_table, warn_unseen_labels,
+    predict_top_k, output_predictions, read_data, read_input_lines, resolve_n_jobs,
+    save_model, setup_logging, threshold_table, warn_unseen_labels,
     positive_int, ngram_max, class_weight_arg, set_mode,
 )
 from __argparse__ import *
@@ -308,9 +308,9 @@ def cmd_predict(args) -> None:
         texts = args.text or read_input_lines(args.input)
         results = run(texts)
         if args.output:
-            save_predictions_csv(args.output, texts, results, names)
+            output_predictions(texts, results, args.output)
         else:
-            print_predictions(texts, results, names)
+            output_predictions(texts, results)
         return
 
     if args.output:
@@ -323,7 +323,7 @@ def cmd_predict(args) -> None:
             break
         if not text:
             break
-        print_predictions([text], run([text]), names)
+        output_predictions([text], run([text]))
 
 
 # ---------------------------------------------------------------- Kommandozeile

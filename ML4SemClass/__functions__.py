@@ -656,9 +656,8 @@ def output_predictions(texts: list[str], results, names: dict[str, str], path: s
     for text, preds in zip(texts, results):
         row = [text]
         for label, p in preds:
-            # print(f"{p:>9.4f}")
-            row.extend([str(label), f"{p:>9.6f}"])
-        rows.append("\t".join(row))
+            row.extend([str(label), f"{p:>9.6f}".strip()])
+        rows.append(row)
 
     if path is not None:
         with open(path, "w", encoding="utf-8", newline="") as f:
@@ -667,25 +666,8 @@ def output_predictions(texts: list[str], results, names: dict[str, str], path: s
             for row in rows:
                 writer.writerow(row)
     else:
-        print("\n".join(rows))
-
-
-# def save_predictions_csv(path, texts, results, names):
-#     top_k = max((len(preds) for preds in results), default=0)
-#
-#     header = ["text"]
-#     for rank in range(1, top_k + 1):
-#         header.extend([f"top{rank}", f"confidence{rank}"])
-#
-#     with open(path, "w", encoding="utf-8", newline="") as f:
-#         writer = csv.writer(f)
-#         writer.writerow(header)
-#
-#         for text, preds in zip(texts, results):
-#             row = [text]
-#             for label, p in preds:
-#                 row.extend([label, p])
-#             writer.writerow(row)
+        for row in rows:
+            print("\t".join(row))
 
 def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output_dir, ):
     """
