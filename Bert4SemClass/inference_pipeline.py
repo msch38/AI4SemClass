@@ -23,6 +23,7 @@ from confidence_predictor import ConfidencePredictor
 from _argparse_inference_ import args
 
 enforce_proto_rebuild = args.enforce_proto_rebuild
+enforce_calibration_rebuild = args.enforce_calibration_rebuild
 
 print(f"Loading sentence transformer {args.inference_model_path} ...")
 model = SentenceTransformer(args.inference_model_path)
@@ -58,16 +59,16 @@ if enforce_proto_rebuild:
     print(f"Prototypes saved to {args.proto_path}")
     print(f"Building took {end - start:.1f} seconds")
 
-# Load confidence predictor matching loaded prototypes
-if not enforce_proto_rebuild:
+# Load confidence predictor
+if not enforce_calibration_rebuild:
     try:
         confidence_pred = ConfidencePredictor.from_saved(args.predictor_path)
         print(f"Confidence predictor loaded from {args.predictor_path}")
     except FileNotFoundError:
-        enforce_proto_rebuild = 1
+        enforce_calibration_rebuild = 1
 
 # Build confidence predictor otherwise
-if enforce_proto_rebuild:
+if enforce_calibration_rebuild:
     print(f"Loading calibration data from {args.calibration_data_path} ...")
     calibration_data = loader.load_data(args.calibration_data_path, filter=lambda cat: cat in categories)
     samples = []
