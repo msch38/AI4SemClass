@@ -18,10 +18,12 @@ from sklearn.svm import LinearSVC
 from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
     format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
-    predict_top_k, print_predictions, read_data, read_input_lines, resolve_n_jobs,
-    save_model, save_predictions_csv, setup_logging, threshold_table, warn_unseen_labels,
+    predict_top_k, read_data, read_input_lines, resolve_n_jobs,
+    save_model, setup_logging, threshold_table, warn_unseen_labels,
+    output_predictions,
     positive_int, positive_float, ngram_max, class_weight_arg, set_mode,
     FEATURE_DEFAULTS, feature_params,
+    evaluate_predictions,
 )
 from __argparse__ import (get_train_parser, get_predict_parser)
 
@@ -41,6 +43,7 @@ def make_svm(params: dict, n_jobs: int, random_state: int) -> OneVsRestClassifie
             C=params["C"], class_weight=params["class_weight"], dual="auto",
             max_iter=MAX_ITER, random_state=random_state
         ), n_jobs=n_jobs)
+
 
 def fit_pipeline(params: dict, texts, labels, n_jobs: int, random_state: int, what: str) -> Pipeline:
     start = time.perf_counter()
@@ -211,14 +214,26 @@ def cmd_train(args) -> None:
         "search_results": search_results,
     }
     save_model(args.model, model, model.classes_, group_names, temperature, metadata)
+    y_pred_test = model.predict(test[0])
+
+    evaluate_predictions(
+        y_true=test[1],
+        y_pred=y_pred_test,
+        labels=model.classes_,
+        group_names=group_names,
+        model_name="SVM",
+        output_dir=(
+                Path(args.model).parent
+                / f"{Path(args.model).stem}_evaluation"
+        ),
+    )
 
 
 def cmd_predict(args) -> None:
     bundle = load_model(args.model)
     model, names = bundle["model"], bundle["group_names"]
     classes, temperature = bundle["classes"], bundle["temperature"]
-    log.info("Modell %s geladen (%d Sachgruppen, T = %.4f)", args.model, len(classes),
-             temperature)
+    log.info("Modell %s geladen (%d Sachgruppen, T = %.4f)", args.model, len(classes), temperature)
 
     def run(texts):
         return predict_top_k(model, texts, args.top_k, classes, temperature)
@@ -227,9 +242,9 @@ def cmd_predict(args) -> None:
         texts = args.text or read_input_lines(args.input)
         results = run(texts)
         if args.output:
-            save_predictions_csv(args.output, texts, results, names)
+            output_predictions(texts, results, names, args.output)
         else:
-            print_predictions(texts, results, names)
+            output_predictions(texts, results, names)
         return
 
     if args.output:
@@ -242,7 +257,7 @@ def cmd_predict(args) -> None:
             break
         if not text:
             break
-        print_predictions([text], run([text]), names)
+        output_predictions([text], run([text]), names)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -254,8 +269,10 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--char-ngram-min", type=positive_int, nargs="+", default=[2], help="Grid: minimale Länge der Zeichen-n-Gramme")
     t.add_argument("--word-ngram-max", type=positive_int, nargs="+", default=[2], help="Grid: maximale Länge der Wort-n-Gramme (1 = nur Einzelwörter)")
     t.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
-    t.add_argument("--analyzer", choices=["char_wb", "char"], nargs="+", default=["char_wb"],
-                   help="Grid: Zeichen-n-Gramme innerhalb von Wörtern (char_wb) oder auch über Wortgrenzen (char)")
+    t.add_argument(
+        "--analyzer", choices=["char_wb", "char"], nargs="+", default=["char_wb"],
+        help="Grid: Zeichen-n-Gramme innerhalb von Wörtern (char_wb) oder auch über Wortgrenzen (char)"
+    )
     t.set_defaults(func=cmd_train)
 
     p = get_predict_parser(sub, "svm")

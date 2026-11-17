@@ -415,8 +415,10 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--char-ngram-min", type=positive_int, nargs="+", default=[2], help="Grid: minimale Länge der Zeichen-n-Gramme")
     t.add_argument("--word-ngram-max", type=positive_int, nargs="+", default=[2], help="Grid: maximale Länge der Wort-n-Gramme (1 = nur Einzelwörter)")
     t.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
-    t.add_argument("--analyzer", choices=["char_wb", "char"], nargs="+", default=["char_wb"],
-                   help="Grid: Zeichen-n-Gramme innerhalb von Wörtern (char_wb) oder auch über Wortgrenzen (char)")
+    t.add_argument(
+        "--analyzer", choices=["char_wb", "char"], nargs="+", default=["char_wb"],
+        help="Grid: Zeichen-n-Gramme innerhalb von Wörtern (char_wb) oder auch über Wortgrenzen (char)"
+    )
     t.set_defaults(func=cmd_train)
 
     p = get_predict_parser(sub, "lr")

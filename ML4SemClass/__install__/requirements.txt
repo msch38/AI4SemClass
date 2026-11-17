@@ -1,7 +1,8 @@
 scikit-learn>=1.2
 numpy>=1.23
+pandas
 joblib>=1.2
 xgboost>=2.0
 torch
-scipy
+scipy>=1.18.0
 matplotlib

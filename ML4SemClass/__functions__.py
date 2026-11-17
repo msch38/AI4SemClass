@@ -7,13 +7,15 @@ import logging
 import re
 import joblib
 import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
 
 from argparse import ArgumentTypeError
 from pathlib import Path
 from scipy.optimize import minimize_scalar
 from scipy.special import log_softmax, softmax
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics import f1_score
+from sklearn.metrics import f1_score, precision_recall_fscore_support, confusion_matrix, ConfusionMatrixDisplay, classification_report
 from sklearn.pipeline import FeatureUnion
 
 log = logging.getLogger(__name__)
@@ -92,7 +94,7 @@ def ngram_max(value: str) -> int:
     return n
 
 
-def class_weight_arg(value: str) -> str | None:        
+def class_weight_arg(value: str) -> str | None:
     """Check that the value is a valid class weight argument for the current mode
     
     Args:
@@ -218,15 +220,16 @@ def parent_label(label: str) -> str | None:
     return None
 
 
-def hierarchy_path(label: str) -> str:
-
-    """Pfad aus Sachgruppennummern, z. B. '4000 > 4200 > 4240'."""
-    chain = []
-    node = label
-    while node:
-        chain.append(node)
-        node = parent_label(node)
-    return " > ".join(reversed(chain))
+#
+# def hierarchy_path(label: str) -> str:
+#
+#     """Pfad aus Sachgruppennummern, z. B. '4000 > 4200 > 4240'."""
+#     chain = []
+#     node = label
+#     while node:
+#         chain.append(node)
+#         node = parent_label(node)
+#     return " > ".join(reversed(chain))
 
 
 def build_features(char_ngram_max: int, char_ngram_min: int = 2, word_ngram_max: int = 2, min_df: int = 2, analyzer: str = "char_wb") -> FeatureUnion:
@@ -242,7 +245,7 @@ def build_features(char_ngram_max: int, char_ngram_min: int = 2, word_ngram_max:
     Returns:
         FeatureUnion: A feature union of TF-IDF vectorizers for character n-grams and word n-grams.
     """
-    
+
     return FeatureUnion([
         ("char", TfidfVectorizer(
             analyzer=analyzer,
@@ -406,7 +409,7 @@ def fit_temperature(model, X, y, classes=None) -> float:
         return -log_softmax(logits / np.exp(log_t), axis=1)[rows, target].mean()
 
     res = minimize_scalar(nll, bounds=(np.log(1e-3), np.log(1e3)), method="bounded")
-    
+
     return float(np.exp(res.x))
 
 
@@ -439,11 +442,11 @@ def calibration_report(model, X, y, temperature: float, classes=None) -> dict:
         rows.append({"area": f"{b * 10}-{(b + 1) * 10} %", "count": n, "confidence": avg_conf, "accuracy": acc})
 
     return {
-        "temperature": float(temperature), 
-        "n": int(len(conf)), 
+        "temperature": float(temperature),
+        "n": int(len(conf)),
         "ece": float(ece),
-          "bins": rows
-          }
+        "bins": rows
+    }
 
 
 def format_calibration(report: dict) -> str:
@@ -454,6 +457,7 @@ def format_calibration(report: dict) -> str:
     Returns:
         str: A formatted string representation of the calibration report.
     """
+
     def pct(v):
         return "-" if v is None else f"{100 * v:.2f} %"
 
@@ -467,8 +471,8 @@ def format_calibration(report: dict) -> str:
     for r in report["bins"]:
         lines.append(
             f"{r['area']:<12}{r['count']:>8}{pct(r['confidence']):>14}"
-                     f"{pct(r['accuracy']):>14}"
-                     )
+            f"{pct(r['accuracy']):>14}"
+        )
     return "\n".join(lines)
 
 
@@ -496,13 +500,19 @@ def threshold_table(model, X, y, temperature: float, classes=None) -> dict:
         for t in THRESHOLDS:
             accepted = values >= t
             n = int(accepted.sum())
-            out.append({"schwelle": t, "angenommen": n, "anteil": n / len(values),
-                        "trefferquote": float(correct[accepted].mean()) if n else None})
+            out.append({
+                "threshold": t,
+                "accepted": n,
+                "part": n / len(values),
+                "accuracy": float(correct[accepted].mean()) if n else None
+            })
         return out
 
-    return {"temperature": float(temperature), "n": int(len(conf)),
-            "accuracy_overall": float(correct.mean()),
-            "confidence": rows(conf), "margin": rows(margin)}
+    return {
+        "temperature": float(temperature), "n": int(len(conf)),
+        "accuracy_overall": float(correct.mean()),
+        "confidence": rows(conf), "margin": rows(margin)
+    }
 
 
 def format_thresholds(report: dict, title: str) -> str:
@@ -514,18 +524,24 @@ def format_thresholds(report: dict, title: str) -> str:
     Returns:
         str: A formatted string representation of the threshold report.
     """
+
     def pct(v):
         return "-" if v is None else f"{100 * v:.1f} %"
 
-    lines = [f"{title} (N = {report['n']}, Accuracy without threshold: "
-             f"{pct(report['accuracy_overall'])})",
-             f"{'':>10}{'Top-1 Confidence >= Threshold':^28}{'Margin Place 1-2 >= Threshold':^30}",
-             f"{'Threshold':>10}{'Accepted':>14}{'of which correct':>14}"
-             f"{'Accepted':>15}{'of which correct':>15}"]
+    lines = [
+        f"{title} (N = {report['n']}, Accuracy without threshold: "
+        f"{pct(report['accuracy_overall'])})",
+        f"{'':>10}{'Top-1 Confidence >= Threshold':^28}{'Margin Place 1-2 >= Threshold':^30}",
+        f"{'Threshold':>10}{'Accepted':>14}{'of which correct':>14}"
+        f"{'Accepted':>15}{'of which correct':>15}"
+    ]
+
     lines.append("-" * len(lines[2]))
     for c, a in zip(report["confidence"], report["margin"]):
-        lines.append(f"{c['threshold']:>10.2f}{pct(c['']):>14}{pct(c['accuracy']):>14}"
-                     f"{pct(a['accepted']):>15}{pct(a['accuracy']):>15}")
+        lines.append(
+            f"{c['threshold']:>10.2f}{pct(c['part']):>14}{pct(c['accuracy']):>14}"
+            f"{pct(a['accepted']):>15}{pct(a['accuracy']):>15}"
+        )
     return "\n".join(lines)
 
 
@@ -597,7 +613,7 @@ def load_best_params(json_path: str | Path) -> dict:
         return json.load(f)["params"]
 
 
-def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, temperature: float = 1.0) -> list[list[tuple[str, float]]]:
+def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, temperature: float = 1.0, return_cols: bool = False) -> list[list[tuple[str, float]]]:
     """Predicts the top-k classes for a list of input texts using the provided model, applying temperature scaling to the logits.
     
     Args:
@@ -612,38 +628,139 @@ def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, tempera
     classes = _classes(model, classes)
     probs = softmax(_logits(model, texts) / temperature, axis=1)
     order = np.argsort(-probs, axis=1)[:, :min(top_k, probs.shape[1])]
+
     return [[(str(classes[i]), float(p[i])) for i in row] for p, row in zip(probs, order)]
 
 
-def print_predictions(texts: list[str], results, names: dict[str, str]) -> None:
+def output_predictions(texts: list[str], results, names: dict[str, str], path: str = None, print_also: bool = False) -> None:
     """Prints the predicted top-k classes and their probabilities for a list of input texts.
-    
+
     Args:
         texts (list[str]): The input texts for which to make predictions.
         results: The predicted results.
         names (dict[str, str]): A dictionary mapping class names to their display names.
+        path: if set, the output will be saved to this path instead of printed
+        print_also: if set, the output will be printed in addition to saving on disk
     """
+
+    top_k = max((len(preds) for preds in results), default=0)
+
+    header = ["text"]
+    for rank in range(1, top_k + 1):
+        header.extend([f"top{rank}", f"confidence{rank}"])
+
+    if path is None or print_also is True:
+        print("\t".join(header))
+
+    rows = []
     for text, preds in zip(texts, results):
-        print(f"\n{text}")
-        for rank, (label, p) in enumerate(preds, 1):
-            print(f"  {rank:>2}. {label:<8} {100 * p:6.2f} %  {hierarchy_path(label)}")
+        row = [text]
+        for label, p in preds:
+            row.extend([str(label), str(p)])
+        rows.append("\t".join(row))
+
+    if path is not None:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(header)
+            for row in rows:
+                writer.writerow(row)
+    else:
+        print("\n".join(rows))
 
 
-def save_predictions_csv(path: str | Path, texts: list[str], results, names: dict[str, str]) -> None:
-    """Saves the predicted top-k classes and their probabilities for a list of input texts to a CSV file.
-    
-    Args:
-        path (str | Path): The path to the CSV file.
-        texts (list[str]): The input texts for which to make predictions.
-        results: The predicted results.
-        names (dict[str, str]): A dictionary mapping class names to their display names.
+# def save_predictions_csv(path, texts, results, names):
+#     top_k = max((len(preds) for preds in results), default=0)
+#
+#     header = ["text"]
+#     for rank in range(1, top_k + 1):
+#         header.extend([f"top{rank}", f"confidence{rank}"])
+#
+#     with open(path, "w", encoding="utf-8", newline="") as f:
+#         writer = csv.writer(f)
+#         writer.writerow(header)
+#
+#         for text, preds in zip(texts, results):
+#             row = [text]
+#             for label, p in preds:
+#                 row.extend([label, p])
+#             writer.writerow(row)
+
+def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output_dir, ):
     """
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.writer(f, delimiter=";")
-        writer.writerow(["eingabe", "rang", "sachgruppe", "konfidenz", "pfad"])
-        for text, preds in zip(texts, results):
-            for rank, (label, p) in enumerate(preds, 1):
-                writer.writerow([text, rank, label, f"{100 * p:.2f}", hierarchy_path(label)])
-    log.info("suggestions saved: %s", path)
+    Modellunabhängige Evaluation:
+    - Precision, Recall, F1 und Support pro Klasse
+    - Confusion Matrix (absolut und normalisiert)
+    - Export als CSV und PNG
+    """
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    labels = list(labels)
+    class_names = [str(group_names.get(str(label), label)) for label in labels]
+
+    # Verhindern, dass unbekannte Testklassen
+    # unbemerkt aus der Auswertung verschwinden.
+    unseen = set(y_true) - set(labels)
+    if unseen:
+        raise ValueError(f"Unbekannte Testklassen: {sorted(map(str, unseen))}")
+
+    # 1. Per-Class-Metriken
+    precision, recall, f1, support = (
+        precision_recall_fscore_support(
+            y_true,
+            y_pred,
+            labels=labels,
+            zero_division=0,
+        )
+    )
+
+    per_class = pd.DataFrame({
+        "label": labels,
+        "name": class_names,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "support": support,
+    })
+
+    per_class.to_csv(output_dir / "per_class_metrics.csv", index=False, )
+
+    print(f"\n=== Per-Class Evaluation: {model_name} ===")
+    print(per_class.round(4).to_string(index=False))
+
+    # 2. Confusion Matrix (absolute Werte)
+    cm = confusion_matrix(y_true, y_pred, labels=labels)
+    pd.DataFrame(cm, index=labels, columns=labels).to_csv(output_dir / "confusion_matrix.csv")
+
+    # 3. Normalisierte Confusion Matrix
+    cm_norm = confusion_matrix(
+        y_true,
+        y_pred,
+        labels=labels,
+        normalize="true",
+    )
+
+    pd.DataFrame(cm_norm, index=labels, columns=labels).to_csv(output_dir / "confusion_matrix_normalized.csv")
+
+    # 4. Visualisierung
+    n = len(labels)
+    fig, ax = plt.subplots(figsize=(max(8, min(24, n * 0.7)), max(6, min(24, n * 0.7))))
+
+    disp = ConfusionMatrixDisplay(confusion_matrix=cm_norm, display_labels=class_names, )
+    disp.plot(
+        ax=ax,
+        cmap="Blues",
+        values_format=".2f",
+        xticks_rotation=90,
+        include_values=(n <= 20),
+    )
+
+    ax.set_title(f"Confusion Matrix – {model_name}")
+    fig.tight_layout()
+
+    fig.savefig(output_dir / "confusion_matrix.png", dpi=300, bbox_inches="tight", )
+    plt.close(fig)
+
+    return per_class
