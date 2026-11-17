@@ -656,7 +656,8 @@ def output_predictions(texts: list[str], results, names: dict[str, str], path: s
     for text, preds in zip(texts, results):
         row = [text]
         for label, p in preds:
-            row.extend([str(label), str(p)])
+            # print(f"{p:>9.4f}")
+            row.extend([str(label), f"{p:>9.6f}"])
         rows.append("\t".join(row))
 
     if path is not None:
