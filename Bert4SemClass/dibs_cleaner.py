@@ -49,7 +49,7 @@ def clean_text(text):
     # compress whitespace to single space
     text = re.sub(r"\s+", " ", text)
     # remove references and typos
-    text = text.replace("→", "").replace("&nbsp", " ").replace("-", "-")
+    text = text.replace("→", "").replace("&nbsp", " ").replace("-", "-").lstrip("{")
     text = text.strip()
     return text
 
