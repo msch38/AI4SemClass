@@ -46,7 +46,10 @@ def clean_text(text):
     # Remove all substrings enclosed in brackets
     text = re.sub(r"\[[^\]]*\]", "", text)
     text = text.translate(TRANS_TABLE)
-    text = re.sub(r"\s+", " ", text)  # compress whitespace to single space
+    # compress whitespace to single space
+    text = re.sub(r"\s+", " ", text)
+    # remove references and typos
+    text = text.replace("→", "").replace("&nbsp", " ").replace("-", "-")
     text = text.strip()
     return text
 

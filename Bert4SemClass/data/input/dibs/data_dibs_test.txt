@@ -2,8 +2,8 @@ lokal, dort, hin, bei Bewegungsverben, wobei die lokale Bedeutung in den Hinterg
 temporal, beginnend von	1100
 wegen, über, vor	1100
 von ... herunter	1100
-vor allem bei Zustands- und Positionsverben, z. B. →dannenflacken, →dannenhocken	1100
-von oben nach unten, herunter-, →abhertragen	1100
+vor allem bei Zustands- und Positionsverben, z. B. dannenflacken, dannenhocken	1100
+von oben nach unten, herunter-, abhertragen	1100
 indessen, doch, drückt aus, dass etwas der Erwartung nicht entspricht	1120
 jedoch, aber	1120
 jedoch, dagegen, bezeichnet einen Gegensatz oder Widerspruch	1120
@@ -25,7 +25,7 @@ werktags	1140
 anfangs	1140
 soeben, kurz vorher	1140
 obendrauf, an der Oberseite	1140
-damit, mit dieser Sache, auch verstärkt mit →da	1140
+damit, mit dieser Sache, auch verstärkt mit da	1140
 hier, an diesem Ort, mit anderen Ortsadverbien	1140
 besonders, insbesondere, vor allem	1140
 auf jeden Fall, ganz bestimmt	1140
@@ -141,7 +141,7 @@ Fluch, im Zorn gesprochener Kraftausdruck	1240
 Ausruf der Verwünschung, Fluch, Ausdruck heftigen Zorns, auch gekürzt	1240
 Ausruf ungeduldiger Entrüstung	1240
 Ausruf der Verwünschung, Fluch, Ausdruck heftigen Zorns, auch erweitert	1240
-verhüllend für →Teufel	1240
+verhüllend für Teufel	1240
 Ausruf der Verwünschung, Fluch, Ausdruck heftigen Zorns, auch in Wiederholung	1240
 Ausruf der Verwünschung, Fluch, auch in Abwandlung	1240
 Ausruf der Verwünschung, Fluch, auch erweitert	1240
@@ -477,7 +477,7 @@ knorrig, verwachsen	3130
 mit schmalen Wachstumsringen Holz	3130
 beim Holzfällen in einen Baumstamm eingeschlagene Kerbe mit der die Fallrichtung des Baumes bestimmt wird	3130
 oberes schmales Ende eines Baumstamms	3130
-einen gefällten Baumstamm mit dem →Sapin anheben	3130
+einen gefällten Baumstamm mit dem Sapin anheben	3130
 acht Zentimeter dickes Brett	3130
 Stapel, Stoß von übereinanderliegenden Brettern	3130
 beim Holztransport die am Boden entlanggezogenen Baumenden auf den kurzen Transportschlitten laden	3130
@@ -556,7 +556,7 @@ Roggenmehl	3310
 Ähre des Roggens, Fruchtstand des Roggens	3310
 Roggenspreu	3310
 mit Roggen bebautes Feld	3310
-aus Roggen siehe auch →Schwarzmehl	3310
+aus Roggen siehe auch Schwarzmehl	3310
 Weizenfeld	3320
 Ähre des Weizens, Fruchtstand des Weizens	3320
 Weizengranne	3320
@@ -1100,7 +1100,7 @@ Kopf eines Schweines	4113
 männlichs Zuchtschwein, Eber	4113
 Lockruf für Schweine, in Wiederholung	4113
 kräftige Borste aus dem Rücken des toten Schweines	4113
-in der →Kesselsuppe mitgekochte Schweineleber	4113
+in der Kesselsuppe mitgekochte Schweineleber	4113
 quieken, schreien Schwein	4113
 im Nacken nach oben stehende Haare bei Pferd und Schwein	4113
 eine Kette über den Leib des geschlachteten Schweins hin- und herziehen und dadurch die Borsten entfernen	4113
@@ -2878,7 +2878,7 @@ Brett zum Einschießen des Brots	5910
 einer Person, einem Tier zu essen geben, füttern	5910
 von einem Gericht, einem Nahrungsmittel durch zu viel Hitze am Boden eines Topfs od. Ä. anlegen und schwarz werden	5910
 Abendessen nach der Stallarbeit	5910
-in der →Kesselsuppe mitgekochte Schweineleber	5910
+in der Kesselsuppe mitgekochte Schweineleber	5910
 ablecken, durch Lecken säubern	5910
 Mürbeteig	5910
 dick machen	5910
@@ -3020,7 +3020,7 @@ Weißbrot, Brot aus Weizenmehl	5911
 Einlaufsuppe	5911
 mit Sauerkirschen belegter flacher Kuchen	5911
 Brotscheibe	5911
-zopfförmig geflochtenes Hefegebäck, das einen →Kreuzer kostet	5911
+zopfförmig geflochtenes Hefegebäck, das einen Kreuzer kostet	5911
 Weihnachtsplätzchen	5911
 zopfartig geflochtenes Hefegebäck	5911
 gekochte Kartoffel	5911
@@ -3031,7 +3031,7 @@ fad, nach nichts schmeckend, ungesalzen	5911
 mit Äpfeln belegter flacher Kuchen	5911
 dreieckig gefomtes Schmalzgebäck aus Mürbteig	5911
 innen hohles, wie ein Rolle geformtes, knuspriges Gebäck	5911
-in Scheiben geschnittene, in der Pfanne geröstete →Dampfnudel	5911
+in Scheiben geschnittene, in der Pfanne geröstete Dampfnudel	5911
 zum Tag des Heiligen Martin 11. November gebackener und an die Kinder verschenkter kleiner Hefezopf	5911
 wohl Zusatzmenge von Brot als Kundengeschenk	5911
 aus Teig für Eierpfannkuchen, seltener aus Brandteig hergestelltes Schmalzgebäck	5911
@@ -4168,7 +4168,7 @@ heftig zusetzen, schikanieren	6333
 zornig schreien, schimpfen	6333
 sich zornig, gereizt zeigen, schimpfen	6333
 fluchen, im Zorn Kraftausdrücke gebrauchen	6333
-nachäffen, verspottend&nbspnachahmen	6333
+nachäffen, verspottend nachahmen	6333
 senkrecht nach oben zeigende Handflächen, eine Eselohren nachahmende Geste des Spotts	6333
 die Zunge herausstrecken	6333
 mit lauter Stimme zurechtweisen	6333
@@ -4549,7 +4549,7 @@ Spottname für einen Buben, der den Nasenschleim stets an seine Kleidung schmier
 Buchbinder	7130
 Person, die am Pfingstsonntag zuletzt im Haus aufsteht	7130
 Person, die als letzte den Blasiussegen empfängt	7130
-Person, die mit einen mit Weidenkätzchen geschmückten langen Stab →Palmstecken ins Gesicht gestoßen wird	7130
+Person, die mit einen mit Weidenkätzchen geschmückten langen Stab Palmstecken ins Gesicht gestoßen wird	7130
 Katholik	7130
 im April geborene Person	7130
 Spottname für einen Schneider	7130
@@ -4751,7 +4751,7 @@ Besichtigung des Anwesens des zukünftigen Ehepartners kurz vor der Hochzeit zur
 Sing- und Tanzvergnügen am Abend eines Hochzeitfestes	7321
 sich bei der Hochzeit für die Geschenke bedanken	7321
 das Anwesen des zukünftigen Ehepartners kurz vor der Hochzeit besichtigen zur Bestimmung der Mitgift	7321
-nach Ende des Hochzeitsessens das →Mahlgeld einsammeln	7321
+nach Ende des Hochzeitsessens das Mahlgeld einsammeln	7321
 am frühen Morgen in kleinstem Rahmen stattfindende Hochzeit	7321
 jemandem eine Frau/einen Mann vermitteln	7321
 Ehrenmutter, Begleiterin der Braut bei der Hochzeit	7321
@@ -4847,7 +4847,7 @@ Fastnachtsfigur	7350
 maskierte Festalt in der Fasnacht	7350
 Flachs, Werg am Spinnrocken befestigen	7350
 für einen Dienstboten beim Ausscheiden aus dem Dienstverhältnis backen	7350
-beim →Einzug verteiltes Brot	7350
+beim Einzug verteiltes Brot	7350
 mit einer Rute sanft schlagen	7350
 an einem Donnerstag/an mehreren Donnerstagen vor Weihnachten an einen Fensterladen, eine Haustür klopfen und von den Bewohnern Gaben erbetteln	7350
 Strohbüschel, das derjenige aus Spott bekam, der den letzten Flegelschlag beim Dreschen getan hat	7350
@@ -4855,7 +4855,7 @@ den Beginn eines Ereignissses durch Böllerschüsse o. Ä. zur Kenntnis bringen	
 Glückwunschkarte zum neuen Jahr	7350
 Tag, meist Donnerstag, im Advent, an dem die Kinder an den Häusern anklopfen und mit Versen um kleine Gaben bitten	7350
 zum Neujahrstag hergestelltes Hefebackwerk	7350
-Leckereien, die die Kinder am Donnerstag vor dem vierten Advent beim →Anklopfen geschenkt bekommen	7350
+Leckereien, die die Kinder am Donnerstag vor dem vierten Advent beim Anklopfen geschenkt bekommen	7350
 Person, die an Pfingsten als letzte im Haus aufsteht	7350
 Schreckgespenst für Kinder	7350
 junger unverheirateter Mann, der um Mitternacht zum neuen Jahr durch Schießen einer jungen unverheirateten Frau seine Verehrung zeigen möchte	7350
@@ -4871,7 +4871,7 @@ Ringelreigen, bei dem ein Kind einen Hammel gewinnt	7360
 wohl im Spiel sich gegenseitig in die Hände klatschen	7360
 mit Knöpfen nach etwas werfen	7360
 Stock zum Anschieben des Schlittens	7360
-Ausruf beim Kinderspiel →Sautreiben	7360
+Ausruf beim Kinderspiel Sautreiben	7360
 Kinderschlitten mit nach oben gebogenen Kufen	7360
 auf dem Eis schlittern, rutschen	7360
 Mädchen, das gerne mit Buben spielt	7360
@@ -4895,7 +4895,7 @@ sich verstecken, verkriechen	7360
 beim Versteckspiel verabredete Stelle, an der man mit der Hand schlägt zum Zeichen, dass man einen Mitspieler gesehen hat	7360
 Puppe, Spielzeug	7360
 Spielkarte mit der Zahl Sechs und einem Schellen-, Glöckchensymbol, Schellsechs	7380
-das Kartenspiel →Schafkopf spielen	7380
+das Kartenspiel Schafkopf spielen	7380
 Dame, Spielkarte	7380
 mit dem Ausspielen von Trumpfkarten das Spiel beginnen	7380
 Tarock, Kartenspiel	7380
@@ -4907,7 +4907,7 @@ Mitspieler beim Schafkopfspiel	7380
 Eichelober beim Schafkopf	7380
 Trumpfkarte mit der Zahl Sieben neben der Schellsieben, Herzsieben, Laubsieben, Eichelsieben	7380
 bestimmte Spielkarte	7380
-Herzober beim →Schafkopf, der Herzdame entsprechende Spielkarte	7380
+Herzober beim Schafkopf, der Herzdame entsprechende Spielkarte	7380
 Kartenspiel, bei dem die Spielkarten mit der Zahl Sieben, speziell die Schellsieben, die höchsten Karten sind	7380
 ein Kartenspiel mit Doppelkarten spielen, bei dem die beiden Schellsieben die höchsten Trümpfe sind	7380
 dem Mitspieler eine Spielkarte überlassen	7380
@@ -4997,8 +4997,8 @@ Gabel mit vier Zinken	7402
 Spaten zum Stechen von Torf	7402
 Gerät zum Binden von Reisigbündeln	7402
 dreibeiniges Heutrockengestell	7402
-hölzerner Haken zum Spannen des Heuseils beim Bäumen eines beladenen Wagen oder beim Festzurren einer →Burde	7402
-Schneidegerät zum Abtrennen von Heu aus dem →Heustock, zum Abtrennen von Mist vom Misthaufen	7402
+hölzerner Haken zum Spannen des Heuseils beim Bäumen eines beladenen Wagen oder beim Festzurren einer Burde	7402
+Schneidegerät zum Abtrennen von Heu aus dem Heustock, zum Abtrennen von Mist vom Misthaufen	7402
 Eisen mit einem kurzen Stiel zum Entfernen der an der Pflugschar anhaftenden Erde	7402
 Zinke, spitzes Teil einer Gabel	7402
 Block, in dem die zum Dengeln benötigte eiserne Unterlage steckt	7402
@@ -5015,7 +5015,7 @@ grobmaschiges Getreidesieb	7402
 Dreschmaschine mit Handantrieb	7402
 dreibeiniges Holzgestell zur Trocknung von Heu	7402
 Zinke der Mistgabel	7402
-Schneidegerät mit einem Sägeblatt zum Abtrennen von Heu aus dem →Heustock	7402
+Schneidegerät mit einem Sägeblatt zum Abtrennen von Heu aus dem Heustock	7402
 am Sensenstiel anliegender Fortsatz des Sensenblattes zur Befestigung des Blattes am Stiel	7402
 bogenförmiges Gestell an der Getreidesense vgl. 5c	7402
 Holzbock, Gestell mit einem waagrechten Längsbalken und vier schräg verlaufenden Beinen	7402
@@ -5042,7 +5042,7 @@ Pfahl zum Auflegen des Sensenstiels beim Dengeln	7402
 auf den Boden gelegte Heutrockengestelle	7402
 Lederteil, das Stiel und Klöppel des Dreschflegels miteinander verbindet	7402
 großer Kartoffeldämpfer	7402
-hölzerner Hebel zum Drehen der →Werbe und Spannen des Heuseils	7402
+hölzerner Hebel zum Drehen der Werbe und Spannen des Heuseils	7402
 Gabel zum Aufladen von Grummet	7402
 Sense zum Mähen von Getreide	7402
 mit zwei Zinken versehen	7402
@@ -5147,7 +5147,7 @@ am unteren Leiterbaum befestigte Eisenklammer um den Kipfblock	7403
 Reifen, der keine Luft mehr hat	7403
 Ackerpferd, in der Landwirtschaft als Zugtier besonders für Ackergeräte eingesetztes schweres, kräftiges Pferd	7403
 Riemen zur Befestigung des Jochs an der Stirn	7403
-unter dem →Wetter2 befestigte Kiste	7403
+unter dem Wetter2 befestigte Kiste	7403
 innerer Radnagel	7403
 senkrecht stehendes Brett am Mistkarren, das die Ladefläche hin zum Rad abschließt	7403
 mittlerer Beschlag an der Waage zum Durchstecken des Waagnagels	7403
@@ -5158,7 +5158,7 @@ Kutschbock, Sitz des Wagenlenkers bei einer Chaise	7403
 zur Feldarbeit eingespannte Kuh	7403
 abschirren, einem Zugtier das Geschirr abnehmen	7403
 Holzgestell, hauptsächlich zum Pflugtransport	7404
-den Pflug in die →Pflugschleife einhängen	7404
+den Pflug in die Pflugschleife einhängen	7404
 Holzgestell zum Pflugtransport	7404
 Pflugschar	7404
 quer zu den senkrecht stehenden Stützen verlaufendes Holz vorne und hinten am Schlitten	7405
@@ -5234,7 +5234,7 @@ Anhäufung von Heu	7430
 frisch gemähtes Gras/halb trockenes Heu auf einer Wiese verteilen, verstreuen	7430
 Feldarbeit, Arbeit auf einem Feld	7430
 kurz Gewachsenes abmähen	7430
-Sammelplatz auf dem Berg für die →Burden	7430
+Sammelplatz auf dem Berg für die Burden	7430
 Heu zu einem großen Bündel zusammenschnüren, um es ins Tal transportieren zu können	7430
 drei Schichten Heu beim Laden auf den Wagen	7430
 erste Schicht Heu beim Aufladen auf den Wagen	7430
@@ -5245,7 +5245,7 @@ mit Mühe und Not eine bestimmte Menge von etwas zusammenbringen	7430
 Flachs, Hanf ernten	7430
 Überdachung eines im Freien aufgeschichteten Heuhaufens	7430
 beginnen zu dörren	7430
-mit Heu behängtes Gestell →Heinzen, dessen äußere Heuschicht durch längeren Regen rötlich geworden ist	7430
+mit Heu behängtes Gestell Heinzen, dessen äußere Heuschicht durch längeren Regen rötlich geworden ist	7430
 drei- oder vierbeiniges Holzgestell zum Trocknen von Klee und Gras, Heu	7430
 loses Heu, das man vom geladenen Heuwagen mit dem Rechen entfernt	7430
 etwas an etwas hängen, aufhängen	7430
@@ -5289,7 +5289,7 @@ dreibeiniges Holzgestell zur Trocknung von Heu	7430
 auseinanderstreuen	7430
 einen hochbeladenen Wagen festhalten, um ein Umkippen zu verhindern, seitlich mit Gabeln abstützen	7430
 von einer abgeernteten Wiese die liegen gebliebenen Heureste mit einem Rechen zusammentun	7430
-Armvoll oder Gabelvoll Heu, der vorne und hinten auf den →Leiterbaum des Heuwagens gesetzt wird	7430
+Armvoll oder Gabelvoll Heu, der vorne und hinten auf den Leiterbaum des Heuwagens gesetzt wird	7430
 kleines Heufuder	7430
 abeggen, etwas in seiner Länge mit der Egge bearbeiten	7430
 Behälter für Dickmilch zur Versorgung bei der Feldarbeit	7430
@@ -5491,7 +5491,7 @@ Loch im Käse	7455
 Rinde von Käselaiben	7455
 kleine lattenförmige Hölzchen zum Stapeln von Schüsseln, die zur Herstellung von Dickmilch mit Milch gefüllt sind	7455
 Salz, das bei der Käseherstellung auf die oben gelegene Fläche aufgebracht wird	7455
-rundes Holzbrett zum Pressen der Käsemasse im →Ladreifen	7455
+rundes Holzbrett zum Pressen der Käsemasse im Ladreifen	7455
 ohne Käsetuch	7455
 Behälter für Dickmilch zur Versorgung bei der Feldarbeit	7455
 entrahmen, den Rahm von der Milch abschöpfen	7455
@@ -5880,7 +5880,7 @@ Fenster der Kammer, des Schlafzimmers	7720
 Lasche am Türriegel	7720
 Zimmerdecke, Raumdecke	7720
 ans Haus angebauter / freistehender Schuppen	7720
-über den First hinausragendes Pultdach als Ausstieg auf das →Landerdach	7720
+über den First hinausragendes Pultdach als Ausstieg auf das Landerdach	7720
 Anbau am Haus	7720
 an das Haus angebauter Schuppen	7720
 altes Schindeldach	7720
@@ -6146,7 +6146,7 @@ Strickmuster in Zopfform	7780
 Wollmaus, Staubflocke	7790
 abputzen, durch Wischen, Bürsten säubern	7790
 von etwas Kot, Schmutz u. Ä. schabend entfernen	7790
-den Schmutz von etwas mit der →Krucke entfernen	7790
+den Schmutz von etwas mit der Krucke entfernen	7790
 durch Spülen reinigen	7790
 durch Spülen entfernen, mit Wasser o. Ä. wegspülen	7790
 unter Anstrengung, Mühe hinaustragen	7800
@@ -6178,7 +6178,7 @@ Packen lose zusammengeschnürter Dinge, Traggepäck, Tragtuch	7800
 bestimmte Menge, die auf einmal geschleppt werden kann	7800
 tragen, mit eigener Körperkraft fortbewegen	7800
 Bündel, Bürde Holz	7800
-unter dem →Wetter2 befestigte Kiste	7800
+unter dem Wetter2 befestigte Kiste	7800
 hereinbringen, hereintragen	7800
 Feldgepäck der Soldaten	7800
 unter Anstrengung, Mühe forttragen	7800
@@ -6194,7 +6194,7 @@ mit sich tragen	7800
 unter Anstrengung, Mühe hineintragen	7800
 Baumstamm, der am Hang zur Stabilisierung talseitig den Weg begrenzt	7810
 Rundholz, das als Bodenbelag dient auf einer Brücke, im Stall bei Schweinen und Kälbern	7810
-den Schmutz von etwas mit der →Krucke entfernen	7810
+den Schmutz von etwas mit der Krucke entfernen	7810
 Brücke aus quergelegten Rundhölzern als Bodenbelag	7810
 Stelle, an der etwas abfließt	7810
 räumlich enden, in einer bestimmten Form auslaufen	7810
@@ -6483,7 +6483,7 @@ Ziehharmonika	8730
 dirigieren, einem Chor, Orchester den Takt geben	8730
 Mundharmonika	8730
 Stellung, Dienst des Organisten	8730
-Bursche, der am →Stadeltanz teilnimmt	8740
+Bursche, der am Stadeltanz teilnimmt	8740
 Preistanz um einen Hammel	8740
 Volkstanz	8740
 Bändertanz	8740
@@ -7119,7 +7119,7 @@ aus Einzelteilen Bestehendes auslegen, nebeneinander hinlegen	9311
 vertreiben, fortjagen	9311
 entgleiten, entfallen	9311
 abschneiden, mit einer Schere o. Ä. abtrennen	9311
-entzwei, →abtappen , →abzerren	9311
+entzwei, abtappen , abzerren	9311
 hinausjagen, hinaustreiben	9311
 einen Teil von etwas mit einem scharfen Gegenstand abtrennen	9311
 eine Flüssigkeit abzapfen, zapfend entnehmen	9311
@@ -7183,7 +7183,7 @@ vor appositionell gebrauchten Substantiven	9312
 hineinpassen, die entsprechende Größe haben	9312
 ineinanderschlingen, ineinanderknoten	9312
 nicht ganz schließen, einen Spalt offen lassen	9312
-in eine Gesamtheit, Umgebung o. Ä.&nbsppassen und damit zusammenstimmen	9312
+in eine Gesamtheit, Umgebung o. Ä. passen und damit zusammenstimmen	9312
 vor appositionell gebrauchten Adjektiven	9312
 Klumpen Heu, Mist	9312
 etwas aneinanderkleben	9312
@@ -7304,7 +7304,7 @@ zu sehen sein, herausragen	9316
 einen Ort erreichen, an einem Ort eintreffen	9316
 verrauchen, vergehen	9316
 unmißverständlich, ausdrücklich, eindeutig	9320
-dritt, Ordinalzahl zu →drei	9320
+dritt, Ordinalzahl zu drei	9320
 sehr oft, unzählige Male	9320
 neun	9320
 fleckig, mit andersfarbigen Stellen	9320
@@ -7386,7 +7386,7 @@ abgenützt	9330
 langweilig, uninteressant	9330
 sehr geringer Umfang, geringe Länge	9330
 tausend	9400
-von oben bis unten, von vorne bis hinten, völlig, →abflohen, →abbellen2	9400
+von oben bis unten, von vorne bis hinten, völlig, abflohen, abbellen2	9400
 Armvoll, Menge, die man im Arm tragen kann	9400
 sehr laut	9400
 Maß nehmen	9400
@@ -7444,7 +7444,7 @@ doppelt, zweifach, zweimal soviel	9400
 Überschuss	9400
 eine Schlussrechnung von etwas aufstellen	9400
 Menge, die man in einem gebeugten Arm tragen kann, Menge, die man mit beiden Armen umfassend tragen kann	9400
-sechs Paar →Heinzen	9400
+sechs Paar Heinzen	9400
 abzählen	9400
 heftig, beträchtlich	9400
 tatsächlich, in der Tat	9400
@@ -7455,7 +7455,7 @@ von vorne	9500
 herauftreiben, heraufjagen, heraufschicken	9500
 von ... herunter	9500
 dasitzen	9500
-hin-, auf einen Zielpunkt zu, →anhinlegen, →anhinlassen	9500
+hin-, auf einen Zielpunkt zu, anhinlegen, anhinlassen	9500
 zugegen, anwesend	9500
 an einem Ort, an einer Stelle stehen	9500
 nach hinten, rückwärts	9500
@@ -7478,19 +7478,19 @@ obendrauf, an der Oberseite	9500
 liegen, daliegen, ruhen	9500
 ganz nahe, in umittelbarer Nähe	9500
 Herunterhängendes hochbinden, nach oben binden	9500
-von oben nach unten, hinunter-, →abhinjucken	9500
+von oben nach unten, hinunter-, abhinjucken	9500
 lokal, durch, eine Bewegung hinein und auf der anderen Seite wieder hinaus kennzeichnend	9500
 nach Hause treiben, jagen	9500
 umherscheuchen, umhertreiben	9500
 nach Hause jagen, heim-, hineintreiben	9500
-von oben nach unten, herunter-, →abhertragen	9500
+von oben nach unten, herunter-, abhertragen	9500
 Stelle im Gelände, Ort, Platz	9500
 hinkommen, an einen bestimmten Ort kommen	9500
 Stelle, Ort	9500
 verjagen, verscheuchen	9500
-nach unten, →abfallen , →ablassen	9500
+nach unten, abfallen , ablassen	9500
 hinuntertreiben, hinunterjagen, hinunterschicken	9500
-von, weg, →abkehren, →abbeeren, →abbalgen	9500
+von, weg, abkehren, abbeeren, abbalgen	9500
 fortjagen, vertreiben, verscheuchen	9500
 hinunter, von hier oben nach dort unten	9500
 hinausbugsieren, mit Geschick, List, Mühe nach draußen befördern	9500
@@ -7528,7 +7528,7 @@ Freitag vor Palmsonntag	9600
 Samstag, an dem Kraut verkauft wird	9600
 vormittags	9600
 April, Name für den vierten Monat des Kalenderjahres	9600
-vor sich hin, ohne Unterbrechung, drückt die Beständigkeit einer Handlung, eines Geschehens aus, →anhindosen, →anhinglochen	9600
+vor sich hin, ohne Unterbrechung, drückt die Beständigkeit einer Handlung, eines Geschehens aus, anhindosen, anhinglochen	9600
 Gründonnerstag	9600
 andauern, fortdauern	9600
 vierwöchige Zeit vor dem Weihnachtsfest	9600
@@ -7693,7 +7693,7 @@ heruntertragen, von hier oben nach dort unten tragen	9800
 Ausruf bei einer hopsenden u.ä. Bewegung	9800
 flackern von Flammen	9800
 heruntertropfen	9800
-einen Zielzustand bezeichnend zu Ende, →abfütteren, →abzahnen	9800
+einen Zielzustand bezeichnend zu Ende, abfütteren, abzahnen	9800
 herumschlenkern	9800
 anders machen	9800
 noch schlechter werden	9800
