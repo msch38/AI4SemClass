@@ -16,7 +16,6 @@ indessen, doch, drückt aus, dass etwas der Erwartung nicht entspricht	1120
 jedoch, aber	1120
 jedoch, dagegen, bezeichnet einen Gegensatz oder Widerspruch	1120
 nur, verleiht einer Aufforderung Nachdrücklichkeit	1120
-II	1130
 ein wenig, ein bisschen	1130
 ganz, gesamt, auf etwas in seiner Gesamtheit, in seinem ganzen Umfang, seiner ganzen Größe oder Stärke bezogen	1130
 ihm	1130
@@ -201,7 +200,7 @@ Ausruf, um etwas anzubieten, Aufforderung, etwas zu nehmen, auch in Wiederholung
 Ausruf, um jemanden heimlich auf sich aufmerksam zu machen	1230
 Ausruf, um jemanden heimlich auf sich aufmerksam zu machen, auch in Wiederholung	1230
 Fluch, Ausdruck des Zorns	1230
-IV lass das nicht doch Warnruf meist an Kinder, etwas nicht zu tun oder nicht anzufassen	1230
+lass das nicht doch Warnruf meist an Kinder, etwas nicht zu tun oder nicht anzufassen	1230
 Lockruf für Enten und Gänse	1230
 Lockruf für Enten, in Wiederholung	1230
 Lockruf für Geflügel, v.a. Hühner	1230
@@ -11636,7 +11635,7 @@ in der Nähe eines landwirtschaftlichen Anwesens gelegene Wiese mit Obstbäumen,
 verschilftes Gebiet	8140
 Bewohner von Bernbach MOD	8150
 Bewohner von Sulzschneid MOD	8150
-IV Spottname der Bewohner von Bocksberg	8150
+Spottname der Bewohner von Bocksberg	8150
 Schimpfname für die Bewohner von Asch Kaufbeuren	8150
 Spottname der Bewohner von Bergheim bei Augsburg	8150
 Spottname der Bewohner von Bissingen	8150

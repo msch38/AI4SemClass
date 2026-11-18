@@ -41,8 +41,8 @@ TO_REPLACE = '"#!?;:()'  # preserve comma
 TRANS_TABLE = str.maketrans({c: "" for c in TO_REPLACE})
 
 def clean_text(text):
-    # Remove all sequences of I at beginning of text.
-    text = re.sub(r"^I+\s+", "", text)
+    # Remove all sequences of Roman numbers at beginning of text.
+    text = re.sub(r"^[IVX]+\s+", "", text)
     # Remove all substrings enclosed in brackets
     text = re.sub(r"\[[^\]]*\]", "", text)
     text = text.translate(TRANS_TABLE)

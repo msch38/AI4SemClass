@@ -6294,7 +6294,7 @@ Spottname für die Bewohner von Klimmach	8150
 Bewohner von Sulzschneid MOD	8150
 Spottname der Bewohner von Ettelried und Anried	8150
 Spottname der Bewohner von Herrenstetten	8150
-IV Spottname der Bewohner von Bocksberg	8150
+Spottname der Bewohner von Bocksberg	8150
 Spottname für die Bewohner von Thannhausen	8150
 Spottname der Bewohner von Dillingen	8150
 Spottname für die Bewohner von Rettenbach GZ	8150
