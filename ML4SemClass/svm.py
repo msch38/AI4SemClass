@@ -17,14 +17,13 @@ from sklearn.svm import LinearSVC
 
 from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
-    format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
-    predict_top_k, read_data, read_input_lines, resolve_n_jobs,
+    format_calibration, format_metrics, format_thresholds, load_best_params,
+    read_data, resolve_n_jobs,
     save_model, setup_logging, threshold_table, warn_unseen_labels,
-    output_predictions, positive_int, positive_float,  set_mode,
+    positive_int, positive_float, set_mode,
     FEATURE_DEFAULTS, feature_params,
-    evaluate_predictions,
 )
-from __argparse__ import (get_train_parser, get_predict_parser)
+from __argparse__ import get_train_parser
 
 log = logging.getLogger("svm")
 METRICS = ("top1", "top3", "top5", "top10", "f1_macro")
@@ -84,8 +83,7 @@ def describe_features(params: dict) -> str:
 
 def cache_params(params: dict) -> dict:
     """Standardwerte der Merkmale weglassen: Ergebnisse früherer Läufe bleiben im Cache gültig."""
-    return {k: v for k, v in params.items()
-            if not (k in FEATURE_DEFAULTS and v == FEATURE_DEFAULTS[k])}
+    return {k: v for k, v in params.items() if not (k in FEATURE_DEFAULTS and v == FEATURE_DEFAULTS[k])}
 
 
 def log_result(i: int, total: int, result: dict, metric: str) -> None:
@@ -97,22 +95,31 @@ def log_result(i: int, total: int, result: dict, metric: str) -> None:
 
 def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
     # Merkmals-Parameter als äußere Schleifen: TF-IDF wird pro Kombination genau einmal berechnet
-    configs = [{"char_ngram_max": c, "char_ngram_min": cmin, "word_ngram_max": w, "min_df": df,
-                "analyzer": an, "C": C, "class_weight": cw}
-               for c, cmin, w, df, an, C, cw in itertools.product(
+    configs = [
+        {
+            "char_ngram_max": c,
+            "char_ngram_min": cmin,
+            "word_ngram_max": w, "min_df": df,
+            "analyzer": an,
+            "C": C, "class_weight": cw
+        } for c, cmin, w, df, an, C, cw in itertools.product(
             args.char_ngram_max, args.char_ngram_min, args.word_ngram_max, args.min_df,
-            args.analyzer, args.C, args.class_weight)
-               if cmin <= c]
+            args.analyzer, args.C, args.class_weight
+        ) if cmin <= c
+    ]
     cache = Path(args.cache_dir) / data_fingerprint(args.train, args.val)
     cache.mkdir(parents=True, exist_ok=True)
     log.info("Hyperparameter-Suche: %d Konfigurationen, %d Kerne", len(configs), n_jobs)
 
     results, features = [], {}
     for i, params in enumerate(configs, 1):
-        key = json.dumps({"params": cache_params(params), "seed": args.random_state},
-                         sort_keys=True)
+        key = json.dumps({
+            "params": cache_params(params),
+            "seed": args.random_state
+        }, sort_keys=True)
+
         result_file = cache / f"result_{hashlib.sha1(key.encode()).hexdigest()[:16]}.json"
-        if result_file.exists():
+        if result_file.exists() and args.no_cache is False:
             result = {**json.loads(result_file.read_text(encoding="utf-8")), "cached": True}
             result["params"] = {**result["params"], **feature_params(result["params"])}
         else:
@@ -121,11 +128,9 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
                 start = time.perf_counter()
                 vec = build_features(**feature_params(params))
                 features = {fkey: (vec.fit_transform(train[0]), vec.transform(val[0]))}
-                log.info("TF-IDF (%s): %d Merkmale, %.1f s", describe_features(params),
-                         features[fkey][0].shape[1], time.perf_counter() - start)
+                log.info("TF-IDF (%s): %d Merkmale, %.1f s", describe_features(params), features[fkey][0].shape[1], time.perf_counter() - start)
             X_train, X_val = features[fkey]
-            result = evaluate_config(params, X_train, train[1], X_val, val[1], n_jobs,
-                                     args.random_state)
+            result = evaluate_config(params, X_train, train[1], X_val, val[1], n_jobs, args.random_state)
             tmp = result_file.with_name(result_file.name + ".tmp")
             tmp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
             tmp.replace(result_file)  # atomar: kein halbes Ergebnis nach einem Abbruch
@@ -134,12 +139,10 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
 
     results.sort(key=lambda r: score(r["val"], args.metric), reverse=True)
     best = results[0]
-    log.info("Beste Konfiguration: %s (%s=%.4f, top1=%.4f)", best["params"], args.metric,
-             best["val"][args.metric], best["val"]["top1"])
+    log.info("Beste Konfiguration: %s (%s=%.4f, top1=%.4f)", best["params"], args.metric, best["val"][args.metric], best["val"]["top1"])
     return best["params"], results
 
 
-# ---------------------------------------------------------------- Unterbefehle
 def cmd_train(args) -> None:
     n_jobs = resolve_n_jobs(args.n_jobs)
     train, val, test = (read_data(p) for p in (args.train, args.val, args.test))
@@ -213,71 +216,21 @@ def cmd_train(args) -> None:
         "search_results": search_results,
     }
     save_model(args.model, model, model.classes_, group_names, temperature, metadata)
-    y_pred_test = model.predict(test[0])
-
-    evaluate_predictions(
-        y_true=test[1],
-        y_pred=y_pred_test,
-        labels=model.classes_,
-        group_names=group_names,
-        model_name="SVM",
-        output_dir=(
-                Path(args.model).parent
-                / f"{Path(args.model).stem}_evaluation"
-        ),
-    )
-
-
-def cmd_predict(args) -> None:
-    bundle = load_model(args.model)
-    model, names = bundle["model"], bundle["group_names"]
-    classes, temperature = bundle["classes"], bundle["temperature"]
-    log.info("Modell %s geladen (%d Sachgruppen, T = %.4f)", args.model, len(classes), temperature)
-
-    def run(texts):
-        return predict_top_k(model, texts, args.top_k, classes, temperature)
-
-    if args.text or args.input:
-        texts = args.text or read_input_lines(args.input)
-        results = run(texts)
-        if args.output:
-            output_predictions(texts, results, names, args.output)
-        else:
-            output_predictions(texts, results, names)
-        return
-
-    if args.output:
-        log.warning("--output gilt nur mit --text/--input; interaktiv wird nur angezeigt.")
-    print("Interaktiver Modus – leere Eingabe beendet.")
-    while True:
-        try:
-            text = input("\nBegriff: ").strip()
-        except EOFError:
-            break
-        if not text:
-            break
-        output_predictions([text], run([text]), names)
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="")
-    sub = parser.add_subparsers(dest="command", required=True)
-
-    t = get_train_parser(sub, "svm")
-    t.add_argument("--C", type=positive_float, nargs="+", default=[0.1, 0.3, 1, 3, 10], help="Grid: Regularisierung C (logarithmisch wählen)")
-    t.add_argument("--char-ngram-min", type=positive_int, nargs="+", default=[2], help="Grid: minimale Länge der Zeichen-n-Gramme")
-    t.add_argument("--word-ngram-max", type=positive_int, nargs="+", default=[2], help="Grid: maximale Länge der Wort-n-Gramme (1 = nur Einzelwörter)")
-    t.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
-    t.add_argument(
+    p = get_train_parser("Train a Support Vector Machine", "svm")
+    p.add_argument("--C", type=positive_float, nargs="+", default=[0.1, 0.3, 1, 3, 10], help="Grid: Regularisierung C (logarithmisch wählen)")
+    p.add_argument("--char-ngram-min", type=positive_int, nargs="+", default=[2], help="Grid: minimale Länge der Zeichen-n-Gramme")
+    p.add_argument("--word-ngram-max", type=positive_int, nargs="+", default=[2], help="Grid: maximale Länge der Wort-n-Gramme (1 = nur Einzelwörter)")
+    p.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
+    p.add_argument(
         "--analyzer", choices=["char_wb", "char"], nargs="+", default=["char_wb"],
         help="Grid: Zeichen-n-Gramme innerhalb von Wörtern (char_wb) oder auch über Wortgrenzen (char)"
     )
-    t.set_defaults(func=cmd_train)
+    p.set_defaults(func=cmd_train)
 
-    p = get_predict_parser(sub, "svm")
-    p.set_defaults(func=cmd_predict)
-
-    return parser
+    return p
 
 
 def main() -> None:

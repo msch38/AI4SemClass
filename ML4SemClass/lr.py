@@ -25,11 +25,10 @@ from sklearn.utils.class_weight import compute_sample_weight
 from sklearn.preprocessing import FunctionTransformer
 from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
-    format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
-    predict_top_k, output_predictions, read_data, read_input_lines, resolve_n_jobs,
-    save_model, setup_logging, threshold_table, warn_unseen_labels,
+    format_calibration, format_metrics, format_thresholds, load_best_params,
+    read_data, resolve_n_jobs, save_model, setup_logging, threshold_table, warn_unseen_labels,
     positive_int, positive_float, set_mode,
-    canonical_csr, FEATURE_DEFAULTS, feature_params
+    canonical_csr, FEATURE_DEFAULTS, feature_params,
 )
 from __argparse__ import *
 
@@ -274,14 +273,6 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
 
 
 def cmd_train(args) -> None:
-    """Handles the training command by performing hyperparameter search, fitting the model, and saving the results.
-    
-    This function reads the training, validation, and test data, performs a grid search over hyperparameter configurations,
-    fits the logistic regression model, computes metrics, and saves the trained model along with metadata.
-
-    Args:
-        args: The command-line arguments containing training options.
-    """
     n_jobs = resolve_n_jobs(args.n_jobs)
     train, val, test = (read_data(p) for p in (args.train, args.val, args.test))
 
@@ -312,10 +303,7 @@ def cmd_train(args) -> None:
     thresholds_val = threshold_table(model, val[0], val[1], temperature)
     log.info("Temperatur T = %.4f (auf Validierung, Modell nur Training)", temperature)
     if args.refit_train_val:
-        model = fit_pipeline(
-            params, train[0] + val[0], train[1] + val[1], n_jobs,
-            args.random_state, "Training + Validierung"
-        )
+        model = fit_pipeline(params, train[0] + val[0], train[1] + val[1], n_jobs, args.random_state, "Training + Validierung")
 
     # Test data: only used for final model evaluation
     test_metrics = compute_metrics(model, test[0], test[1])
@@ -359,44 +347,6 @@ def cmd_train(args) -> None:
     save_model(args.model, model, model.classes_, group_names, temperature, metadata)
 
 
-def cmd_predict(args) -> None:
-    """Handles the predict command by loading a saved model and making predictions on input texts.
-    This function loads a logistic regression model from the specified file, and then either predicts the top-k classes 
-    for provided texts or reads texts from an input file. The predictions can be printed to the console or saved to a CSV file.
-
-    Args:
-        args: The command-line arguments containing prediction options.
-    """
-    bundle = load_model(args.model)
-    model, names = bundle["model"], bundle["group_names"]
-    classes, temperature = bundle["classes"], bundle["temperature"]
-    log.info("Modell %s geladen (%d Sachgruppen, T = %.4f)", args.model, len(classes), temperature)
-
-    def run(texts):
-        return predict_top_k(model, texts, args.top_k, classes, temperature)
-
-    if args.text or args.input:
-        texts = args.text or read_input_lines(args.input)
-        results = run(texts)
-        if args.output:
-            output_predictions( texts, results, args.output)
-        else:
-            output_predictions(texts, results)
-        return
-
-    if args.output:
-        log.warning("--output gilt nur mit --text/--input; interaktiv wird nur angezeigt.")
-    print("Interaktiver Modus – leere Eingabe beendet.")
-    while True:
-        try:
-            text = input("\nBegriff: ").strip()
-        except EOFError:
-            break
-        if not text:
-            break
-        output_predictions([text], run([text]))
-
-
 def build_parser() -> argparse.ArgumentParser:
     """Builds the argument parser for the command-line interface.
     
@@ -406,24 +356,19 @@ def build_parser() -> argparse.ArgumentParser:
     Returns:
         argparse.ArgumentParser: The configured argument parser.
     """
-    parser = argparse.ArgumentParser(description="Logistische Regression: Begriffe automatisch Sachgruppen zuordnen.")
-    sub = parser.add_subparsers(dest="command", required=True)
-
-    t = get_train_parser(sub, "lr")
-    t.add_argument("--scheme", choices=["ovr", "multinomial"], nargs="+", default=["ovr", "multinomial"], help="Grid: One-vs-Rest (parallel) und/oder multinomial (ein Kern)")
-    t.add_argument("--C", type=positive_float, nargs="+", default=[1, 3, 10, 30, 100], help="Grid: Regularisierung C (logarithmisch wählen)")
-    t.add_argument("--char-ngram-min", type=positive_int, nargs="+", default=[2], help="Grid: minimale Länge der Zeichen-n-Gramme")
-    t.add_argument("--word-ngram-max", type=positive_int, nargs="+", default=[2], help="Grid: maximale Länge der Wort-n-Gramme (1 = nur Einzelwörter)")
-    t.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
-    t.add_argument(
+    p = get_train_parser("Train a Logistic Regression", "lr")
+    p.add_argument("--scheme", choices=["ovr", "multinomial"], nargs="+", default=["ovr", "multinomial"], help="Grid: One-vs-Rest (parallel) und/oder multinomial (ein Kern)")
+    p.add_argument("--C", type=positive_float, nargs="+", default=[1, 3, 10, 30, 100], help="Grid: Regularisierung C (logarithmisch wählen)")
+    p.add_argument("--char-ngram-min", type=positive_int, nargs="+", default=[2], help="Grid: minimale Länge der Zeichen-n-Gramme")
+    p.add_argument("--word-ngram-max", type=positive_int, nargs="+", default=[2], help="Grid: maximale Länge der Wort-n-Gramme (1 = nur Einzelwörter)")
+    p.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
+    p.add_argument(
         "--analyzer", choices=["char_wb", "char"], nargs="+", default=["char_wb"],
         help="Grid: Zeichen-n-Gramme innerhalb von Wörtern (char_wb) oder auch über Wortgrenzen (char)"
     )
-    t.set_defaults(func=cmd_train)
+    p.set_defaults(func=cmd_train)
 
-    p = get_predict_parser(sub, "lr")
-    p.set_defaults(func=cmd_predict)
-    return parser
+    return p
 
 
 def main() -> None:

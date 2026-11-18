@@ -23,9 +23,8 @@ from sklearn.utils.class_weight import compute_class_weight
 
 from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
-    format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
-    predict_top_k, output_predictions, read_data, read_input_lines, resolve_n_jobs,
-    save_model, setup_logging, threshold_table, warn_unseen_labels,
+    format_calibration, format_metrics, format_thresholds, load_best_params,
+    read_data, resolve_n_jobs, save_model, setup_logging, threshold_table, warn_unseen_labels,
     positive_int, positive_float, set_mode,
 )
 from __argparse__ import *
@@ -617,47 +616,6 @@ def cmd_train(args) -> None:
     save_model(args.model, model, model.classes_, group_names, temperature, metadata)
 
 
-def cmd_predict(args) -> None:
-    """Predicts classes for input texts using a pre-trained MLP model.
-    
-    This function loads a pre-trained MLP model from the specified file and predicts the top-k classes for the input texts.
-    It can read input texts from a file or from the command line, and it can save the predictions to a CSV file or print them to the console.
-    
-    Args:
-        args: The command-line arguments containing the model file, input texts, and output options.
-    """
-    bundle = load_model(args.model)
-    model, names = bundle["model"], bundle["group_names"]
-    classes, temperature = bundle["classes"], bundle["temperature"]
-    log.info("model %s loaded (%d groups, T = %.4f)", args.model, len(classes), temperature)
-
-    def run(texts):
-        return predict_top_k(model, texts, args.top_k, classes, temperature)
-
-    if args.text or args.input:
-        texts = args.text or read_input_lines(args.input)
-        results = run(texts)
-        if args.output:
-            output_predictions(texts, results, args.output)
-        else:
-            output_predictions(texts, results, )
-        return
-
-    if args.output:
-        log.warning("--output is only valid with --text/--input; interactive mode only prints to console.")
-    print("interactive mode - emtpy input cancels the process.")
-    while True:
-        try:
-            text = input("\nBegriff: ").strip()
-        except EOFError:
-            break
-        if not text:
-            break
-        output_predictions([text], run([text]))
-
-
-# ---------------------------------------------------------------- Kommandozeile
-
 def dropout_rate(value: str) -> float:
     """Converts a string to a float representing the dropout rate.
     
@@ -708,24 +666,19 @@ def build_parser() -> argparse.ArgumentParser:
     Returns:
         argparse.ArgumentParser: The constructed argument parser.
     """
-    parser = argparse.ArgumentParser(description="")
-    sub = parser.add_subparsers(dest="command", required=True)
+    p = get_train_parser("Train a simple neural Network", "nn")
+    p.add_argument("--hidden", type=hidden_layers, nargs="+", default=[256, 512], help="Grid: versteckte Schicht(en), z. B. 512 oder 100,100 (zwei Schichten)")
+    p.add_argument("--dropout", type=dropout_rate, nargs="+", default=[0.2, 0.5], help="Grid: Dropout-Rate nach der versteckten Schicht")
+    p.add_argument("--learning-rate", type=positive_float, nargs="+", default=[1e-3], help="Grid: Lernrate (Adam)")
+    p.add_argument("--batch-size", type=positive_int, nargs="+", default=[512], help="Grid: Beispiele pro Mini-Batch")
+    p.add_argument("--weight-decay", type=non_negative_float, nargs="+", default=[0.0], help="Grid: Weight Decay (AdamW); 0 = aus (Adam)")
+    p.add_argument("--label-smoothing", type=dropout_rate, nargs="+", default=[0.0], help="Grid: Label Smoothing in [0, 1); 0 = aus")
+    p.add_argument("--warmup-epochs", type=non_negative_float, nargs="+", default=[0.0], help="Grid: Epochen mit linear ansteigender Lernrate; 0 = aus")
+    p.add_argument("--max-epochs", type=positive_int, default=30, help="Höchstzahl Epochen je Konfiguration")
+    p.add_argument("--patience", type=positive_int, default=3, help="Epochen ohne Verbesserung bis zum Abbruch")
+    p.set_defaults(func=cmd_train)
 
-    t = get_train_parser(sub, "nn")
-    t.add_argument("--hidden", type=hidden_layers, nargs="+", default=[256, 512], help="Grid: versteckte Schicht(en), z. B. 512 oder 100,100 (zwei Schichten)")
-    t.add_argument("--dropout", type=dropout_rate, nargs="+", default=[0.2, 0.5], help="Grid: Dropout-Rate nach der versteckten Schicht")
-    t.add_argument("--learning-rate", type=positive_float, nargs="+", default=[1e-3], help="Grid: Lernrate (Adam)")
-    t.add_argument("--batch-size", type=positive_int, nargs="+", default=[512], help="Grid: Beispiele pro Mini-Batch")
-    t.add_argument("--weight-decay", type=non_negative_float, nargs="+", default=[0.0], help="Grid: Weight Decay (AdamW); 0 = aus (Adam)")
-    t.add_argument("--label-smoothing", type=dropout_rate, nargs="+", default=[0.0], help="Grid: Label Smoothing in [0, 1); 0 = aus")
-    t.add_argument("--warmup-epochs", type=non_negative_float, nargs="+", default=[0.0], help="Grid: Epochen mit linear ansteigender Lernrate; 0 = aus")
-    t.add_argument("--max-epochs", type=positive_int, default=30, help="Höchstzahl Epochen je Konfiguration")
-    t.add_argument("--patience", type=positive_int, default=3, help="Epochen ohne Verbesserung bis zum Abbruch")
-    t.set_defaults(func=cmd_train)
-
-    p = get_predict_parser(sub, "nn")
-    p.set_defaults(func=cmd_predict)
-    return parser
+    return p
 
 
 def main() -> None:

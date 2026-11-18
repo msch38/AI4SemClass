@@ -17,9 +17,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.utils.class_weight import compute_sample_weight
 from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
-    format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
-    predict_top_k, output_predictions, read_data, read_input_lines, resolve_n_jobs,
-    save_model, setup_logging, threshold_table, warn_unseen_labels,
+    format_calibration, format_metrics, format_thresholds, load_best_params,
+    read_data, resolve_n_jobs, save_model, setup_logging, threshold_table, warn_unseen_labels,
     positive_int, positive_float, set_mode,
 )
 from __argparse__ import *
@@ -291,42 +290,6 @@ def cmd_train(args) -> None:
     }
     save_model(args.model, model, classes, group_names, temperature, metadata)
 
-
-def cmd_predict(args) -> None:
-    bundle = load_model(args.model)
-    model, names = bundle["model"], bundle["group_names"]
-    classes, temperature = bundle["classes"], bundle["temperature"]
-    log.info("Modell %s geladen (%d Sachgruppen, T = %.4f)", args.model, len(classes),
-             temperature)
-
-    def run(texts):
-        return predict_top_k(model, texts, args.top_k, classes, temperature)
-
-    if args.text or args.input:
-        texts = args.text or read_input_lines(args.input)
-        results = run(texts)
-        if args.output:
-            output_predictions(texts, results, args.output)
-        else:
-            output_predictions(texts, results)
-        return
-
-    if args.output:
-        log.warning("--output gilt nur mit --text/--input; interaktiv wird nur angezeigt.")
-    print("Interaktiver Modus – leere Eingabe beendet.")
-    while True:
-        try:
-            text = input("\nBegriff: ").strip()
-        except EOFError:
-            break
-        if not text:
-            break
-        output_predictions([text], run([text]))
-
-
-# ---------------------------------------------------------------- Kommandozeile
-
-
 def fraction(value: str) -> float:
     x = float(value)
     if not 0 < x <= 1:
@@ -340,24 +303,19 @@ def non_negative_float(value: str) -> float:
     return x
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="")
-    sub = parser.add_subparsers(dest="command", required=True)
+    p = get_train_parser("Train a XGBoost on the GPU", "xgb")
+    p.add_argument("--max-depth", type=positive_int, nargs="+", default=[4, 6], help="Grid: maximale Baumtiefe")
+    p.add_argument("--learning-rate", type=positive_float, nargs="+", default=[0.1, 0.3], help="Grid: Lernrate")
+    p.add_argument("--colsample", type=fraction, nargs="+", default=[1.0], help="Grid: Anteil der Merkmale je Baum (colsample_bytree)")
+    p.add_argument("--subsample", type=fraction, nargs="+", default=[1.0], help="Grid: Anteil der Trainingsbeispiele je Baum")
+    p.add_argument("--reg-lambda", type=non_negative_float, nargs="+", default=[1.0], help="Grid: L2-Regularisierung der Blattwerte")
+    p.add_argument("--reg-alpha", type=non_negative_float, nargs="+", default=[0.0], help="Grid: L1-Regularisierung der Blattwerte")
+    p.add_argument("--min-child-weight", type=positive_float, nargs="+", default=[1.0], help="Grid: minimales Gewicht je Blatt")
+    p.add_argument("--max-rounds", type=positive_int, default=500, help="Höchstzahl Boosting-Runden je Konfiguration")
+    p.add_argument("--early-stopping", type=positive_int, default=20, help="Runden ohne Verbesserung (mlogloss auf Validierung) bis zum Abbruch")
+    p.set_defaults(func=cmd_train)
 
-    t = get_train_parser(sub, "xgb")
-    t.add_argument("--max-depth", type=positive_int, nargs="+", default=[4, 6], help="Grid: maximale Baumtiefe")
-    t.add_argument("--learning-rate", type=positive_float, nargs="+", default=[0.1, 0.3], help="Grid: Lernrate")
-    t.add_argument("--colsample", type=fraction, nargs="+", default=[1.0], help="Grid: Anteil der Merkmale je Baum (colsample_bytree)")
-    t.add_argument("--subsample", type=fraction, nargs="+", default=[1.0], help="Grid: Anteil der Trainingsbeispiele je Baum")
-    t.add_argument("--reg-lambda", type=non_negative_float, nargs="+", default=[1.0], help="Grid: L2-Regularisierung der Blattwerte")
-    t.add_argument("--reg-alpha", type=non_negative_float, nargs="+", default=[0.0], help="Grid: L1-Regularisierung der Blattwerte")
-    t.add_argument("--min-child-weight", type=positive_float, nargs="+", default=[1.0], help="Grid: minimales Gewicht je Blatt")
-    t.add_argument("--max-rounds", type=positive_int, default=500, help="Höchstzahl Boosting-Runden je Konfiguration")
-    t.add_argument("--early-stopping", type=positive_int, default=20, help="Runden ohne Verbesserung (mlogloss auf Validierung) bis zum Abbruch")
-    t.set_defaults(func=cmd_train)
-
-    p = get_predict_parser(sub, "xgb")
-    p.set_defaults(func=cmd_predict)
-    return parser
+    return p
 
 
 def main() -> None:

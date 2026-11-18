@@ -189,17 +189,21 @@ def warn_unseen_labels(train_labels: list[str], labels: list[str], split: str) -
         )
 
 
-def read_input_lines(path: str | Path) -> list[str]:
+def read_input_lines(path: str | Path, delimiter: str | None = "\t", return_column_no: int = 0) -> list[str]:
     """Reads an input file for inference, returning a list of non-empty lines.
 
     Args:
         path (str | Path): The path to the input file.
-
+        delimiter (str, optional): The delimiter to use when reading the input file. Defaults to "\t".
+        return_column_no (int, optional): The column number to return. Defaults to 0.
     Returns:
         list[str]: A list of non-empty lines from the input file.
     """
     with open(path, encoding="utf-8-sig") as f:
-        return [line.strip() for line in f if line.strip()]
+        if delimiter is not None:
+            return [line.strip().split(delimiter)[return_column_no].strip() for line in f if line.strip()]
+        else:
+            return [line.strip() for line in f if line.strip()]
 
 
 def parent_label(label: str) -> str | None:
@@ -358,7 +362,7 @@ def compute_metrics(model, X, y, classes=None) -> dict:
     metrics = {"n": int(len(y))}
     for k in TOP_K:
         metrics[f"top{k}"] = float(hits[:, :k].any(axis=1).mean())
-    metrics["f1_macro"] = float(f1_score(y, classes[top[:, 0]], average="macro", zero_division=0))
+    metrics["f1_macro"] = float(f1_score(y, classes[top[:, 0]], labels=np.unique(y), average="macro", zero_division=0))
     return metrics
 
 
@@ -632,15 +636,13 @@ def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, tempera
     return [[(str(classes[i]), float(p[i])) for i in row] for p, row in zip(probs, order)]
 
 
-def output_predictions(texts: list[str], results, names: dict[str, str], path: str = None, print_also: bool = False) -> None:
+def output_predictions(texts: list[str], results, path: str = None) -> None:
     """Prints the predicted top-k classes and their probabilities for a list of input texts.
 
     Args:
         texts (list[str]): The input texts for which to make predictions.
         results: The predicted results.
-        names (dict[str, str]): A dictionary mapping class names to their display names.
         path: if set, the output will be saved to this path instead of printed
-        print_also: if set, the output will be printed in addition to saving on disk
     """
 
     top_k = max((len(preds) for preds in results), default=0)
@@ -648,9 +650,6 @@ def output_predictions(texts: list[str], results, names: dict[str, str], path: s
     header = ["text"]
     for rank in range(1, top_k + 1):
         header.extend([f"top{rank}", f"confidence{rank}"])
-
-    if path is None or print_also is True:
-        print("\t".join(header))
 
     rows = []
     for text, preds in zip(texts, results):
@@ -666,8 +665,10 @@ def output_predictions(texts: list[str], results, names: dict[str, str], path: s
             for row in rows:
                 writer.writerow(row)
     else:
+        print("\t".join(header))
         for row in rows:
             print("\t".join(row))
+
 
 def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output_dir, ):
     """
@@ -690,14 +691,7 @@ def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output
         raise ValueError(f"Unbekannte Testklassen: {sorted(map(str, unseen))}")
 
     # 1. Per-Class-Metriken
-    precision, recall, f1, support = (
-        precision_recall_fscore_support(
-            y_true,
-            y_pred,
-            labels=labels,
-            zero_division=0,
-        )
-    )
+    precision, recall, f1, support = (precision_recall_fscore_support(y_true, y_pred, labels=labels, zero_division=0))
 
     per_class = pd.DataFrame({
         "label": labels,
@@ -718,12 +712,7 @@ def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output
     pd.DataFrame(cm, index=labels, columns=labels).to_csv(output_dir / "confusion_matrix.csv")
 
     # 3. Normalisierte Confusion Matrix
-    cm_norm = confusion_matrix(
-        y_true,
-        y_pred,
-        labels=labels,
-        normalize="true",
-    )
+    cm_norm = confusion_matrix(y_true, y_pred, labels=labels, normalize="true")
 
     pd.DataFrame(cm_norm, index=labels, columns=labels).to_csv(output_dir / "confusion_matrix_normalized.csv")
 
@@ -747,3 +736,116 @@ def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output
     plt.close(fig)
 
     return per_class
+
+
+def evaluate_inference(y_true, predictions, classes=None, group_names=None, model_name="Modell", output_dir=None) -> dict:
+    """
+    Modellunabhängige Evaluation bereits berechneter Vorhersagen.
+
+    Args:
+        y_true:
+            Tatsächliche Sachgruppen (Spalte 2 der Testdatei).
+
+        predictions:
+            Top-k-Vorhersagen im Format von predict_top_k():
+            [
+                [("7900", 0.85), ("7800", 0.10), ...],
+                [("4200", 0.72), ("4300", 0.15), ...],
+            ]
+
+        classes:
+            Alle Sachgruppen des trainierten Modells.
+
+        group_names:
+            Optionale Zuordnung Sachgruppe -> Bezeichnung.
+
+        model_name:
+            Name des Modells für die Ausgabe.
+
+        output_dir:
+            Optionaler Ordner für CSV-Dateien und Confusion Matrix.
+
+    Returns:
+        Dictionary mit Accuracy, Top-k, Precision, Recall und F1.
+    """
+
+    y_true = [str(label) for label in y_true]
+
+    if not y_true:
+        raise ValueError("Keine Testdaten vorhanden.")
+
+    if len(y_true) != len(predictions):
+        raise ValueError("Anzahl der Labels und Vorhersagen stimmt nicht überein.")
+
+    if any(not row for row in predictions):
+        raise ValueError("Mindestens eine Vorhersage ist leer.")
+
+    # ------------------------------------------------ Top-1
+    y_pred = [str(row[0][0]) for row in predictions]
+
+    metrics = {"n": len(y_true)}
+
+    # ------------------------------------------------ Top-k Accuracy
+    n_classes = len(classes) if classes is not None else None
+
+    for k in (1, 3, 5, 10):
+        required = min(k, n_classes) if n_classes else k
+
+        if all(len(row) >= required for row in predictions):
+            correct = sum(true_label in [str(label) for label, _ in row[:k]] for true_label, row in zip(y_true, predictions))
+            metrics[f"top{k}"] = correct / len(y_true)
+        else:
+            metrics[f"top{k}"] = None
+
+    metrics["accuracy"] = metrics["top1"]
+
+    # ------------------------------------------------ Precision / Recall / F1
+    precision, recall, f1, _ = precision_recall_fscore_support(y_true, y_pred, average="macro", zero_division=0)
+
+    metrics["precision_macro"] = float(precision)
+    metrics["recall_macro"] = float(recall)
+    metrics["f1_macro"] = float(f1)
+
+    precision, recall, f1, _ = precision_recall_fscore_support(y_true, y_pred, average="weighted", zero_division=0)
+
+    metrics["precision_weighted"] = float(precision)
+    metrics["recall_weighted"] = float(recall)
+    metrics["f1_weighted"] = float(f1)
+
+    # ------------------------------------------------ Konsolenausgabe
+    print(f"\n=== Evaluation: {model_name} ===")
+    print(f"Anzahl Testdaten: {metrics['n']}")
+    print(f"Accuracy:         {metrics['accuracy']:.4f}")
+
+    for k in (3, 5, 10):
+        value = metrics[f"top{k}"]
+        formatted = f"{value:.4f}" if value is not None else "n/a"
+        print(f"Top-{k} Accuracy:   {formatted}")
+
+    print(f"\nPrecision Macro:  {metrics['precision_macro']:.4f}")
+    print(f"Recall Macro:     {metrics['recall_macro']:.4f}")
+    print(f"F1 Macro:         {metrics['f1_macro']:.4f}")
+
+    print(f"\nPrecision Weighted: {metrics['precision_weighted']:.4f}")
+    print(f"Recall Weighted:    {metrics['recall_weighted']:.4f}")
+    print(f"F1 Weighted:        {metrics['f1_weighted']:.4f}")
+
+    # ------------------------------------------------ Classification Report
+    print("\n=== Classification Report ===")
+    print(classification_report(y_true, y_pred, digits=4, zero_division=0))
+
+    # ------------------------------------------------ Confusion Matrix / CSV
+    if output_dir is not None:
+        all_labels = list(dict.fromkeys(([str(c) for c in classes] if classes is not None else []) + y_true + y_pred))
+
+        evaluate_predictions(
+            y_true=y_true,
+            y_pred=y_pred,
+            labels=all_labels,
+            group_names=group_names or {},
+            model_name=model_name,
+            output_dir=output_dir,
+        )
+
+    return metrics
+

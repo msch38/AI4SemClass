@@ -18,10 +18,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.utils.class_weight import compute_sample_weight, compute_class_weight
 from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
-    format_calibration, format_metrics, format_thresholds, load_best_params, load_model,
-    predict_top_k, output_predictions, read_data, read_input_lines, resolve_n_jobs,
-    save_model, setup_logging, threshold_table, warn_unseen_labels,
-    positive_int, set_mode,
+    format_calibration, format_metrics, format_thresholds, load_best_params,
+    read_data, resolve_n_jobs, save_model, setup_logging, threshold_table, warn_unseen_labels,
+    positive_int, set_mode
 )
 from __argparse__ import *
 
@@ -106,8 +105,7 @@ def evaluate_config(params, feature_file, y_train, y_val, n_jobs, random_state, 
         # class_weight-Presets + warm_start: bekannte, hier unkritische sklearn-Warnung
         warnings.filterwarnings("ignore", message="class_weight presets", category=UserWarning)
         if auto:
-            n_trees, metrics, history = grow_forest(params, X_train, y_train, X_val, y_val,
-                                                    n_jobs, random_state, *auto, metric)
+            n_trees, metrics, history = grow_forest(params, X_train, y_train, X_val, y_val, n_jobs, random_state, *auto, metric)
         else:
             rf = make_forest(params, n_jobs, random_state).fit(X_train, y_train, sample_weight=balanced_weights(params, y_train))
             n_trees, metrics = params["n_estimators"], compute_metrics(rf, X_val, y_val)
@@ -242,7 +240,7 @@ def cmd_train(args) -> None:
         params, search_results = grid_search(args, train, val, n_jobs)
 
     # Modell nur auf Training: liefert T und die Validierungsmetriken
-        # Modell nur auf Training: liefert T und die Validierungsmetriken
+    # Modell nur auf Training: liefert T und die Validierungsmetriken
     model = fit_pipeline(params, train[0], train[1], n_jobs, args.random_state, "Training")
     train_metrics = compute_metrics(model, train[0], train[1])
     temperature = fit_temperature(model, val[0], val[1])
@@ -294,39 +292,6 @@ def cmd_train(args) -> None:
     }
     save_model(args.model, model, model.classes_, group_names, temperature, metadata)
 
-def cmd_predict(args) -> None:
-    bundle = load_model(args.model)
-    model = bundle["model"]
-    model.set_params(rf__n_jobs=resolve_n_jobs(args.n_jobs))
-    names, classes, temperature = bundle["group_names"], bundle["classes"], bundle["temperature"]
-    log.info("Modell %s geladen (%d Sachgruppen, T = %.4f)", args.model, len(classes), temperature)
-
-    def run(texts):
-        return predict_top_k(model, texts, args.top_k, classes, temperature)
-
-    if args.text or args.input:
-        texts = args.text or read_input_lines(args.input)
-        results = run(texts)
-        if args.output:
-            output_predictions(texts, results, args.output)
-        else:
-            output_predictions(texts, results)
-        return
-
-    if args.output:
-        log.warning("--output gilt nur mit --text/--input; interaktiv wird nur angezeigt.")
-    print("Interaktiver Modus – leere Eingabe beendet.")
-    while True:
-        try:
-            text = input("\nBegriff: ").strip()
-        except EOFError:
-            break
-        if not text:
-            break
-        output_predictions([text], run([text]))
-
-
-# ---------------------------------------------------------------- Kommandozeile
 
 def max_features_arg(value: str) -> str | int | float | None:
     v = value.lower()
@@ -348,24 +313,19 @@ def none_or_int(value: str) -> int | None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="")
+    p = get_train_parser("Train a Random Forest", "rf")
+    p.add_argument("--n-estimators", type=positive_int, nargs="+", default=[200, 500], help="Grid: Anzahl Bäume (entfällt mit --auto-trees)")
+    p.add_argument("--auto-trees", action="store_true", help="Baumanzahl per warm_start bestimmen statt aus dem Grid")
+    p.add_argument("--max-trees", type=positive_int, default=1000, help="Höchstzahl Bäume bei --auto-trees")
+    p.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
+    p.add_argument("--max-depth", type=none_or_int, nargs="+", default=[None, 60], help="Grid: maximale Baumtiefe ('none' = unbegrenzt)")
+    p.add_argument("--max-features", type=max_features_arg, nargs="+", default=["sqrt"], help="Grid: maximale Baumtiefe ('none' = unbegrenzt)")
+    p.add_argument("--min-samples-leaf", type=positive_int, nargs="+", default=[1, 2], help="Grid: minimale Beispiele pro Blatt")
+    p.add_argument("--tree-step", type=positive_int, default=100, help="Bäume pro Schritt bei --auto-trees")
+    p.add_argument("--patience", type=positive_int, default=2, help="Schritte ohne Verbesserung bis zum Abbruch bei --auto-trees")
+    p.set_defaults(func=cmd_train)
 
-    sub = parser.add_subparsers(dest="command", required=True)
-    t = get_train_parser(sub, "rf")
-    t.add_argument("--n-estimators", type=positive_int, nargs="+", default=[200, 500], help="Grid: Anzahl Bäume (entfällt mit --auto-trees)")
-    t.add_argument("--auto-trees", action="store_true", help="Baumanzahl per warm_start bestimmen statt aus dem Grid")
-    t.add_argument("--max-trees", type=positive_int, default=1000, help="Höchstzahl Bäume bei --auto-trees")
-    t.add_argument("--min-df", type=positive_int, nargs="+", default=[2], help="Grid: Zeichen-n-Gramme müssen in mindestens so vielen Beispielen vorkommen")
-    t.add_argument("--max-depth", type=none_or_int, nargs="+", default=[None, 60], help="Grid: maximale Baumtiefe ('none' = unbegrenzt)")
-    t.add_argument("--max-features", type=max_features_arg, nargs="+", default=["sqrt"], help="Grid: maximale Baumtiefe ('none' = unbegrenzt)")
-    t.add_argument("--min-samples-leaf", type=positive_int, nargs="+", default=[1, 2], help="Grid: minimale Beispiele pro Blatt")
-    t.add_argument("--tree-step", type=positive_int, default=100, help="Bäume pro Schritt bei --auto-trees")
-    t.add_argument("--patience", type=positive_int, default=2, help="Schritte ohne Verbesserung bis zum Abbruch bei --auto-trees")
-    t.set_defaults(func=cmd_train)
-
-    p = get_predict_parser(sub, "nn")
-    p.set_defaults(func=cmd_predict)
-    return parser
+    return p
 
 
 def main() -> None:
