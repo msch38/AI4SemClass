@@ -1,15 +1,13 @@
 
-# Titel
+# AI4SemClass
 
 ## Brief description
-With the exception of the first layer of the cascade, 
-which consists solely of a query to a relational database, 
-the cascade works as follows:
+With the exception of the first layer of the cascade, which consists solely of a query to a relational database, the cascade works as follows:
 
 ### 1. ML4SemClass
-lorem ipsum
+Well-established machine learning methods (e.g.: logistic regression, support vector machine, neural network). 
 ### 2. Bert4SemClass
-lorem ipsum
+A BERT-model for German fine-tuned with the data available from the dictionary projects.  
 
 ### 3. LLM4SemClass
 The third part of the cascade is called “LLM4SemClass” and makes use of large language models. It was originally called AI4SemClass, as we could not have foreseen in 2025, when we began our research,
