@@ -10,6 +10,7 @@ Result may be easily stored in a single table in a Sqlite database (see main bel
 """
 
 import re
+import random
 
 
 def read_subject_groups(filename):
@@ -42,7 +43,7 @@ TRANS_TABLE = str.maketrans({c: "" for c in TO_REPLACE})
 
 def clean_text(text):
     # Remove all sequences of Roman numbers at beginning of text.
-    text = re.sub(r"^[IVX]+\s+", "", text)
+    text = re.sub(r"^[IVX]+\s*", "", text)
     # Remove all substrings enclosed in brackets
     text = re.sub(r"\[[^\]]*\]", "", text)
     text = text.translate(TRANS_TABLE)
@@ -54,7 +55,7 @@ def clean_text(text):
     return text
 
 
-def make_records(raw_lines, groups):    
+def make_records(raw_lines, all_groups, break_up_groups=False):    
     header = raw_lines[0].split("\t")
     header = [s.strip() for s in header]  # No whitespace around column names   
     line_number = 1
@@ -71,13 +72,13 @@ def make_records(raw_lines, groups):
             bad_lines[line_number] = line
             continue  # Ignore 
         try:
-            records.extend(extract_records(record, groups))
+            records.extend(extract_records(record, all_groups, break_up_groups))
         except KeyError:
             invalid_group_lines[line_number] = line
     return records, header, bad_lines, invalid_group_lines
     
         
-def extract_records(record, subject_groups):
+def extract_records(record, all_groups, break_up_groups):
     # May have multiple groups      
     groups = record[-1].split(";")
     records = []
@@ -88,11 +89,15 @@ def extract_records(record, subject_groups):
         r = record[:-1]
         if g.isdecimal():
             group_id = int(g)
-            subject_groups[group_id]  # raises KeyError for invalid group
+            all_groups[group_id]  # raises KeyError for invalid group
             r.append(group_id)
         else:
             raise KeyError  # some strange entry for group (e.g. string type)
         records.append(r)
+    if len(records) > 1 and not break_up_groups:
+        # Randomly select a group
+        random_record = random.choice(records)
+        records = [random_record]
     return records
 
 
@@ -108,14 +113,15 @@ if __name__ == "__main__":
     DB_FILE_PATH = f"{DATA_DIR}/dibs.db"
     INVALID_RECORDS_FILE_PATH = f"{DATA_DIR}/bad_lines.txt"
     INVALID_GROUPS_FILE_PATH = f"{DATA_DIR}/invalid_groups.txt"
-    WRITE_DB = True
+    WRITE_DB = False
     WRITE_LOG = True
+    BREAK_UP_GROUPS = False
 
     groups = read_subject_groups(CATEGORIES_PATH)
     print("Reading raw data ...")
     raw_lines = read_raw_lines(DATA_PATH)
     print("Creating records ...")
-    records, header, bad_lines, invalid_group_lines = make_records(raw_lines, groups)
+    records, header, bad_lines, invalid_group_lines = make_records(raw_lines, groups, break_up_groups=BREAK_UP_GROUPS)
     if WRITE_LOG:
         write_log_file(INVALID_RECORDS_FILE_PATH, bad_lines)
         write_log_file(INVALID_GROUPS_FILE_PATH, invalid_group_lines)
@@ -150,8 +156,3 @@ if __name__ == "__main__":
         sep="\t",
         na_rep="")
     print("... ready")
-    
-
-    
-    
-
