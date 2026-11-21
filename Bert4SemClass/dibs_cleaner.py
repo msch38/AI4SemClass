@@ -1,11 +1,12 @@
-"""Functions for DIBS tab-separated database export.
+"""Reads and cleans DIBS tab-separated database export.
 
-Records with multiple subject groups are replicated for each group.
-E.g. the following line will result in two records only differing in group:
+Records with multiple subject groups can be replicated for each group or
+a subject group can be chosen randomly from the assigned groups.
 
-(Bauhölzer) durch Bearbeiten passend machen und probeweise zusammenfügen	7520;7710
+Example: Following line from the database export will result in two records 
+only differing in group or in one record with group 7520 or 7710 chosen randomly:
 
-Result may be easily stored in a single table in a Sqlite database (see main below). 
+(Bauhölzer) durch Bearbeiten passend machen und probeweise zusammenfügen  7520;7710
 
 """
 

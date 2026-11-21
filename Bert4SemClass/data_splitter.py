@@ -1,8 +1,15 @@
 """Splits into train, test, validation data.
 
-To be used with preprocessed data (invalid char removed, duplicates removed etc.)
+To be used with preprocessed data (invalid char removed, duplicates removed etc.).
 
-Split data are saved in CSV files (tab-separated).
+Stratification by sample frequency per group.
+
+The split sets are saved in CSV files (tab-separated).
+
+Limitation: Test and validation set are the built by partitioning the 
+remaining samples in two halves after separating the training set. 
+
+For options see _argparse_datasplitter_.py
 
 """
 
@@ -32,12 +39,13 @@ for label, df_group in grouped:
     if len(df_group) <= args.keep_in_training:
         train_rows.append(df_group)  # keep all rare samples in training
     else:
-        # Sample with given seed to make it reproducible.
+        # Sample train data with given seed to make sampling reproducible.
         train = df_group.sample(frac=args.train_split, random_state=42)
         train_rows.append(train)
+        # Rest of samples for test and validation
         rest = df_group.drop(train.index)
         rest_shuffled = rest.sample(frac=1, random_state=42)
-        if args.val_data:
+        if args.val_data:  # Split rest in halves for test and validation.
             half = len(rest_shuffled) // 2
             sample1 = rest_shuffled.iloc[:half]
             sample2 = rest_shuffled.iloc[half:]
@@ -46,7 +54,7 @@ for label, df_group in grouped:
             else:
                 test_rows.append(sample1)
             test_rows.append(sample2)
-        else:
+        else:  # No validation data requested
             test_rows.append(rest_shuffled)
 
 train_df = pd.concat(train_rows).reset_index(drop=True)

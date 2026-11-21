@@ -5,8 +5,6 @@ Raw data are distributed over a set of text files.
 Unique records are written to tab separated CSV file.
 Format: text\tcategory_label
 
-Result may be easily stored in a single table in a Sqlite database (see main below). 
-
 """
 
 import re
