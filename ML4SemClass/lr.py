@@ -28,7 +28,7 @@ from __functions__ import (
     format_calibration, format_metrics, format_thresholds, load_best_params,
     read_data, resolve_n_jobs, save_model, setup_logging, threshold_table, warn_unseen_labels,
     positive_int, positive_float, set_mode,
-    canonical_csr, FEATURE_DEFAULTS, feature_params,
+    canonical_csr, FEATURE_DEFAULTS, feature_params, fit_temperature_oof, fit_multiclass_isotonic, _logits
 )
 from __argparse__ import *
 
@@ -273,6 +273,9 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
 
 
 def cmd_train(args) -> None:
+    if args.oof_calibration and not args.refit_train_val:
+        raise SystemExit("--oof-calibration erfordert --refit-train-val.")
+
     n_jobs = resolve_n_jobs(args.n_jobs)
     train, val, test = (read_data(p) for p in (args.train, args.val, args.test))
 
@@ -298,21 +301,39 @@ def cmd_train(args) -> None:
     # Model only on training: provides T and validation metrics
     model = fit_pipeline(params, train[0], train[1], n_jobs, args.random_state, "Training")
     train_metrics = compute_metrics(model, train[0], train[1])
-    temperature = fit_temperature(model, val[0], val[1])
     val_metrics = compute_metrics(model, val[0], val[1])
-    thresholds_val = threshold_table(model, val[0], val[1], temperature)
-    log.info("Temperatur T = %.4f (auf Validierung, Modell nur Training)", temperature)
+    if args.oof_calibration:
+        temperature, calibration_n, excluded_singletons, oof_logits, oof_targets = fit_temperature_oof(
+            lambda texts, labels, seed, what: fit_pipeline(params, texts, labels, n_jobs, seed, what),
+            train[0] + val[0], train[1] + val[1], args.random_state)
+        isotonic = fit_multiclass_isotonic(oof_logits, oof_targets, temperature, args.random_state)
+        del oof_logits, oof_targets
+        calibration_method = "oof_temperature_5fold+shared_multiclass_isotonic"
+    else:
+        temperature = fit_temperature(model, val[0], val[1])
+        class_index = {label: i for i, label in enumerate(model.classes_)}
+        known = [i for i, label in enumerate(val[1]) if label in class_index]
+        isotonic = fit_multiclass_isotonic(_logits(model, [val[0][i] for i in known]),
+                                          [class_index[val[1][i]] for i in known], temperature, args.random_state)
+        calibration_n, excluded_singletons = len(known), len(val[1]) - len(known)
+        calibration_method = "holdout_validation+shared_multiclass_isotonic"
+    thresholds_val = threshold_table(model, val[0], val[1], temperature, isotonic=isotonic)
+    log.info("Temperatur T = %.4f (%s)", temperature, calibration_method)
     if args.refit_train_val:
         model = fit_pipeline(params, train[0] + val[0], train[1] + val[1], n_jobs, args.random_state, "Training + Validierung")
 
     # Test data: only used for final model evaluation
     test_metrics = compute_metrics(model, test[0], test[1])
-    calibration = calibration_report(model, test[0], test[1], temperature)
-    thresholds_test = threshold_table(model, test[0], test[1], temperature)
+    calibration_t = calibration_report(model, test[0], test[1], temperature)
+    calibration = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic)
+    calibration_top_n = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic, top_k=args.top_k)
+    thresholds_test = threshold_table(model, test[0], test[1], temperature, isotonic=isotonic)
 
     val_name = "Validierung (Modell nur Training)" if args.refit_train_val else "Validierung"
     print("\n" + format_metrics({"Training": train_metrics, val_name: val_metrics, "Test": test_metrics}))
-    print("\n" + format_calibration(calibration) + "\n")
+    print("\n" + format_calibration(calibration_t) + "\n")
+    print(f"Top-{args.top_k} Calibration:\n" + format_calibration(calibration_top_n) + "\n")
+    print(format_calibration(calibration) + "\n")
     print(format_thresholds(thresholds_val, "Schwellenwerte Validierung (zur Auswahl)") + "\n")
     print(format_thresholds(thresholds_test, "Schwellenwerte Test (zur Bestätigung)") + "\n")
 
@@ -336,15 +357,22 @@ def cmd_train(args) -> None:
         "random_state": args.random_state,
         "max_iter": MAX_ITER,
         "temperature": temperature,
+        "calibration_method": calibration_method,
+        "calibration_folds": 5 if args.oof_calibration else 0,
+        "calibration_samples": calibration_n,
+        "calibration_excluded_singletons": excluded_singletons,
         "train_metrics": train_metrics,
         "val_metrics": val_metrics,
         "test_metrics": test_metrics,
         "calibration_test": calibration,
+        "calibration_test_temperature_only": calibration_t,
+        "top-k": args.top_k,
+        f"calibration_top{args.top_k}_test": calibration_top_n,
         "thresholds_val": thresholds_val,
         "thresholds_test": thresholds_test,
         "search_results": search_results,
     }
-    save_model(args.model, model, model.classes_, group_names, temperature, metadata)
+    save_model(args.model, model, model.classes_, group_names, temperature, metadata, isotonic=isotonic)
 
 
 def build_parser() -> argparse.ArgumentParser:

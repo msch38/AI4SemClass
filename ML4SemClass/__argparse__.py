@@ -16,6 +16,7 @@ def get_train_parser(description: str, mode: str) -> argparse.ArgumentParser:
         help="Class weights for the search (None = no weighting, balanced = inverse frequency)")
     p.add_argument("--params-from", metavar="DATEI.metrics.json", help="Load best parameters from a previous search (instead of searching)")
     p.add_argument("--refit-train-val", action="store_true", help="Refit model on training + validation data (instead of only training data) for final evaluation on test data")
+    p.add_argument("--oof-calibration", action="store_true", help="5-fold OOF calibration (requires --refit-train-val); default: fast validation calibration")
     p.add_argument("--cache-dir", default="cache/%s" % mode, help="Directory for caching preprocessed data")
     p.add_argument("--no-cache", action="store_true", help="Don't use cached values; recalculated everything")
     p.add_argument("--random-state", type=int, default=1984, help="Random seed for reproducibility")

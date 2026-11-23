@@ -25,7 +25,7 @@ from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
     format_calibration, format_metrics, format_thresholds, load_best_params,
     read_data, resolve_n_jobs, save_model, setup_logging, threshold_table, warn_unseen_labels,
-    positive_int, positive_float, set_mode, fit_isotonic
+    positive_int, positive_float, set_mode, fit_temperature_oof, fit_multiclass_isotonic, _logits
 )
 from __argparse__ import *
 
@@ -529,6 +529,9 @@ def grid_search(args, train, val, device: str) -> tuple[dict, list[dict]]:
 
 # ---------------------------------------------------------------- Unterbefehle
 def cmd_train(args) -> None:
+    if args.oof_calibration and not args.refit_train_val:
+        raise SystemExit("--oof-calibration erfordert --refit-train-val.")
+
     n_jobs = resolve_n_jobs(args.n_jobs)
     # CPU-threads for training and prediction
     torch.set_num_threads(n_jobs)
@@ -562,21 +565,33 @@ def cmd_train(args) -> None:
     # model only trained on training data: provides T and validation metrics
     model = fit_model(params, train[0], train[1], device, args.random_state, "Training")
     train_metrics = compute_metrics(model, train[0], train[1])
-    temperature = fit_temperature(model, val[0], val[1])
-    isotonic = {k: fit_isotonic(model, val[0], val[1], temperature, top_k=k) for k in {1, 3, 5, 10}}
     val_metrics = compute_metrics(model, val[0], val[1])
-    thresholds_val = threshold_table(model, val[0], val[1], temperature, isotonic=isotonic[1])
-    log.info("temperature T = %.4f (on validation, model only trained on training)", temperature)
+    if args.oof_calibration:
+        temperature, calibration_n, excluded_singletons, oof_logits, oof_targets = fit_temperature_oof(
+            lambda texts, labels, seed, what: fit_model(params, texts, labels, device, seed, what),
+            train[0] + val[0], train[1] + val[1], args.random_state)
+        isotonic = fit_multiclass_isotonic(oof_logits, oof_targets, temperature, args.random_state)
+        del oof_logits, oof_targets
+        calibration_method = "oof_temperature_5fold+shared_multiclass_isotonic"
+    else:
+        temperature = fit_temperature(model, val[0], val[1])
+        class_index = {label: i for i, label in enumerate(model.classes_)}
+        known = [i for i, label in enumerate(val[1]) if label in class_index]
+        isotonic = fit_multiclass_isotonic(_logits(model, [val[0][i] for i in known]),
+                                          [class_index[val[1][i]] for i in known], temperature, args.random_state)
+        calibration_n, excluded_singletons = len(known), len(val[1]) - len(known)
+        calibration_method = "holdout_validation+shared_multiclass_isotonic"
+    thresholds_val = threshold_table(model, val[0], val[1], temperature, isotonic=isotonic)
+    log.info("temperature T = %.4f (%s)", temperature, calibration_method)
     if args.refit_train_val:
         model = fit_model(params, train[0] + val[0], train[1] + val[1], device, args.random_state, "training + validation")
 
     # Testdaten: einziger Einsatz, ausschließlich für das finale Modell
     test_metrics = compute_metrics(model, test[0], test[1])
     calibration_t = calibration_report(model, test[0], test[1], temperature)
-    calibration = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic[1])
-    calibration_top_n = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic[args.top_k],
-                                           top_k=args.top_k)
-    thresholds_test = threshold_table(model, test[0], test[1], temperature, isotonic=isotonic[1])
+    calibration = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic)
+    calibration_top_n = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic, top_k=args.top_k)
+    thresholds_test = threshold_table(model, test[0], test[1], temperature, isotonic=isotonic)
 
     val_name = "Validation (Model only trained on training)" if args.refit_train_val else "Validation"
     print("\n" + format_metrics({"Training": train_metrics, val_name: val_metrics, "Test": test_metrics}))
@@ -609,6 +624,10 @@ def cmd_train(args) -> None:
         "max_epochs": args.max_epochs,
         "patience": args.patience,
         "temperature": temperature,
+        "calibration_method": calibration_method,
+        "calibration_folds": 5 if args.oof_calibration else 0,
+        "calibration_samples": calibration_n,
+        "calibration_excluded_singletons": excluded_singletons,
         "val_metrics": val_metrics,
         "train_metrics": train_metrics,
         "test_metrics": test_metrics,

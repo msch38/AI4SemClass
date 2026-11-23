@@ -417,6 +417,101 @@ def fit_temperature(model, X, y, classes=None) -> float:
 
     return float(np.exp(res.x))
 
+
+def fit_temperature_oof(fit_fold, texts, labels, seed: int, n_splits: int = 5):
+    """Fit a common temperature using out-of-fold predictions on training + validation (never test)."""
+    labels = np.asarray(labels)
+    classes, counts = np.unique(labels, return_counts=True)
+    if len(classes) < 2 or n_splits < 2:
+        raise ValueError("OOF calibration requires at least two classes and two folds.")
+    rng = np.random.default_rng(seed)
+    folds = [[] for _ in range(n_splits)]
+    excluded = 0
+    for cls, count in zip(classes, counts):
+        indices = np.flatnonzero(labels == cls)
+        if count == 1:
+            excluded += 1  # Singletons remain in every training fold so no class is missing.
+            continue
+        rng.shuffle(indices)
+        start = min(range(n_splits), key=lambda i: len(folds[i]))
+        for i, index in enumerate(indices):
+            folds[(start + i) % n_splits].append(int(index))
+    if any(not fold for fold in folds):
+        raise ValueError(f"Not enough examples of repeated classes for {n_splits}-fold calibration.")
+    if excluded:
+        log.warning("OOF calibration: %d singleton examples excluded from calibration (kept in training).", excluded)
+
+    class_index = {cls: i for i, cls in enumerate(classes)}
+    logits_by_fold, targets_by_fold = [], []
+    for fold_number, heldout in enumerate(folds, 1):
+        heldout = np.asarray(heldout, dtype=int)
+        mask = np.ones(len(labels), dtype=bool)
+        mask[heldout] = False
+        train_idx = np.flatnonzero(mask)
+        fold_model = fit_fold([texts[i] for i in train_idx], labels[train_idx].tolist(), seed + fold_number,
+                              f"OOF fold {fold_number}/{n_splits}")
+        if not np.array_equal(_classes(fold_model), classes):
+            raise ValueError("A calibration fold is missing classes; class probabilities cannot be aligned.")
+        logits = np.asarray(_logits(fold_model, [texts[i] for i in heldout]), dtype=np.float64)
+        if logits.shape != (len(heldout), len(classes)) or not np.isfinite(logits).all():
+            raise ValueError("Invalid out-of-fold class scores.")
+        logits_by_fold.append(logits)
+        targets_by_fold.append(np.array([class_index[label] for label in labels[heldout]], dtype=int))
+        log.info("OOF calibration fold %d/%d: %d training, %d held-out", fold_number, n_splits,
+                 len(train_idx), len(heldout))
+        del fold_model
+
+    logits = np.vstack(logits_by_fold)
+    targets = np.concatenate(targets_by_fold)
+    def nll(log_t: float) -> float:
+        return -log_softmax(logits / np.exp(log_t), axis=1)[np.arange(len(targets)), targets].mean()
+
+    result = minimize_scalar(nll, bounds=(np.log(1e-3), np.log(1e3)), method="bounded")
+    if not result.success or not np.isfinite(result.fun):
+        raise RuntimeError("OOF temperature optimization failed.")
+    temperature = float(np.exp(result.x))
+    log.info("OOF temperature T=%.6f from %d examples (%d singletons excluded)",
+             temperature, len(targets), excluded)
+    return temperature, len(targets), excluded, logits, targets
+
+
+def fit_multiclass_isotonic(logits, targets, temperature: float, seed: int = 1984) -> IsotonicRegression:
+    """Fit one shared monotone map to the class probabilities; normalization happens at inference."""
+    probs = softmax(np.asarray(logits, dtype=np.float64) / temperature, axis=1)
+    targets = np.asarray(targets, dtype=int)
+    n_samples, n_classes = probs.shape
+    if len(targets) != n_samples or np.any((targets < 0) | (targets >= n_classes)):
+        raise ValueError("Invalid labels for multiclass calibration.")
+    isotonic = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip")
+    if probs.size <= 2_000_000:
+        correct = np.zeros(probs.shape, dtype=np.float32)
+        correct[np.arange(n_samples), targets] = 1.0
+        return isotonic.fit(probs.ravel(), correct.ravel())
+
+    # Preserve the weight of all negative classes when sampling large probability matrices.
+    negatives_per_row = max(1, min(n_classes - 1, 2_000_000 // n_samples - 1))
+    rng = np.random.default_rng(seed)
+    negative_idx = rng.integers(0, n_classes - 1, size=(n_samples, negatives_per_row))
+    negative_idx += negative_idx >= targets[:, None]
+    x = np.concatenate([probs[np.arange(n_samples), targets],
+                        probs[np.arange(n_samples)[:, None], negative_idx].ravel()])
+    y = np.concatenate([np.ones(n_samples), np.zeros(n_samples * negatives_per_row)])
+    weights = np.concatenate([np.ones(n_samples), np.full(n_samples * negatives_per_row,
+                                                           (n_classes - 1) / negatives_per_row)])
+    return isotonic.fit(x, y, sample_weight=weights)
+
+
+def multiclass_probabilities(model, X, temperature: float, isotonic=None) -> np.ndarray:
+    """Use one normalized probability distribution for class confidence and every top-k confidence."""
+    probs = softmax(_logits(model, X) / temperature, axis=1)
+    if isotonic is None:
+        return probs
+    if isinstance(isotonic, dict):
+        raise ValueError("Old top-k isotonic calibrators are incompatible with shared multiclass calibration.")
+    adjusted = isotonic.predict(probs.ravel()).reshape(probs.shape) + 1e-12 * probs
+    return adjusted / adjusted.sum(axis=1, keepdims=True)
+
+
 def fit_isotonic(model, X, y, temperature: float, classes=None, top_k: int = 1) -> IsotonicRegression:
     """Kalibriert die Trefferwahrscheinlichkeit fuer das Top-k-Ereignis auf nicht zum Training genutzten Daten."""
     classes = _classes(model, classes)
@@ -439,7 +534,7 @@ def calibration_report(model, X, y, temperature: float, classes=None, isotonic=N
         dict: A dictionary containing the calibration report, including the temperature, number of samples, expected calibration error (ECE), and confidence bins. 
     """
     classes = _classes(model, classes)
-    probs = softmax(_logits(model, X) / temperature, axis=1)
+    probs = multiclass_probabilities(model, X, temperature, isotonic)
     if top_k == 1:
         top = probs.argmax(axis=1)
         conf = probs[np.arange(len(top)), top]
@@ -448,9 +543,6 @@ def calibration_report(model, X, y, temperature: float, classes=None, isotonic=N
         top = np.argsort(-probs, axis=1)[:, :top_k]
         conf = np.take_along_axis(probs, top, axis=1).sum(axis=1)
         correct = (classes[top] == np.asarray(y)[:, None]).any(axis=1)
-    if isotonic is not None:
-        conf = isotonic.predict(conf)
-
     bins = np.minimum((conf * 10).astype(int), 9)
     rows, ece = [], 0.0
     for b in range(10):
@@ -513,11 +605,9 @@ def threshold_table(model, X, y, temperature: float, classes=None, isotonic=None
         dict: A dictionary containing the threshold table with confidence and margin thresholds.
     """
     classes = _classes(model, classes)
-    probs = softmax(_logits(model, X) / temperature, axis=1)
+    probs = multiclass_probabilities(model, X, temperature, isotonic)
     top2 = np.partition(probs, [-2, -1], axis=1)[:, -2:]
     conf, margin = top2[:, 1], top2[:, 1] - top2[:, 0]
-    if isotonic is not None:  # Schwellen auf der kalibrierten Konfidenz; Abstand bleibt
-        conf = isotonic.predict(conf)
     correct = classes[probs.argmax(axis=1)] == np.asarray(y)
 
     def rows(values):
@@ -640,7 +730,8 @@ def load_best_params(json_path: str | Path) -> dict:
         return json.load(f)["best_params"]
 
 
-def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, temperature: float = 1.0, return_cols: bool = False) -> list[list[tuple[str, float]]]:
+def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, temperature: float = 1.0,
+                  return_cols: bool = False, isotonic=None) -> list[list[tuple[str, float]]]:
     """Predicts the top-k classes for a list of input texts using the provided model, applying temperature scaling to the logits.
     
     Args:
@@ -653,13 +744,12 @@ def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, tempera
         list[list[tuple[str, float]]]: A list of lists containing the top-k predicted classes and their probabilities.
     """
     classes = _classes(model, classes)
-    probs = softmax(_logits(model, texts) / temperature, axis=1)
+    probs = multiclass_probabilities(model, texts, temperature, isotonic)
     order = np.argsort(-probs, axis=1)[:, :min(top_k, probs.shape[1])]
     return [[(str(classes[i]), float(p[i])) for i in row] for p, row in zip(probs, order)]
 
 
-def output_predictions(texts: list[str], results, path: str = None, aggregate_top_k: int | None = None,
-                       isotonic=None) -> None:
+def output_predictions(texts: list[str], results, path: str = None, aggregate_top_k: int | None = None) -> None:
     """Prints the predicted top-k classes and their probabilities for a list of input texts.
 
     Args:
@@ -667,21 +757,11 @@ def output_predictions(texts: list[str], results, path: str = None, aggregate_to
         results: The predicted results.
         path: if set, the output will be saved to this path instead of printed
         aggregate_top_k: Aggregate top-k predictions across all in one column.
-        isotonic: Optionale isotone Kalibratoren nach Top-k (z. B. {1: ..., 3: ..., 5: ...}).
     """
 
     top_k = max((len(preds) for preds in results), default=0)
     if aggregate_top_k is not None and top_k < aggregate_top_k:
         raise ValueError(f"Mindestens {aggregate_top_k} Vorhersagen für die Aggregation erforderlich.")
-    calibrators = isotonic if isinstance(isotonic, dict) else ({1: isotonic} if isotonic is not None else {})
-    top1_conf = None
-    if results and 1 in calibrators:
-        top1_conf = calibrators[1].predict(np.array([preds[0][1] for preds in results]))
-    aggregate_conf = None
-    if aggregate_top_k is not None and results and aggregate_top_k in calibrators:
-        aggregate_conf = calibrators[aggregate_top_k].predict(
-            np.array([sum(prob for _, prob in preds[:aggregate_top_k]) for preds in results]))
-
     header = ["text"]
     for rank in range(1, top_k + 1):
         header.extend([f"top{rank}", f"confidence{rank}"])
@@ -689,14 +769,13 @@ def output_predictions(texts: list[str], results, path: str = None, aggregate_to
         header.extend([f"top{aggregate_top_k}_all", f"confidence{aggregate_top_k}_total"])
 
     rows = []
-    for i, (text, preds) in enumerate(zip(texts, results)):
+    for text, preds in zip(texts, results):
         row = [text]
-        for rank, (label, p) in enumerate(preds, 1):
-            confidence = top1_conf[i] if rank == 1 and top1_conf is not None else p
-            row.extend([str(label), f"{confidence:.6f}"])
+        for label, probability in preds:
+            row.extend([str(label), f"{probability:.6f}"])
         if aggregate_top_k is not None:
             labels = ";".join(str(label) for label, _ in preds[:aggregate_top_k])
-            confidence = sum(p for _, p in preds[:aggregate_top_k]) if aggregate_conf is None else aggregate_conf[i]
+            confidence = sum(probability for _, probability in preds[:aggregate_top_k])
             row.extend([labels, f"{confidence:.6f}"])
         rows.append(row)
 

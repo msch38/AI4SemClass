@@ -14,10 +14,15 @@ def cmd_predict(args) -> None:
     bundle = load_model(args.model)
     model, names = bundle["model"], bundle["group_names"]
     classes, temperature = bundle["classes"], bundle["temperature"]
+    isotonic = bundle.get("isotonic")
     log.info("Modell %s geladen (%d Sachgruppen, T = %.4f)", args.model, len(classes), temperature)
+    method = bundle.get("metadata", {}).get("calibration_method", "")
+    if isotonic is not None and (isinstance(isotonic, dict) or "shared_multiclass_isotonic" not in method):
+        log.warning("Alte isotone Kalibrierung erkannt: verwende nur die gespeicherte Temperatur.")
+        isotonic = None
 
     def run(texts):
-        return predict_top_k(model, texts, args.top_k, classes, temperature)
+        return predict_top_k(model, texts, args.top_k, classes, temperature, isotonic=isotonic)
 
     if args.text or args.input:
         texts, y_true, _ = None, None, None
@@ -27,10 +32,8 @@ def cmd_predict(args) -> None:
             texts, y_true, _ = read_data(args.input)
 
         results = run(texts)
-        if args.output:
-            output_predictions(texts, results, args.output)
-        else:
-            output_predictions(texts, results)
+
+        output_predictions(texts, results, args.output, aggregate_top_k=args.top_k)
 
         if args.evaluate:
             evaluate_inference(
@@ -52,7 +55,7 @@ def main():
     src.add_argument("--input", help="File with one term per line")
     p.add_argument("--evaluate", action="store_true", help="Check results against second column in --input")
     p.add_argument("--evaluate-file", type=str, default="", help="Check results against file")
-    p.add_argument("--top-k", type=positive_int, default=5, help="Number of suggestions")
+    p.add_argument("--top-k", type=positive_int, choices=(1, 3, 5, 10), default=3, help="Number of suggestions")
     p.add_argument("--output", help="Save suggestions as CSV (separator ';')")
     p.set_defaults(func=cmd_predict)
 
