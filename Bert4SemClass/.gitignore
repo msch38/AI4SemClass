@@ -8,3 +8,5 @@ data/downloads/
 *.db
 bak/
 .vscode/
+data/input/pfwb1000
+data/input/pfwb/pfwb_unique_pairs_corrected.txt
