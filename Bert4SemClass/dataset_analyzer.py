@@ -1,26 +1,67 @@
 from collections import defaultdict
 
+import pandas as pd
+import matplotlib.pyplot as plt
 
-data_path = "data/input/pfwb/pfwb_unique_pairs.txt"
-stat_file_path = data_path[:-4] + "_stat.txt"
 
-word_counts = defaultdict(set)
-with open(data_path, "rt") as file:
-    for line in file:
-        line = line.strip()
-        sense, group = line.split("\t")
-        group = int(group)
-        count = len(sense.replace(",", "").split())
-        word_counts[group].add(count)
+DO_PLOT = False
+DICTIONARY = "pfwb"
+DATA_DIR = f"data/input/{DICTIONARY}"
 
-# print(word_counts)
 
-all_counts = set()
-with open(stat_file_path, "wt") as outfile:
-    for group, counts in word_counts.items():
-        all_counts = all_counts.union(counts)
-        group_counts = "\t".join([str(c) for c in counts])
-        line = f"{group}\t{group_counts}\n"
-        outfile.write(line)
+splits = {"train", "test", "val"}
+names = [f"{DICTIONARY}_unique_pairs.txt"]
+for s in splits:
+    names.append(f"data_{DICTIONARY}_{s}.txt")
 
-print(all_counts)
+for name in names:
+    print("-" * 20)
+    print(f"{name}")
+    
+    data_path = f"{DATA_DIR}/{name}"
+    df = pd.read_csv(
+        data_path, 
+        delimiter="\t", 
+        names=["sense", "group"], 
+        dtype={
+            "sense": "str",
+            "group": "int16"
+        },
+        header=None)
+
+    result = defaultdict(dict)
+    n_words = df["sense"].astype(str).str.replace(r"[^\w\s]", "", regex=True).str.split().str.len()
+
+    for group, counts in n_words.groupby(df["group"]).value_counts().items():
+        group, wc = group  # (group, word_count) tuples
+        result[group][wc] = counts
+
+    print(f"Groups in dataset: {len(result)}")
+
+    # sort each inner dict by word-count key
+    result = {g: dict(sorted(inner.items())) for g, inner in result.items()}
+
+    all_keys = [k for inner in result.values() for k in inner]
+    min_key, max_key = min(all_keys), max(all_keys)
+
+    print(f"Min / Max word count: {min_key, max_key}")  # overall min / max 
+
+    overall = {}
+    for inner in result.values():
+        for word_count, occurrences in inner.items():
+            overall[word_count] = overall.get(word_count, 0) + occurrences
+
+    overall = dict(sorted(overall.items()))
+    print(f"Over all counts: {overall}")
+
+    if DO_PLOT:
+        fig, ax = plt.subplots(figsize=(10, 4))
+        bars = ax.bar(overall.keys(), overall.values())
+        ax.margins(y=0.15)
+        ax.bar_label(bars, padding=3)
+        ax.set_xlabel("Words per definition")
+        ax.set_ylabel("Frequency")
+        ax.set_title("Sense Definitions")
+        ax.set_xticks(range(min(overall), max(overall) + 1))
+        fig.tight_layout()
+        plt.show()
