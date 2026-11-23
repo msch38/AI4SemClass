@@ -1,15 +1,17 @@
-"""Functions for WBF tab-separated database export.
+"""Reads and cleans WBF tab-separated database export.
 
-Records with multiple subject groups are replicated for each group.
-E.g. the following line will result in two records only differing in group:
+Records with multiple subject groups can be replicated for each group or
+a subject group can be chosen randomly from the assigned groups.
 
-ab	ab	weg, davon	ab	ab	Y27,9	Kitzingen	Repperndorf	KT	UF	9311;9500
+Example: Following line from the database export will result in two records 
+only differing in group or a single record with group 6112 or 7030 chosen randomly:
 
-Result may be easily stored in a single table in a Sqlite database (see main below). 
+Aas	Schindaas  streitsüchtige Person  ...  6112;7030
 
 """
 
 import re
+import random
 
 
 def read_subject_groups(filename):
@@ -48,7 +50,7 @@ def clean_text(text):
     return text
 
 
-def make_records(raw_lines, groups):    
+def make_records(raw_lines, all_groups, break_up_groups=False):    
     header = raw_lines[0].split("\t")
     header = [s.strip() for s in header]  # No whitespace around column names   
     line_number = 1
@@ -65,13 +67,13 @@ def make_records(raw_lines, groups):
             bad_lines[line_number] = line
             continue  # Ignore 
         try:
-            records.extend(extract_records(record, groups))
+            records.extend(extract_records(record, all_groups, break_up_groups))
         except KeyError:
             invalid_group_lines[line_number] = line
     return records, header, bad_lines, invalid_group_lines
     
         
-def extract_records(record, subject_groups):
+def extract_records(record, subject_groups, break_up_groups):
     # May have multiple groups      
     groups = record[-1].split(";")
     records = []
@@ -87,6 +89,10 @@ def extract_records(record, subject_groups):
         else:
             raise KeyError  # some strange entry for group (e.g. string type)
         records.append(r)
+    if len(records) > 1 and not break_up_groups:
+        # Randomly select a group
+        random_record = random.choice(records)
+        records = [random_record]        
     return records
 
 
@@ -104,12 +110,14 @@ if __name__ == "__main__":
     INVALID_GROUPS_FILE_PATH = f"{DATA_DIR}/invalid_groups.txt"
     WRITE_DB = True
     WRITE_LOG = True
+    BREAK_UP_GROUPS = False
+
 
     groups = read_subject_groups(CATEGORIES_PATH)
     print("Reading raw data ...")
     raw_lines = read_raw_lines(DATA_PATH)
     print("Creating records ...")
-    records, header, bad_lines, invalid_group_lines = make_records(raw_lines, groups)
+    records, header, bad_lines, invalid_group_lines = make_records(raw_lines, groups, break_up_groups=BREAK_UP_GROUPS)
     if WRITE_LOG:
         write_log_file(INVALID_RECORDS_FILE_PATH, bad_lines)
         write_log_file(INVALID_GROUPS_FILE_PATH, invalid_group_lines)
