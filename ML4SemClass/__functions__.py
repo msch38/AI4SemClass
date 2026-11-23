@@ -17,6 +17,7 @@ from scipy.special import log_softmax, softmax
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import f1_score, precision_recall_fscore_support, confusion_matrix, ConfusionMatrixDisplay, classification_report
 from sklearn.pipeline import FeatureUnion
+from sklearn.isotonic import IsotonicRegression
 
 log = logging.getLogger(__name__)
 VALID_MODES, CURRENT_MODE = ["lr", "nn", "svm", "rf", "xgb"], None
@@ -416,8 +417,16 @@ def fit_temperature(model, X, y, classes=None) -> float:
 
     return float(np.exp(res.x))
 
+def fit_isotonic(model, X, y, temperature: float, classes=None, top_k: int = 1) -> IsotonicRegression:
+    """Kalibriert die Trefferwahrscheinlichkeit fuer das Top-k-Ereignis auf nicht zum Training genutzten Daten."""
+    classes = _classes(model, classes)
+    probs = softmax(_logits(model, X) / temperature, axis=1)
+    top = np.argsort(-probs, axis=1)[:, :top_k]
+    confidence = np.take_along_axis(probs, top, axis=1).sum(axis=1)
+    correct = (classes[top] == np.asarray(y)[:, None]).any(axis=1).astype(float)
+    return IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(confidence, correct)
 
-def calibration_report(model, X, y, temperature: float, classes=None) -> dict:
+def calibration_report(model, X, y, temperature: float, classes=None, isotonic=None, top_k:int = 1) -> dict:
     """Computes a calibration report for a model, including expected calibration error (ECE) and confidence bins. 
     
     Args:
@@ -431,9 +440,17 @@ def calibration_report(model, X, y, temperature: float, classes=None) -> dict:
     """
     classes = _classes(model, classes)
     probs = softmax(_logits(model, X) / temperature, axis=1)
-    top = probs.argmax(axis=1)
-    conf = probs[np.arange(len(top)), top]
-    correct = classes[top] == np.asarray(y)
+    if top_k == 1:
+        top = probs.argmax(axis=1)
+        conf = probs[np.arange(len(top)), top]
+        correct = classes[top] == np.asarray(y)
+    else:
+        top = np.argsort(-probs, axis=1)[:, :top_k]
+        conf = np.take_along_axis(probs, top, axis=1).sum(axis=1)
+        correct = (classes[top] == np.asarray(y)[:, None]).any(axis=1)
+    if isotonic is not None:
+        conf = isotonic.predict(conf)
+
     bins = np.minimum((conf * 10).astype(int), 9)
     rows, ece = [], 0.0
     for b in range(10):
@@ -447,6 +464,7 @@ def calibration_report(model, X, y, temperature: float, classes=None) -> dict:
 
     return {
         "temperature": float(temperature),
+        "isotonic": isotonic is not None,
         "n": int(len(conf)),
         "ece": float(ece),
         "bins": rows
@@ -465,8 +483,9 @@ def format_calibration(report: dict) -> str:
     def pct(v):
         return "-" if v is None else f"{100 * v:.2f} %"
 
+    method = "T + isoton" if report.get("isotonic") else "only T"
     lines = [
-        f"Calibration (T = {report['temperature']:.4f}, N = {report['n']}, "
+        f"Calibration  {method} (T = {report['temperature']:.4f}, N = {report['n']}, "
         f"ECE = {report['ece']:.4f})",
         f"{'Area':<12}{'Count':>8}{'Avg Confidence':>14}{'Accuracy':>14}"
     ]
@@ -480,7 +499,7 @@ def format_calibration(report: dict) -> str:
     return "\n".join(lines)
 
 
-def threshold_table(model, X, y, temperature: float, classes=None) -> dict:
+def threshold_table(model, X, y, temperature: float, classes=None, isotonic=None) -> dict:
     """Computes a threshold table for a model, including confidence and margin thresholds.
     
     Args:
@@ -497,6 +516,8 @@ def threshold_table(model, X, y, temperature: float, classes=None) -> dict:
     probs = softmax(_logits(model, X) / temperature, axis=1)
     top2 = np.partition(probs, [-2, -1], axis=1)[:, -2:]
     conf, margin = top2[:, 1], top2[:, 1] - top2[:, 0]
+    if isotonic is not None:  # Schwellen auf der kalibrierten Konfidenz; Abstand bleibt
+        conf = isotonic.predict(conf)
     correct = classes[probs.argmax(axis=1)] == np.asarray(y)
 
     def rows(values):
@@ -562,7 +583,7 @@ def _json_default(obj):
     return str(obj)
 
 
-def save_model(path: str | Path, model, classes, group_names: dict, temperature: float, metadata: dict) -> Path:
+def save_model(path: str | Path, model, classes, group_names: dict, temperature: float, metadata: dict, isotonic=None) -> Path:
     """Saves the model, classes, group names, temperature, and metadata to a file using joblib and JSON.
     
     Args:
@@ -582,6 +603,7 @@ def save_model(path: str | Path, model, classes, group_names: dict, temperature:
         "classes": list(classes),
         "group_names": group_names,
         "temperature": float(temperature),
+        "isotonic": isotonic,
         "metadata": metadata
     }, path, compress=3)
 
@@ -602,6 +624,7 @@ def load_model(path: str | Path) -> dict:
     """
     bundle = joblib.load(path)
     bundle.setdefault("temperature", 1.0)  # ältere Modelle ohne Kalibrierung
+    bundle.setdefault("isotonic", None)  # ältere Modelle ohne isotone Kalibrierung
     return bundle
 
 
@@ -614,7 +637,7 @@ def load_best_params(json_path: str | Path) -> dict:
         dict: A dictionary containing the best parameters.
     """
     with open(json_path, encoding="utf-8") as f:
-        return json.load(f)["params"]
+        return json.load(f)["best_params"]
 
 
 def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, temperature: float = 1.0, return_cols: bool = False) -> list[list[tuple[str, float]]]:
@@ -632,30 +655,49 @@ def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, tempera
     classes = _classes(model, classes)
     probs = softmax(_logits(model, texts) / temperature, axis=1)
     order = np.argsort(-probs, axis=1)[:, :min(top_k, probs.shape[1])]
-
     return [[(str(classes[i]), float(p[i])) for i in row] for p, row in zip(probs, order)]
 
 
-def output_predictions(texts: list[str], results, path: str = None) -> None:
+def output_predictions(texts: list[str], results, path: str = None, aggregate_top_k: int | None = None,
+                       isotonic=None) -> None:
     """Prints the predicted top-k classes and their probabilities for a list of input texts.
 
     Args:
         texts (list[str]): The input texts for which to make predictions.
         results: The predicted results.
         path: if set, the output will be saved to this path instead of printed
+        aggregate_top_k: Aggregate top-k predictions across all in one column.
+        isotonic: Optionale isotone Kalibratoren nach Top-k (z. B. {1: ..., 3: ..., 5: ...}).
     """
 
     top_k = max((len(preds) for preds in results), default=0)
+    if aggregate_top_k is not None and top_k < aggregate_top_k:
+        raise ValueError(f"Mindestens {aggregate_top_k} Vorhersagen für die Aggregation erforderlich.")
+    calibrators = isotonic if isinstance(isotonic, dict) else ({1: isotonic} if isotonic is not None else {})
+    top1_conf = None
+    if results and 1 in calibrators:
+        top1_conf = calibrators[1].predict(np.array([preds[0][1] for preds in results]))
+    aggregate_conf = None
+    if aggregate_top_k is not None and results and aggregate_top_k in calibrators:
+        aggregate_conf = calibrators[aggregate_top_k].predict(
+            np.array([sum(prob for _, prob in preds[:aggregate_top_k]) for preds in results]))
 
     header = ["text"]
     for rank in range(1, top_k + 1):
         header.extend([f"top{rank}", f"confidence{rank}"])
+    if aggregate_top_k is not None:
+        header.extend([f"top{aggregate_top_k}_all", f"confidence{aggregate_top_k}_total"])
 
     rows = []
-    for text, preds in zip(texts, results):
+    for i, (text, preds) in enumerate(zip(texts, results)):
         row = [text]
-        for label, p in preds:
-            row.extend([str(label), f"{p:>9.6f}".strip()])
+        for rank, (label, p) in enumerate(preds, 1):
+            confidence = top1_conf[i] if rank == 1 and top1_conf is not None else p
+            row.extend([str(label), f"{confidence:.6f}"])
+        if aggregate_top_k is not None:
+            labels = ";".join(str(label) for label, _ in preds[:aggregate_top_k])
+            confidence = sum(p for _, p in preds[:aggregate_top_k]) if aggregate_conf is None else aggregate_conf[i]
+            row.extend([labels, f"{confidence:.6f}"])
         rows.append(row)
 
     if path is not None:

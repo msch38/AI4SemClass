@@ -19,17 +19,6 @@ def get_train_parser(description: str, mode: str) -> argparse.ArgumentParser:
     p.add_argument("--cache-dir", default="cache/%s" % mode, help="Directory for caching preprocessed data")
     p.add_argument("--no-cache", action="store_true", help="Don't use cached values; recalculated everything")
     p.add_argument("--random-state", type=int, default=1984, help="Random seed for reproducibility")
+    p.add_argument("--top-k", type=int, choices=(1, 3, 5, 10), default=3, help="Top-K for calibration")
 
     return p
-
-# def get_predict_parser(p, mode: str) -> argparse.ArgumentParser:
-#     p.add_argument("--model", type=str, default="", help="Trained model")
-#     src = p.add_mutually_exclusive_group()
-#     src.add_argument("--text", nargs="+", help="One or more terms")
-#     src.add_argument("--input", help="File with one term per line")
-#     p.add_argument("--evaluate", action="store_true", help="Check results against second column in --input")
-#     p.add_argument("--evaluate-file", type=str, default="", help="Check results against file")
-#     p.add_argument("--top-k", type=positive_int, default=5, help="Number of suggestions")
-#     p.add_argument("--output", help="Save suggestions as CSV (separator ';')")
-#
-#     return p

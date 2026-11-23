@@ -25,7 +25,7 @@ from __functions__ import (
     build_features, calibration_report, compute_metrics, fit_temperature,
     format_calibration, format_metrics, format_thresholds, load_best_params,
     read_data, resolve_n_jobs, save_model, setup_logging, threshold_table, warn_unseen_labels,
-    positive_int, positive_float, set_mode,
+    positive_int, positive_float, set_mode, fit_isotonic
 )
 from __argparse__ import *
 
@@ -563,20 +563,26 @@ def cmd_train(args) -> None:
     model = fit_model(params, train[0], train[1], device, args.random_state, "Training")
     train_metrics = compute_metrics(model, train[0], train[1])
     temperature = fit_temperature(model, val[0], val[1])
+    isotonic = {k: fit_isotonic(model, val[0], val[1], temperature, top_k=k) for k in {1, 3, 5, 10}}
     val_metrics = compute_metrics(model, val[0], val[1])
-    thresholds_val = threshold_table(model, val[0], val[1], temperature)
+    thresholds_val = threshold_table(model, val[0], val[1], temperature, isotonic=isotonic[1])
     log.info("temperature T = %.4f (on validation, model only trained on training)", temperature)
     if args.refit_train_val:
         model = fit_model(params, train[0] + val[0], train[1] + val[1], device, args.random_state, "training + validation")
 
     # Testdaten: einziger Einsatz, ausschließlich für das finale Modell
     test_metrics = compute_metrics(model, test[0], test[1])
-    calibration = calibration_report(model, test[0], test[1], temperature)
-    thresholds_test = threshold_table(model, test[0], test[1], temperature)
+    calibration_t = calibration_report(model, test[0], test[1], temperature)
+    calibration = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic[1])
+    calibration_top_n = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic[args.top_k],
+                                           top_k=args.top_k)
+    thresholds_test = threshold_table(model, test[0], test[1], temperature, isotonic=isotonic[1])
 
     val_name = "Validation (Model only trained on training)" if args.refit_train_val else "Validation"
     print("\n" + format_metrics({"Training": train_metrics, val_name: val_metrics, "Test": test_metrics}))
-    print("\n" + format_calibration(calibration) + "\n")
+    print("\n" + format_calibration(calibration_t) + "\n")
+    print(format_calibration(calibration) + "\n")
+    print(f"Top-{args.top_k} Calibration:\n" + format_calibration(calibration_top_n) + "\n")
     print(format_thresholds(thresholds_val, "Threshold values validation (for selection)") + "\n")
     print(format_thresholds(thresholds_test, "Threshold values test (for confirmation)") + "\n")
 
@@ -607,13 +613,16 @@ def cmd_train(args) -> None:
         "train_metrics": train_metrics,
         "test_metrics": test_metrics,
         "calibration_test": calibration,
+        "calibration_test_temperature_only": calibration_t,
+        "top-k": args.top_k,
+        f"calibration_top{args.top_k}_test": calibration_top_n,
         "thresholds_val": thresholds_val,
         "thresholds_test": thresholds_test,
         "search_results": search_results,
     }
     # save model on CPU to avoid GPU dependency when loading/for inference
     model.net.cpu()
-    save_model(args.model, model, model.classes_, group_names, temperature, metadata)
+    save_model(args.model, model, model.classes_, group_names, temperature, metadata, isotonic=isotonic)
 
 
 def dropout_rate(value: str) -> float:
