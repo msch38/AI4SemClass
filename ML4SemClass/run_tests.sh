@@ -9,7 +9,7 @@ echo -e "\n\n=========================================\n\n"
 
 ## Logistic Regression
 echo -e "starting test run: for Logistic Regression\n\n"
-python lr.py --scheme ovr multinomial --C 10 --class-weight none --char-ngram-max 4 \
+python lr.py --scheme ovr --C 10 --class-weight none --char-ngram-max 4 \
   --cache-dir cache/logreg_test \
   --model models/logreg_test.joblib 2>&1 | tee logs/lr_test.log
 echo -e "\n\n=========================================\n\n"
