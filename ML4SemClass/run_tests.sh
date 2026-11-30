@@ -10,24 +10,28 @@ echo -e "\n\n=========================================\n\n"
 ## Logistic Regression
 echo -e "starting test run: for Logistic Regression\n\n"
 python lr.py --scheme ovr multinomial --C 10 --class-weight none --char-ngram-max 4 \
-  --cache-dir cache/logreg_test --model models/logreg_test.joblib 2>&1 | tee logs/lr_test.log
+  --cache-dir cache/logreg_test \
+  --model models/logreg_test.joblib 2>&1 | tee logs/lr_test.log
 echo -e "\n\n=========================================\n\n"
 
 ## Neural Network
 echo -e "starting test run: for Neural Network\n\n"
-python nn.py --hidden 256 --dropout 0.2 --char-ngram-max 4 --max-epochs 3
-  --cache-dir cache/nn_test --model models/nn_test.joblib 2>&1 | tee logs/nn_test.log
+python nn.py --hidden 256 --dropout 0.2 --char-ngram-max 4 --max-epochs 3 \
+  --cache-dir cache/nn_test \
+  --model models/nn_test.joblib 2>&1 | tee logs/nn_test.log
 echo -e "\n\n=========================================\n\n"
 
 ## Support Vector Machine
 echo -e "starting test run: for Support Vector Machine\n\n"
-python svm.py --C 1 --class-weight none balanced --char-ngram-max 4
-  --cache-dir cache/svm_test --model models/svm_test.joblib 2>&1 | tee logs/svm_test.log
+python svm.py --C 1 --class-weight none balanced --char-ngram-max 4 \
+  --r cache/svm_test \
+  --model models/svm_test.joblib 2>&1 | tee logs/svm_test.log
 echo -e "\n\n=========================================\n\n"
 
 ## XGBoost
 echo -e "starting test run: for XGBoost\n\n"
 python xgb.py --max-depth 4 --learning-rate 0.3 --colsample 1.0 --min-child-weight 1 \
-  --char-ngram-max 4 --max-rounds 10
-  --cache-dir cache/xgb_test --model models/xgb_test.joblib 2>&1 | tee logs/xgb_test.log
+  --char-ngram-max 4 --max-rounds 10 \
+  --cache-dir cache/xgb_test \
+  --model models/xgb_test.joblib 2>&1 | tee logs/xgb_test.log
 echo -e "\n\n=========================================\n\n"
