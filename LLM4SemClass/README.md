@@ -1,3 +1,6 @@
+# Note: 
+This part of the repository is an updated version of the original, which can be found at [https://gitlab.lrz.de/badw-data/AI4SemClass/-/tree/v1](https://gitlab.lrz.de/badw-data/AI4SemClass/-/tree/v1). It contains both the original experiments in full and the web application. For classification in Stage 3, we used _experiments/modi/batch/openai_. 
+
 # LLM4SemClass: Semantische Klassifikation lexikographischer Inhalte mithilfe künstlicher Intelligenz?
 
 **Ergebnisse einer Studie zur Erweiterung des Bayerischen Wörterbuchs um Ontologie mithilfe von LLMs.**
