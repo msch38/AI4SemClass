@@ -73,7 +73,7 @@ class MLP(torch.nn.Module):
         # EmbeddingBag with TF-IDF values as weights = sparse vector × weight matrix,
         # parallel on CPU cores or GPU (instead of single-core scipy multiplication).
         self.hidden = torch.nn.EmbeddingBag(n_features, sizes[0], mode="sum")
-        torch.nn.init.xavier_uniform_(self.hidden.weight)  # kleine Startwerte wie sklearn (Glorot)
+        torch.nn.init.xavier_uniform_(self.hidden.weight)  # small initial values like sklearn (Glorot)
         self.bias = torch.nn.Parameter(torch.zeros(sizes[0]))
         # other hidden layers; if only one layer, empty -> behaves as before
         self.extra = torch.nn.ModuleList(torch.nn.Linear(a, b) for a, b in zip(sizes, sizes[1:]))
@@ -89,9 +89,12 @@ class MLP(torch.nn.Module):
             indices: The indices of the non-zero elements in the sparse input matrix.
             offsets: The offsets for the EmbeddingBag layer.
             weights: The weights (TF-IDF values) for the non-zero elements in the sparse input matrix.
+
+        Returns:
+            torch.Tensor: The output logits, one row per sample and one column per class.
         """
         h = torch.relu(self.hidden(indices, offsets, per_sample_weights=weights) + self.bias)
-        for layer in getattr(self, "extra", ()):  # ältere gespeicherte Modelle haben keine
+        for layer in getattr(self, "extra", ()):  # older saved models do not have any
             h = torch.relu(layer(self.dropout(h)))
         return self.out(self.dropout(h))
 
@@ -108,9 +111,11 @@ def to_tensors(X, device):
     Returns:
         tuple: The indices, offsets, and weights tensors.
     """
-    return (torch.from_numpy(X.indices.astype(np.int64)).to(device),
-            torch.from_numpy(X.indptr[:-1].astype(np.int64)).to(device),
-            torch.from_numpy(X.data.astype(np.float32)).to(device))
+    return (
+        torch.from_numpy(X.indices.astype(np.int64)).to(device),
+        torch.from_numpy(X.indptr[:-1].astype(np.int64)).to(device),
+        torch.from_numpy(X.data.astype(np.float32)).to(device)
+    )
 
 
 def encode(classes: np.ndarray, labels) -> np.ndarray:
@@ -174,6 +179,15 @@ def make_loss(params: dict, classes: np.ndarray, labels, device: str):
     smoothing = params["label_smoothing"]
 
     def loss_fn(logits, target):
+        """Computes the cross-entropy loss with the configured class weights and label smoothing.
+
+        Args:
+            logits: The predicted logits.
+            target: The target class indices.
+
+        Returns:
+            torch.Tensor: The scalar cross-entropy loss.
+        """
         return torch.nn.functional.cross_entropy(logits, target, weight=weight,
                                                  label_smoothing=smoothing)
 
@@ -191,7 +205,7 @@ def make_scheduler(opt, params: dict, n_samples: int):
         n_samples (int): The number of samples in the dataset.
 
     Returns:
-        torch.optim.lr_scheduler.LambdaLR: The created learning rate scheduler.
+        torch.optim.lr_scheduler.LambdaLR | None: The created learning rate scheduler, or None if no warmup is configured.
     """
     steps_per_epoch = math.ceil(n_samples / params["batch_size"])
     warmup = round(params["warmup_epochs"] * steps_per_epoch)
@@ -292,9 +306,27 @@ class TextMLP:
     """
 
     def __init__(self, features, net, classes):
+        """Initializes the wrapper with feature extractor, network and classes.
+
+        Args:
+            features: The fitted feature extractor.
+            net: The trained MLP model.
+            classes: The class labels in the order of the network outputs.
+        """
         self.features, self.net, self.classes_ = features, net, np.asarray(classes)
 
     def predict_proba(self, texts) -> np.ndarray:
+        """Predicts the class probabilities for the input texts.
+
+        The texts are transformed with the feature extractor, passed through the network and the
+        resulting logits are converted to probabilities with softmax.
+
+        Args:
+            texts: The input texts.
+
+        Returns:
+            np.ndarray: The class probabilities, one row per text.
+        """
         logits = predict_logits(self.net, self.features.transform(texts).tocsr())
         return softmax(logits.astype(np.float64), axis=1)
 
@@ -311,9 +343,23 @@ class Precomputed:
     """
 
     def __init__(self, net, classes):
+        """Initializes the wrapper with network and classes.
+
+        Args:
+            net: The MLP model.
+            classes: The class labels in the order of the network outputs.
+        """
         self.net, self.classes_ = net, np.asarray(classes)
 
     def predict_proba(self, X) -> np.ndarray:
+        """Predicts the class probabilities for precomputed feature vectors.
+
+        Args:
+            X: The precomputed sparse feature matrix.
+
+        Returns:
+            np.ndarray: The class probabilities (softmax of the logits), one row per sample.
+        """
         return softmax(predict_logits(self.net, X).astype(np.float64), axis=1)
 
 
@@ -392,7 +438,6 @@ def fit_model(params: dict, texts, labels, device: str, seed: int, what: str) ->
         TextMLP: An object that wraps the trained MLP model and feature extractor, providing a convenient interface for making predictions on new input texts.
     """
 
-    """Feste Epochenzahl (aus der Suche)."""
     start = time.perf_counter()
     features = build_features(params["char_ngram_max"])
     X = features.fit_transform(texts).astype(np.float32).tocsr()
@@ -461,14 +506,39 @@ def log_result(i: int, total: int, result: dict, metric: str) -> None:
 
 
 def cache_params(params: dict) -> dict:
-    """Werte, die dem alten Verhalten entsprechen, aus dem Schlüssel lassen (siehe LEGACY_PARAMS)."""
+    """Leave values that correspond to the old behaviour out of the key (see LEGACY_PARAMS).
+
+    This keeps cache keys of older results valid when new parameters are set to their legacy defaults.
+
+    Args:
+        params (dict): The parameters of a configuration.
+
+    Returns:
+        dict: The parameters without entries whose value equals the legacy default.
+    """
     return {k: v for k, v in params.items() if k not in LEGACY_PARAMS or v != LEGACY_PARAMS[k]}
 
 
 def grid_search(args, train, val, device: str) -> tuple[dict, list[dict]]:
-    # char_ngram_max als äußere Schleife: TF-IDF wird pro Wert genau einmal berechnet
+    """Performs a grid search over all hyperparameter combinations.
+
+    This function evaluates every configuration from the Cartesian product of the parameter lists given on the
+    command line. Results are cached on disk in a directory named after the data fingerprint, so that already
+    evaluated configurations are loaded instead of retrained. TF-IDF features are computed once per
+    char_ngram_max value. The results are sorted by the selection metric (Top-1 as tie-breaker).
+
+    Args:
+        args: The command-line arguments containing the parameter grid and training options.
+        train: The training data (texts and labels).
+        val: The validation data (texts and labels).
+        device (str): The device to train on.
+
+    Returns:
+        tuple[dict, list[dict]]: The parameters of the best configuration and the sorted list of all results.
+    """
+    # char_ngram_max as the outer loop: TF-IDF is computed exactly once per value
     grid = {
-        "char_ngram_max": args.char_ngram_max,  # äußere Schleife: TF-IDF pro Wert nur einmal
+        "char_ngram_max": args.char_ngram_max,  # outer loop: TF-IDF only once per value
         "hidden": args.hidden,
         "dropout": args.dropout,
         "learning_rate": args.learning_rate,
@@ -527,8 +597,22 @@ def grid_search(args, train, val, device: str) -> tuple[dict, list[dict]]:
     return best["params"], results
 
 
-# ---------------------------------------------------------------- Unterbefehle
+# ---------------------------------------------------------------- Subcommands
 def cmd_train(args) -> None:
+    """Trains, calibrates, evaluates and saves the neural network model.
+
+    This function determines the hyperparameters (from a parameter file or by grid search), trains the model on the
+    training data, fits temperature scaling and a shared multiclass isotonic calibration (on the validation data or
+    out-of-fold over training + validation), optionally refits on training + validation, evaluates on the test data,
+    prints metrics, calibration and threshold tables, and saves the model together with its metadata.
+
+    Args:
+        args: The parsed command-line arguments.
+
+    Raises:
+        SystemExit: If --oof-calibration is used without --refit-train-val, or if the parameter file
+            lacks required parameters.
+    """
     if args.oof_calibration and not args.refit_train_val:
         raise SystemExit("--oof-calibration erfordert --refit-train-val.")
 
@@ -578,7 +662,7 @@ def cmd_train(args) -> None:
         class_index = {label: i for i, label in enumerate(model.classes_)}
         known = [i for i, label in enumerate(val[1]) if label in class_index]
         isotonic = fit_multiclass_isotonic(_logits(model, [val[0][i] for i in known]),
-                                          [class_index[val[1][i]] for i in known], temperature, args.random_state)
+                                           [class_index[val[1][i]] for i in known], temperature, args.random_state)
         calibration_n, excluded_singletons = len(known), len(val[1]) - len(known)
         calibration_method = "holdout_validation+shared_multiclass_isotonic"
     thresholds_val = threshold_table(model, val[0], val[1], temperature, isotonic=isotonic)
@@ -586,7 +670,7 @@ def cmd_train(args) -> None:
     if args.refit_train_val:
         model = fit_model(params, train[0] + val[0], train[1] + val[1], device, args.random_state, "training + validation")
 
-    # Testdaten: einziger Einsatz, ausschließlich für das finale Modell
+    # Test data: single use, exclusively for the final model
     test_metrics = compute_metrics(model, test[0], test[1])
     calibration_t = calibration_report(model, test[0], test[1], temperature)
     calibration = calibration_report(model, test[0], test[1], temperature, isotonic=isotonic)
@@ -662,6 +746,27 @@ def dropout_rate(value: str) -> float:
     return x
 
 
+def label_smoothing_rate(value: str) -> float:
+    """Converts a string to a float representing the label smoothing factor.
+
+    Same range check as dropout_rate, but as a separate function, so that argparse names the
+    correct type in its error message for non-numeric input.
+
+    Args:
+        value (str): The label smoothing factor as a string.
+
+    Returns:
+        float: The label smoothing factor as a float.
+
+    Raises:
+        argparse.ArgumentTypeError: If the value is not in the range [0, 1).
+    """
+    x = float(value)
+    if not 0 <= x < 1:
+        raise argparse.ArgumentTypeError("muss in [0, 1) liegen")
+    return x
+
+
 def hidden_layers(value: str) -> int | list[int]:
     """Converts a string to an integer or a list of integers representing the sizes of hidden layers.
     
@@ -679,6 +784,17 @@ def hidden_layers(value: str) -> int | list[int]:
 
 
 def non_negative_float(value: str) -> float:
+    """Converts a string to a non-negative float.
+
+    Args:
+        value (str): The value as a string.
+
+    Returns:
+        float: The value as a float.
+
+    Raises:
+        argparse.ArgumentTypeError: If the value is negative.
+    """
     x = float(value)
     if x < 0:
         raise argparse.ArgumentTypeError("muss >= 0 sein")
@@ -700,7 +816,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--learning-rate", type=positive_float, nargs="+", default=[1e-3], help="Grid: Lernrate (Adam)")
     p.add_argument("--batch-size", type=positive_int, nargs="+", default=[512], help="Grid: Beispiele pro Mini-Batch")
     p.add_argument("--weight-decay", type=non_negative_float, nargs="+", default=[0.0], help="Grid: Weight Decay (AdamW); 0 = aus (Adam)")
-    p.add_argument("--label-smoothing", type=dropout_rate, nargs="+", default=[0.0], help="Grid: Label Smoothing in [0, 1); 0 = aus")
+    p.add_argument("--label-smoothing", type=label_smoothing_rate, nargs="+", default=[0.0], help="Grid: Label Smoothing in [0, 1); 0 = aus")
     p.add_argument("--warmup-epochs", type=non_negative_float, nargs="+", default=[0.0], help="Grid: Epochen mit linear ansteigender Lernrate; 0 = aus")
     p.add_argument("--max-epochs", type=positive_int, default=30, help="Höchstzahl Epochen je Konfiguration")
     p.add_argument("--patience", type=positive_int, default=3, help="Epochen ohne Verbesserung bis zum Abbruch")
@@ -710,6 +826,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    """Entry point: sets up logging, parses the command-line arguments and runs the selected subcommand."""
     setup_logging()
     args = build_parser().parse_args()
     args.func(args)

@@ -1,4 +1,10 @@
-"""Lernkurven zur Overfitting-Kontrolle aus einer <modell>.metrics.json (NN)."""
+"""Learning curves for overfitting control from a <model>.metrics.json (NN).
+
+This script provides a command-line tool that reads the metrics file written during training and plots
+training vs. validation curves as a PNG. For XGBoost models it plots the mlogloss over the boosting rounds;
+for neural network models it plots Top-1, Top-3, Top-5, F1-Macro and (if available) the loss over the epochs,
+marking the selected round or epoch.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -11,6 +17,7 @@ import matplotlib.pyplot as plt
 
 def main() -> None:
     """Main function to parse command-line arguments and generate learning curves from a metrics JSON file.
+
     This function sets up an argument parser to accept a metrics JSON file and an optional output file for the generated plot.
     It reads the metrics from the specified JSON file, extracts the training and validation loss or accuracy over epochs, and generates a plot showing the learning curves. The plot is saved to the specified output file or a default location based on the input file name.
 
@@ -26,7 +33,7 @@ def main() -> None:
     out = Path(args.output or args.metrics_json.replace(".metrics.json", ".overfitting.png"))
 
     results = meta.get("search_results") or []
-    if results and "rounds_history" in results[0]:  # XGBoost: Loss über die Boosting-Runden
+    if results and "rounds_history" in results[0]:  # XGBoost: loss over the boosting rounds
         best, curves = results[0], results[0]["rounds_history"]
         rounds = range(1, len(curves["val"]) + 1)
         fig, ax = plt.subplots(figsize=(9, 5))

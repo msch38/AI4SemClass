@@ -1,4 +1,9 @@
-"""Gemeinsame Hilfsfunktionen für alle Verfahren (RF, XGBoost, SVM, LogReg, NN)."""
+"""Shared helper functions for all methods (RF, XGBoost, SVM, LogReg, NN).
+This module provides the common building blocks used by the training and inference scripts: argparse value checks,
+logging setup, reading of training and inference data, TF-IDF feature construction, evaluation metrics (top-k accuracy,
+macro F1), temperature and isotonic calibration (on validation data or out-of-fold), calibration and threshold reports,
+saving and loading of models, top-k prediction and output, and model-independent evaluation with confusion matrices.
+"""
 from __future__ import annotations
 
 import csv
@@ -23,7 +28,7 @@ log = logging.getLogger(__name__)
 VALID_MODES, CURRENT_MODE = ["lr", "nn", "svm", "rf", "xgb"], None
 TOP_K = (1, 3, 5, 10)
 SEPARATORS = " \t;"
-# Bedeutung, mindestens ein Trennzeichen, Sachgruppennummer als letzte Zahl der Zeile
+# Meaning, at least one separator, subject group number as the last number of the line
 LINE_RE = re.compile(r"^(?P<text>.*?)[\s;,|]+(?P<label>\d+)[\s;,|]*$")
 THRESHOLDS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
 FEATURE_DEFAULTS = {
@@ -39,6 +44,9 @@ def set_mode(mode: str) -> None:
     
     Args:
         mode (str): The mode to set, which must be one of the valid modes.
+
+    Raises:
+        ValueError: If the mode is not one of VALID_MODES.
     """
     global CURRENT_MODE
     if mode in VALID_MODES:
@@ -130,7 +138,10 @@ def resolve_n_jobs(n_jobs: int) -> int:
         n_jobs (int): The number of jobs to use. If n_jobs is 0, a ValueError is raised. If n_jobs is negative, it will be interpreted as the number of CPUs to leave free.
 
     Returns:
-        int: The resolved number of jobs to use for parallel processing.    
+        int: The resolved number of jobs to use for parallel processing.
+
+    Raises:
+        ValueError: If n_jobs is 0.
     """
 
     if n_jobs == 0:
@@ -151,7 +162,7 @@ def read_data(path: str | Path) -> tuple[list[str], list[str], dict[str, str]]:
         ValueError: If no valid entries are found in the data file.   
     """
     texts, labels, names = [], [], {}
-    # utf-8-sig: UTF-8, ein eventuelles BOM am Dateianfang wird entfernt
+    # utf-8-sig: UTF-8, a possible BOM at the start of the file is removed
     with open(path, encoding="utf-8-sig") as f:
         for no, raw in enumerate(f, 1):
             line = raw.strip()
@@ -228,7 +239,7 @@ def parent_label(label: str) -> str | None:
 #
 # def hierarchy_path(label: str) -> str:
 #
-#     """Pfad aus Sachgruppennummern, z. B. '4000 > 4200 > 4240'."""
+#     """Path of subject group numbers, e.g. '4000 > 4200 > 4240'."""
 #     chain = []
 #     node = label
 #     while node:
@@ -411,6 +422,14 @@ def fit_temperature(model, X, y, classes=None) -> float:
     rows = np.arange(len(target))
 
     def nll(log_t: float) -> float:
+        """Computes the mean negative log-likelihood of the true classes for a given log temperature.
+
+        Args:
+            log_t (float): The natural logarithm of the temperature.
+
+        Returns:
+            float: The mean negative log-likelihood.
+        """
         return -log_softmax(logits / np.exp(log_t), axis=1)[rows, target].mean()
 
     res = minimize_scalar(nll, bounds=(np.log(1e-3), np.log(1e3)), method="bounded")
@@ -419,7 +438,31 @@ def fit_temperature(model, X, y, classes=None) -> float:
 
 
 def fit_temperature_oof(fit_fold, texts, labels, seed: int, n_splits: int = 5):
-    """Fit a common temperature using out-of-fold predictions on training + validation (never test)."""
+    """Fit a common temperature using out-of-fold predictions on training + validation (never test).
+
+    The examples are split into n_splits stratified folds (per class, shuffled with the given seed). Classes with
+    only one example (singletons) are not assigned to any fold, so they remain in every training fold and are excluded
+    from calibration. For each fold a model is trained via fit_fold on the remaining examples and its logits on the
+    held-out fold are collected. The temperature is then found by minimizing the negative log-likelihood over all
+    out-of-fold logits.
+
+    Args:
+        fit_fold: A callable fit_fold(texts, labels, seed, what) that trains and returns a model for one fold.
+        texts: The input texts (indexable by position).
+        labels: The labels of the input texts.
+        seed (int): The random seed for fold assignment; seed + fold number is passed to fit_fold.
+        n_splits (int): The number of folds. Default is 5.
+
+    Returns:
+        tuple: A tuple (temperature, n_calibration, n_excluded, logits, targets) with the fitted temperature (float),
+            the number of out-of-fold examples used, the number of excluded singleton examples, the stacked
+            out-of-fold logits (np.ndarray) and the corresponding target class indices (np.ndarray).
+
+    Raises:
+        ValueError: If there are fewer than two classes or folds, if a fold is empty, if a fold model is missing
+            classes, or if the out-of-fold scores are invalid.
+        RuntimeError: If the temperature optimization fails.
+    """
     labels = np.asarray(labels)
     classes, counts = np.unique(labels, return_counts=True)
     if len(classes) < 2 or n_splits < 2:
@@ -464,6 +507,14 @@ def fit_temperature_oof(fit_fold, texts, labels, seed: int, n_splits: int = 5):
     logits = np.vstack(logits_by_fold)
     targets = np.concatenate(targets_by_fold)
     def nll(log_t: float) -> float:
+        """Computes the mean negative log-likelihood of the out-of-fold targets for a given log temperature.
+
+        Args:
+            log_t (float): The natural logarithm of the temperature.
+
+        Returns:
+            float: The mean negative log-likelihood.
+        """
         return -log_softmax(logits / np.exp(log_t), axis=1)[np.arange(len(targets)), targets].mean()
 
     result = minimize_scalar(nll, bounds=(np.log(1e-3), np.log(1e3)), method="bounded")
@@ -476,7 +527,25 @@ def fit_temperature_oof(fit_fold, texts, labels, seed: int, n_splits: int = 5):
 
 
 def fit_multiclass_isotonic(logits, targets, temperature: float, seed: int = 1984) -> IsotonicRegression:
-    """Fit one shared monotone map to the class probabilities; normalization happens at inference."""
+    """Fit one shared monotone map to the class probabilities; normalization happens at inference.
+
+    The logits are temperature-scaled and converted to probabilities. Every (example, class) probability is used as
+    an input with target 1 for the true class and 0 otherwise. If the probability matrix has more than 2,000,000
+    entries, the true-class probability plus a random sample of negative classes per row is used instead, with
+    sample weights that preserve the total weight of all negative classes.
+
+    Args:
+        logits: The logits of the calibration examples (n_samples x n_classes).
+        targets: The true class indices of the calibration examples.
+        temperature (float): The temperature scaling parameter to apply to the logits.
+        seed (int): The random seed for sampling negative classes. Default is 1984.
+
+    Returns:
+        IsotonicRegression: The fitted isotonic regression.
+
+    Raises:
+        ValueError: If the number of targets does not match the number of examples or a target index is out of range.
+    """
     probs = softmax(np.asarray(logits, dtype=np.float64) / temperature, axis=1)
     targets = np.asarray(targets, dtype=int)
     n_samples, n_classes = probs.shape
@@ -502,7 +571,23 @@ def fit_multiclass_isotonic(logits, targets, temperature: float, seed: int = 198
 
 
 def multiclass_probabilities(model, X, temperature: float, isotonic=None) -> np.ndarray:
-    """Use one normalized probability distribution for class confidence and every top-k confidence."""
+    """Use one normalized probability distribution for class confidence and every top-k confidence.
+
+    The logits are temperature-scaled and converted to probabilities via softmax. If an isotonic calibrator is
+    given, it is applied to every class probability and each row is renormalized to sum to 1.
+
+    Args:
+        model: The model from which to retrieve the logits.
+        X: The input data.
+        temperature (float): The temperature scaling parameter to apply to the logits.
+        isotonic (optional): A shared multiclass IsotonicRegression calibrator, or None.
+
+    Returns:
+        np.ndarray: The (calibrated) class probabilities, one row per input.
+
+    Raises:
+        ValueError: If isotonic is a dict (old per-top-k calibrators), which is incompatible.
+    """
     probs = softmax(_logits(model, X) / temperature, axis=1)
     if isotonic is None:
         return probs
@@ -513,7 +598,22 @@ def multiclass_probabilities(model, X, temperature: float, isotonic=None) -> np.
 
 
 def fit_isotonic(model, X, y, temperature: float, classes=None, top_k: int = 1) -> IsotonicRegression:
-    """Kalibriert die Trefferwahrscheinlichkeit fuer das Top-k-Ereignis auf nicht zum Training genutzten Daten."""
+    """Calibrates the hit probability for the top-k event on data not used for training.
+
+    The summed temperature-scaled probability of the top-k classes is used as confidence, and the target is whether
+    the true label is among the top-k classes.
+
+    Args:
+        model: The model for which to fit the calibrator.
+        X: The input data.
+        y: The true labels for the input data.
+        temperature (float): The temperature scaling parameter to apply to the logits.
+        classes (optional): An optional array of classes. If provided, this will be used instead of the model's classes_ attribute.
+        top_k (int): The number of top classes that form the top-k event. Default is 1.
+
+    Returns:
+        IsotonicRegression: The fitted isotonic regression mapping top-k confidence to hit probability.
+    """
     classes = _classes(model, classes)
     probs = softmax(_logits(model, X) / temperature, axis=1)
     top = np.argsort(-probs, axis=1)[:, :top_k]
@@ -530,8 +630,10 @@ def calibration_report(model, X, y, temperature: float, classes=None, isotonic=N
         y: The true labels for the input data.
         temperature (float): The temperature scaling parameter to apply to the logits.
         classes (optional): An optional array of classes. If provided, this will be used instead of the model's classes_ attribute.
+        isotonic (optional): An optional shared multiclass isotonic calibrator applied after temperature scaling.
+        top_k (int): The number of top classes whose summed probability is used as confidence. Default is 1.
     Returns:
-        dict: A dictionary containing the calibration report, including the temperature, number of samples, expected calibration error (ECE), and confidence bins. 
+        dict: A dictionary containing the calibration report, including the temperature, whether isotonic calibration was used, number of samples, expected calibration error (ECE), and confidence bins.
     """
     classes = _classes(model, classes)
     probs = multiclass_probabilities(model, X, temperature, isotonic)
@@ -573,19 +675,27 @@ def format_calibration(report: dict) -> str:
     """
 
     def pct(v):
+        """Formats a fraction as a percentage with two decimals.
+
+        Args:
+            v (float | None): The fraction to format.
+
+        Returns:
+            str: The formatted percentage, or "-" if v is None.
+        """
         return "-" if v is None else f"{100 * v:.2f} %"
 
     method = "T + isoton" if report.get("isotonic") else "only T"
     lines = [
         f"Calibration  {method} (T = {report['temperature']:.4f}, N = {report['n']}, "
         f"ECE = {report['ece']:.4f})",
-        f"{'Area':<12}{'Count':>8}{'Avg Confidence':>14}{'Accuracy':>14}"
+        f"{'Area':<12}{'Count':>8}{'Avg Confidence':>18}{'Accuracy':>14}"
     ]
 
     lines.append("-" * len(lines[1]))
     for r in report["bins"]:
         lines.append(
-            f"{r['area']:<12}{r['count']:>8}{pct(r['confidence']):>14}"
+            f"{r['area']:<12}{r['count']:>8}{pct(r['confidence']):>18}"
             f"{pct(r['accuracy']):>14}"
         )
     return "\n".join(lines)
@@ -600,6 +710,7 @@ def threshold_table(model, X, y, temperature: float, classes=None, isotonic=None
         y: The true labels.
         temperature: The temperature for scaling the logits.
         classes: The class labels.
+        isotonic (optional): An optional shared multiclass isotonic calibrator applied after temperature scaling.
 
     Returns:
         dict: A dictionary containing the threshold table with confidence and margin thresholds.
@@ -611,6 +722,14 @@ def threshold_table(model, X, y, temperature: float, classes=None, isotonic=None
     correct = classes[probs.argmax(axis=1)] == np.asarray(y)
 
     def rows(values):
+        """Computes the share of accepted examples and their accuracy for every threshold in THRESHOLDS.
+
+        Args:
+            values (np.ndarray): The per-example values (confidence or margin) to compare against the thresholds.
+
+        Returns:
+            list[dict]: One dictionary per threshold with the threshold, number accepted, accepted share and accuracy.
+        """
         out = []
         for t in THRESHOLDS:
             accepted = values >= t
@@ -641,21 +760,29 @@ def format_thresholds(report: dict, title: str) -> str:
     """
 
     def pct(v):
+        """Formats a fraction as a percentage with one decimal.
+
+        Args:
+            v (float | None): The fraction to format.
+
+        Returns:
+            str: The formatted percentage, or "-" if v is None.
+        """
         return "-" if v is None else f"{100 * v:.1f} %"
 
     lines = [
         f"{title} (N = {report['n']}, Accuracy without threshold: "
         f"{pct(report['accuracy_overall'])})",
-        f"{'':>10}{'Top-1 Confidence >= Threshold':^28}{'Margin Place 1-2 >= Threshold':^30}",
-        f"{'Threshold':>10}{'Accepted':>14}{'of which correct':>14}"
-        f"{'Accepted':>15}{'of which correct':>15}"
+        f"{'':>10}{'Top-1 Confidence >= Threshold':^36}{'Margin Place 1-2 >= Threshold':^36}",
+        f"{'Threshold':>10}{'Accepted':>18}{'of which correct':>18}"
+        f"{'Accepted':>18}{'of which correct':>18}"
     ]
 
     lines.append("-" * len(lines[2]))
     for c, a in zip(report["confidence"], report["margin"]):
         lines.append(
-            f"{c['threshold']:>10.2f}{pct(c['part']):>14}{pct(c['accuracy']):>14}"
-            f"{pct(a['accepted']):>15}{pct(a['accuracy']):>15}"
+            f"{c['threshold']:>10.2f}{pct(c['part']):>18}{pct(c['accuracy']):>18}"
+            f"{pct(a['part']):>18}{pct(a['accuracy']):>18}"
         )
     return "\n".join(lines)
 
@@ -683,6 +810,7 @@ def save_model(path: str | Path, model, classes, group_names: dict, temperature:
         group_names (dict): A dictionary mapping group IDs to group names.
         temperature (float): The temperature parameter for the model.
         metadata (dict): Additional metadata to save.
+        isotonic (optional): An optional isotonic calibrator to save with the model.
     Returns:
         Path: The path to the saved metrics file.
     """
@@ -713,8 +841,8 @@ def load_model(path: str | Path) -> dict:
         dict: A dictionary containing the loaded model and associated data.
     """
     bundle = joblib.load(path)
-    bundle.setdefault("temperature", 1.0)  # ältere Modelle ohne Kalibrierung
-    bundle.setdefault("isotonic", None)  # ältere Modelle ohne isotone Kalibrierung
+    bundle.setdefault("temperature", 1.0)  # older models without calibration
+    bundle.setdefault("isotonic", None)  # older models without isotonic calibration
     return bundle
 
 
@@ -740,6 +868,8 @@ def predict_top_k(model, texts: list[str], top_k: int = 5, classes=None, tempera
         top_k (int): The number of top classes to return for each text.
         classes: The classes associated with the model.
         temperature (float): The temperature parameter for the model.
+        return_cols (bool): Not used by this function. Default is False.
+        isotonic (optional): An optional shared multiclass isotonic calibrator applied after temperature scaling.
     Returns:
         list[list[tuple[str, float]]]: A list of lists containing the top-k predicted classes and their probabilities.
     """
@@ -757,6 +887,9 @@ def output_predictions(texts: list[str], results, path: str = None, aggregate_to
         results: The predicted results.
         path: if set, the output will be saved to this path instead of printed
         aggregate_top_k: Aggregate top-k predictions across all in one column.
+
+    Raises:
+        ValueError: If aggregate_top_k is larger than the number of available predictions.
     """
 
     top_k = max((len(preds) for preds in results), default=0)
@@ -792,11 +925,28 @@ def output_predictions(texts: list[str], results, path: str = None, aggregate_to
 
 
 def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output_dir, ):
-    """
-    Modellunabhängige Evaluation:
-    - Precision, Recall, F1 und Support pro Klasse
-    - Confusion Matrix (absolut und normalisiert)
-    - Export als CSV und PNG
+    """Model-independent evaluation.
+
+    - Precision, recall, F1 and support per class
+    - Confusion matrix (absolute and normalized)
+    - Export as CSV and PNG
+
+    Writes per_class_metrics.csv, confusion_matrix.csv, confusion_matrix_normalized.csv and confusion_matrix.png
+    to output_dir and prints the per-class metrics.
+
+    Args:
+        y_true: The true labels.
+        y_pred: The predicted labels.
+        labels: All labels to include in the evaluation.
+        group_names (dict): A mapping of labels to group names used for display.
+        model_name (str): The name of the model for the output.
+        output_dir (str | Path): The directory for the CSV and PNG files; created if missing.
+
+    Returns:
+        pd.DataFrame: The per-class metrics (label, name, precision, recall, f1, support).
+
+    Raises:
+        ValueError: If y_true contains labels that are not in labels.
     """
 
     output_dir = Path(output_dir)
@@ -805,13 +955,13 @@ def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output
     labels = list(labels)
     class_names = [str(group_names.get(str(label), label)) for label in labels]
 
-    # Verhindern, dass unbekannte Testklassen
-    # unbemerkt aus der Auswertung verschwinden.
+    # Prevent unknown test classes
+    # from silently disappearing from the evaluation.
     unseen = set(y_true) - set(labels)
     if unseen:
         raise ValueError(f"Unbekannte Testklassen: {sorted(map(str, unseen))}")
 
-    # 1. Per-Class-Metriken
+    # 1. Per-class metrics
     precision, recall, f1, support = (precision_recall_fscore_support(y_true, y_pred, labels=labels, zero_division=0))
 
     per_class = pd.DataFrame({
@@ -828,16 +978,16 @@ def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output
     print(f"\n=== Per-Class Evaluation: {model_name} ===")
     print(per_class.round(4).to_string(index=False))
 
-    # 2. Confusion Matrix (absolute Werte)
+    # 2. Confusion matrix (absolute values)
     cm = confusion_matrix(y_true, y_pred, labels=labels)
     pd.DataFrame(cm, index=labels, columns=labels).to_csv(output_dir / "confusion_matrix.csv")
 
-    # 3. Normalisierte Confusion Matrix
+    # 3. Normalized confusion matrix
     cm_norm = confusion_matrix(y_true, y_pred, labels=labels, normalize="true")
 
     pd.DataFrame(cm_norm, index=labels, columns=labels).to_csv(output_dir / "confusion_matrix_normalized.csv")
 
-    # 4. Visualisierung
+    # 4. Visualization
     n = len(labels)
     fig, ax = plt.subplots(figsize=(max(8, min(24, n * 0.7)), max(6, min(24, n * 0.7))))
 
@@ -860,34 +1010,29 @@ def evaluate_predictions(y_true, y_pred, labels, group_names, model_name, output
 
 
 def evaluate_inference(y_true, predictions, classes=None, group_names=None, model_name="Modell", output_dir=None) -> dict:
-    """
-    Modellunabhängige Evaluation bereits berechneter Vorhersagen.
+    """Model-independent evaluation of already computed predictions.
+
+    Computes top-k accuracy (k = 1, 3, 5, 10; None if not enough predictions per row), macro and weighted
+    precision/recall/F1, prints them together with a classification report and, if output_dir is set, writes
+    per-class metrics and confusion matrices via evaluate_predictions().
 
     Args:
-        y_true:
-            Tatsächliche Sachgruppen (Spalte 2 der Testdatei).
-
-        predictions:
-            Top-k-Vorhersagen im Format von predict_top_k():
+        y_true: Actual subject groups (column 2 of the test file).
+        predictions: Top-k predictions in the format of predict_top_k(), e.g.
             [
                 [("7900", 0.85), ("7800", 0.10), ...],
                 [("4200", 0.72), ("4300", 0.15), ...],
             ]
-
-        classes:
-            Alle Sachgruppen des trainierten Modells.
-
-        group_names:
-            Optionale Zuordnung Sachgruppe -> Bezeichnung.
-
-        model_name:
-            Name des Modells für die Ausgabe.
-
-        output_dir:
-            Optionaler Ordner für CSV-Dateien und Confusion Matrix.
+        classes (optional): All subject groups of the trained model.
+        group_names (dict, optional): Optional mapping subject group -> name.
+        model_name (str): Name of the model for the output. Default is "Modell".
+        output_dir (str | Path, optional): Optional directory for CSV files and confusion matrix.
 
     Returns:
-        Dictionary mit Accuracy, Top-k, Precision, Recall und F1.
+        dict: Dictionary with accuracy, top-k, precision, recall and F1.
+
+    Raises:
+        ValueError: If there is no test data, the number of labels and predictions differs, or a prediction is empty.
     """
 
     y_true = [str(label) for label in y_true]
@@ -933,7 +1078,7 @@ def evaluate_inference(y_true, predictions, classes=None, group_names=None, mode
     metrics["recall_weighted"] = float(recall)
     metrics["f1_weighted"] = float(f1)
 
-    # ------------------------------------------------ Konsolenausgabe
+    # ------------------------------------------------ Console output
     print(f"\n=== Evaluation: {model_name} ===")
     print(f"Anzahl Testdaten: {metrics['n']}")
     print(f"Accuracy:         {metrics['accuracy']:.4f}")

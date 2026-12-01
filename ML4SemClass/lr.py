@@ -1,7 +1,7 @@
 """Logistic Regression: One vs Rest (parallel) and multinomial (single core) 
 
-This script implements a command-line interface for training and predicting with logistic regression models.
-It provides functionality for hyperparameter search, model training, evaluation, and prediction of classes for input texts. 
+This script implements a command-line interface for training with logistic regression models.
+It provides functionality for hyperparameter search, model training, and evaluation of classes for input texts.
 The script supports both One-vs-Rest and multinomial schemes for logistic regression,
 allowing users to choose the appropriate scheme based on their requirements.
 The script also includes features for handling class weights, feature extraction, and model calibration.
@@ -34,7 +34,7 @@ from __argparse__ import *
 
 log = logging.getLogger("logreg")
 PARAM_KEYS = {"C", "class_weight", "scheme", "char_ngram_max"}
-MAX_ITER = 1000  # Standard (100) reicht bei großem C meist nicht
+MAX_ITER = 1000  # Default (100) is usually not enough for large C
 set_mode("lr")
 
 
@@ -120,6 +120,7 @@ def score(metrics: dict, metric: str) -> tuple[float, float]:
     Args:
         metrics (dict): A dictionary containing various metrics.
         metric (str): The specific metric to retrieve from the metrics dictionary.
+
     Returns:
         tuple[float, float]: A tuple containing the specified metric and the top-1 metric
     """
@@ -131,6 +132,7 @@ def data_fingerprint(*paths) -> str:
     
     Args:
         *paths: Variable length argument list of file paths to include in the fingerprint.
+
     Returns:
         str: The SHA-1 fingerprint.
     """
@@ -155,6 +157,7 @@ def evaluate_config(params, X_train, y_train, X_val, y_val, n_jobs, random_state
         y_val: The validation labels.
         n_jobs (int): The number of jobs to run in parallel.
         random_state (int): The random state for reproducibility.
+
     Returns:
         dict: A dictionary containing the parameters, validation metrics, and evaluation time in seconds.
     """
@@ -170,6 +173,7 @@ def describe_features(params: dict) -> str:
     
     Args:
         params (dict): The parameters for the logistic regression model.
+
     Returns:
         str: A string description of the feature parameters.
     """
@@ -183,8 +187,10 @@ def cache_params(params: dict) -> dict:
     
     Args:
         params (dict): The parameters for the logistic regression model.
+
     Returns:
-        dict: A dictionary of parameters with default feature values removed."""
+        dict: A dictionary of parameters with default feature values removed.
+    """
     return {k: v for k, v in params.items()
             if not (k in FEATURE_DEFAULTS and v == FEATURE_DEFAULTS[k])}
 
@@ -216,6 +222,7 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
         train: The training data (features and labels).
         val: The validation data (features and labels).
         n_jobs (int): The number of jobs to run in parallel.
+
     Returns:
         tuple[dict, list[dict]]: A tuple containing the best parameters and a list of all evaluation results.
     """
@@ -250,7 +257,7 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
             result["params"] = {**result["params"], **feature_params(result["params"])}
         else:
             fkey = json.dumps(feature_params(params), sort_keys=True)
-            if fkey not in features:  # nur die Merkmale der aktuellen Kombination im Speicher
+            if fkey not in features:  # keep only the features of the current combination in memory
                 start = time.perf_counter()
                 vec = build_features(**feature_params(params))
                 features = {fkey: (canonical_csr(vec.fit_transform(train[0])), vec.transform(val[0]))}
@@ -261,7 +268,7 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
                                      args.random_state)
             tmp = result_file.with_name(result_file.name + ".tmp")
             tmp.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
-            tmp.replace(result_file)  # atomar: kein halbes Ergebnis nach einem Abbruch
+            tmp.replace(result_file)  # atomic: no partial result after an interruption
         results.append(result)
         log_result(i, len(configs), result, args.metric)
 
@@ -273,6 +280,19 @@ def grid_search(args, train, val, n_jobs: int) -> tuple[dict, list[dict]]:
 
 
 def cmd_train(args) -> None:
+    """Trains, calibrates, evaluates and saves the logistic regression model.
+
+    This function reads the data, determines the hyperparameters (via grid search or from a previous run),
+    trains the model on the training data and calibrates temperature and isotonic regression either on the
+    validation data or out-of-fold on training and validation data (--oof-calibration). Optionally, the model
+    is retrained on training and validation data; finally it is evaluated on the test data and saved with its metadata.
+
+    Args:
+        args: The parsed command-line arguments.
+
+    Raises:
+        SystemExit: If --oof-calibration is used without --refit-train-val or parameters are missing in --params-from.
+    """
     if args.oof_calibration and not args.refit_train_val:
         raise SystemExit("--oof-calibration erfordert --refit-train-val.")
 
@@ -378,7 +398,7 @@ def cmd_train(args) -> None:
 def build_parser() -> argparse.ArgumentParser:
     """Builds the argument parser for the command-line interface.
     
-    This function sets up the argument parser with subcommands for training and predicting,
+    This function sets up the argument parser with subcommands for training,
     along with their respective options and help messages.
     
     Returns:
@@ -400,6 +420,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    """Entry point: sets up logging, parses the arguments and runs the selected command."""
     setup_logging()
     args = build_parser().parse_args()
     args.func(args)
