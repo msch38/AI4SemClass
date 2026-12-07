@@ -1,0 +1,6 @@
+sentence-transformers
+datasets
+torch-geometric-median
+accelerate
+pandas
+matplotlib

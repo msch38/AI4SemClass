@@ -1,0 +1,18 @@
+*.jsonl
+*.json
+*.txt
+*.tsv
+__keysprod__.py
+
+input_data/instructions/
+!input_data/previous/*.txt
+!input_data/goldstandard/shuffle_pfwb1000_mit_sg.txt
+!input_data/goldstandard/shuffle_pfwb1000_ohne_sg.txt
+!input_data/sachgruppen/sachgruppen_bearbeitet.txt
+!input_data/sachgruppen/sachgruppen_original.txt
+
+# Beispiele von OpenAI
+!modi/batch/openai/batches/1_sentences/batch_687f5d238aac8190988fd15baa0f18bd.jsonl
+!modi/batch/openai/batches/2_mappings/batch_687f622046d481909ec70bdef93f52a0.jsonl
+!modi/batch/openai/results/1_sentences/batch_687f5d238aac8190988fd15baa0f18bd.jsonl
+!modi/batch/openai/results/2_mappings/batch_687f622046d481909ec70bdef93f52a0.jsonl

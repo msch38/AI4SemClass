@@ -1,0 +1,34 @@
+   197	kahl_2b|Adj\/(RA) vom Prahlen = kahle Witze machen/#6290
+   221	Kaiser_2b|m\(W) (sch) Tabak#5021
+   826	Kaprize_1b|f\Einbildung, Hochmut#6290
+   828	Kaprizen-macher_1|m\Angeber#6290
+   886	Karakter (Charakter)_2|m\Dünkel, Hochmut#6290
+  1024	Karren-läufer_+|m\mit den Grubenkarren befaßter Bergmann#5525
+  1192	käsen_1|schw\sich rühmen, großtun#6290
+  1202	Käser_1a|m\Angeber#6290
+  1253	käsig_3a|Adj\/(W) vom Prahlen, Großtun/#6290
+  1380	Kasten-schlitten_1|m\kastenartiger Schlitten der Kinder#7630
+  2488	Kinder-schläppelchen_-|Pl\Kinderschuhe#5037
+  3685	klopfen, klöpfen_2d|schw\(W) dummes Zeug schwätzen, aufschneiden#6290
+  4414	Knöpfelns_'1|n\Prahlereien#6290
+  4535	Knottel, Knuttel_1b|f, m\Haarknoten#5490
+  4543	Knottel-bart_-|m\klumpiger, ungepflegter Bart#5490
+  4853	kohlen_2|schw\prahlen#6290
+  4938	kokettieren_-|schw\wie schd »kokettieren#6290
+  5171	Konduite_3|Pl\große Sprüche, Schwindel#6290
+  5671	Köse_-|Gen?\/(W) wenn öffentlich geprunkt, geprahlt wird/#6290
+  5672	kösen_1a|schw\sich selbst loben, prahlen, eingebildet sein#6290
+  6833	Krischer, Krischerin_1c|m, f\lärmende Kinderschar#5941
+  7209	krumm_1a'a|Adj\von Dingen verschiedener Art#9229
+  8499	lallen_-|schw\undeutlich, mit schwerer Zunge reden#5460
+ 10506	leuchten_2a|schw\seine Kenntnisse, Fähigkeiten zeigen#6290
+ 11436	Lügens_-|n\Schwindel, Aufschneiderei#6290
+ 11770	Mach-katze_1|f\weibliche Katze#5116
+ 11846	Mädchen(s)-scheitel, Mädel-, Mäd(en)-_-|m\Frisurscheitel in der Mitte des Kopfes, wie bei den Mädchen üblich#5040
+ 13115	Maul-affe_1e|m\Großsprecher, Dummschwätzer, Schreihals, Klatschbase, Prahler#6290
+ 13149	Maul-fechter, -fechterin_3|m, f\Prahler#6290
+ 13406	Meckes, Mekes_'2.1a|m\Wichtigtuer, Großtuer, Angeber#6290
+ 13420	Meckes-macher_1|m\Wichtigtuer, Aufschneider#6290
+ 13586	meinen_3|schw\prahlen, eingebildet sein#6290
+ 14137	mild_1a|Adj\lieblich, sanft (von Sachen)#9420
+ 14167	Millionen-moppel_1|m\(RA) Wichtigtuer, Prahler#6290

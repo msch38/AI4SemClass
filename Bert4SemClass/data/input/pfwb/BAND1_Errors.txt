@@ -1,0 +1,8 @@
+  1425	ab-wimmeln_-|schw\abschieben#9333
+  3820	Armen-büchse_+|f\Büchse für Almosen und Almosenstrafen#8234
+  3821	Armen-haus_-|n\Gemeindehaus für Arme#8234
+  3822	Armen-kasse_-|f\Wohlfahrtskasse#8234
+  3824	Armen-stift_-|n\Gemeindehaus für Arme#8234
+  4488	Auf-nahme_-|f\Aufnahmebüro des Krankenhauses#8234
+ 10572	Bisser_3|m\Mundstück der Tabakspfeife#4921
+ 14723	Bucksen, Bücksen_1a|Pl\Hose#5032

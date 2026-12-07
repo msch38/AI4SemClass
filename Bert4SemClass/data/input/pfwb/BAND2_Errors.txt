@@ -1,0 +1,7 @@
+  1869	Decke_1c|f\andere Decken zum Zu- und Überdecken#7777
+  4121	Dragoner_2|m\lärmende Kinderschar#5842
+  6282	dünn_5|Adj\/von einer hohen, schwachen Stimme/#5380
+  8949	Elefanten-laus_-|f\Frucht des indischen Nußbaums Anacardium#3129
+ 10360	fade_1b|Adj\von geschmackloser Kleidung#5832
+ 12206	ver-hängen, -henken_1|st, schw\zuhängen#9899
+ 15540	flicken_1a|schw\/Hosen, Hemden etc. ausbessern/#4932

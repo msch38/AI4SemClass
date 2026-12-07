@@ -1,0 +1,10 @@
+cache/*
+models/*
+logs/*
+
+/*.csv
+/*.log
+
+!.gitkeep
+
+run_search_for_hyperparameters.sh
